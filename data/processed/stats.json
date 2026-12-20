@@ -1,0 +1,41 @@
+{
+  "source": "wikimedia/wikipedia 20231101.cs",
+  "shards": [
+    1
+  ],
+  "articles": 133511,
+  "raw_sentences": 3168208,
+  "clean_sentences": 1739658,
+  "splits": {
+    "train": {
+      "sentences": 1080799,
+      "chars": 115233736,
+      "words": 17602946,
+      "avg_chars": 106.6,
+      "avg_words": 16.29,
+      "diacritizable_chars": 68785294,
+      "chars_with_diacritics": 11496877,
+      "share_with_diacritics": 0.1671
+    },
+    "val": {
+      "sentences": 59245,
+      "chars": 6312113,
+      "words": 965959,
+      "avg_chars": 106.5,
+      "avg_words": 16.3,
+      "diacritizable_chars": 3766845,
+      "chars_with_diacritics": 629269,
+      "share_with_diacritics": 0.1671
+    },
+    "test": {
+      "sentences": 59955,
+      "chars": 6389969,
+      "words": 977327,
+      "avg_chars": 106.6,
+      "avg_words": 16.3,
+      "diacritizable_chars": 3811891,
+      "chars_with_diacritics": 635703,
+      "share_with_diacritics": 0.1668
+    }
+  }
+}

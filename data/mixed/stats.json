@@ -1,0 +1,11 @@
+{
+  "train": {
+    "wiki": 300000,
+    "subtitles": 300000
+  },
+  "val": 5000,
+  "wiki": 300000,
+  "wiki_offset": 300000,
+  "subs": 300000,
+  "seed": 42
+}

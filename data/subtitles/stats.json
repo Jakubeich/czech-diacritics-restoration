@@ -1,0 +1,20 @@
+{
+  "raw_lines": 16230649,
+  "blocks": 40575,
+  "blocks_low_diacritics": 201,
+  "blocks_slovak": 17,
+  "clean_lines": 13475456,
+  "train": {
+    "samples": 4226077,
+    "avg_chars": 60.7
+  },
+  "val": {
+    "samples": 228654,
+    "avg_chars": 60.5
+  },
+  "test": {
+    "samples": 230576,
+    "avg_chars": 60.7
+  },
+  "source": "OPUS OpenSubtitles v2018 mono/cs.txt.gz (začátek souboru)"
+}

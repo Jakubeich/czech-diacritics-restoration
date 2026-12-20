@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/processed/*.txt
+.ipynb_checkpoints/
+docs/build/
+data/subtitles/*.txt
+data/mixed/*.txt
+data/mixed2/*.txt
+.DS_Store
+.env*
+.claude/

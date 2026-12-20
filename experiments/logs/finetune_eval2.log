@@ -1,0 +1,13 @@
+dictionary {"wiki": 0.9592, "titulky": 0.9158, "neformalni": 0.931, "zpravy": 0.9642}
+dictionary_mix {"wiki": 0.9579, "titulky": 0.9678, "neformalni": 0.9843, "zpravy": 0.9618}
+bilstm {"wiki": 0.9774, "titulky": 0.9219, "neformalni": 0.9216, "zpravy": 0.9737}
+bilstm_mix {"wiki": 0.9784, "titulky": 0.9808, "neformalni": 0.9937, "zpravy": 0.9905}
+bilstm_mix+lex {"wiki": 0.9821, "titulky": 0.9835, "neformalni": 0.9937, "zpravy": 0.9905}
+transformer {"wiki": 0.9613, "titulky": 0.8931, "neformalni": 0.8997, "zpravy": 0.9547}
+transformer_mix {"wiki": 0.9615, "titulky": 0.9689, "neformalni": 0.9906, "zpravy": 0.9714}
+transformer_mix+lex {"wiki": 0.9733, "titulky": 0.9771, "neformalni": 0.9906, "zpravy": 0.9785}
+bilstm_mix2 {"wiki": 0.9795, "titulky": 0.9843, "neformalni": 0.9937, "zpravy": 0.9905}
+bilstm_mix2+lex {"wiki": 0.9825, "titulky": 0.9856, "neformalni": 0.9937, "zpravy": 0.9905}
+transformer_mix2 {"wiki": 0.9661, "titulky": 0.9767, "neformalni": 0.9937, "zpravy": 0.9761}
+transformer_mix2+lex {"wiki": 0.9755, "titulky": 0.9813, "neformalni": 0.9937, "zpravy": 0.9833}
+→ experiments/results/finetune.json

@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Tmavý režim se řídí nastavením systému, ne třídou .dark. */
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+/*
+ * Téma shadcn/ui (názvy proměnných podle shadcn) v barvách projektu:
+ * teplé šedé pozadí a červená jako primární barva. --highlight je navíc
+ * pro písmena, kterým model doplnil diakritiku.
+ */
+:root {
+  --background: #f6f5f2;
+  --foreground: #1d1d1f;
+  --card: #ffffff;
+  --card-foreground: #1d1d1f;
+  --popover: #ffffff;
+  --popover-foreground: #1d1d1f;
+  --primary: #b4232a;
+  --primary-foreground: #ffffff;
+  --secondary: #efede8;
+  --secondary-foreground: #1d1d1f;
+  --muted: #efede8;
+  --muted-foreground: #6b6b70;
+  --accent: #efede8;
+  --accent-foreground: #1d1d1f;
+  --destructive: #b4232a;
+  --border: #e3e1dc;
+  --input: #dcd9d3;
+  --ring: #b4232a;
+  --highlight: #fbe3e1;
+  --highlight-foreground: #b4232a;
+  --radius: 0.625rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #151517;
+    --foreground: #ececef;
+    --card: #1f1f22;
+    --card-foreground: #ececef;
+    --popover: #1f1f22;
+    --popover-foreground: #ececef;
+    --primary: #ff6b6b;
+    --primary-foreground: #1a0b0c;
+    --secondary: #2a2a2f;
+    --secondary-foreground: #ececef;
+    --muted: #2a2a2f;
+    --muted-foreground: #9a9aa2;
+    --accent: #2a2a2f;
+    --accent-foreground: #ececef;
+    --destructive: #ff6b6b;
+    --border: #33333a;
+    --input: #3d3d45;
+    --ring: #ff6b6b;
+    --highlight: #4a2124;
+    --highlight-foreground: #ff6b6b;
+  }
+}
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  --font-heading: var(--font-sans);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background leading-normal text-foreground antialiased;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}

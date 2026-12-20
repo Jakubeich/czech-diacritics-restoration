@@ -1,0 +1,118 @@
+{
+  "split": "test",
+  "sentences": 59955,
+  "test": {
+    "dictionary": {
+      "char_acc": 0.9877711613474782,
+      "word_acc": 0.959222429906542,
+      "words": 936250,
+      "sentence_acc": 0.5755650070886498,
+      "eval_time_s": 1.3474955409765244
+    },
+    "bilstm": {
+      "char_acc": 0.9937041746471764,
+      "word_acc": 0.9774024032042724,
+      "words": 936250,
+      "sentence_acc": 0.7317654907847553,
+      "eval_time_s": 70.79341116687283
+    },
+    "transformer": {
+      "char_acc": 0.9893231469630165,
+      "word_acc": 0.9612710280373832,
+      "words": 936250,
+      "sentence_acc": 0.5983487615711783,
+      "eval_time_s": 59.14042583294213
+    }
+  },
+  "ood": {
+    "dictionary": {
+      "neformalni": {
+        "char_acc": 0.9688506981740065,
+        "word_acc": 0.9310344827586207,
+        "words": 319,
+        "sentence_acc": 0.575
+      },
+      "zpravy": {
+        "char_acc": 0.9879253567508233,
+        "word_acc": 0.964200477326969,
+        "words": 419,
+        "sentence_acc": 0.65
+      }
+    },
+    "bilstm": {
+      "neformalni": {
+        "char_acc": 0.9656283566058003,
+        "word_acc": 0.9216300940438872,
+        "words": 319,
+        "sentence_acc": 0.5
+      },
+      "zpravy": {
+        "char_acc": 0.9934138309549945,
+        "word_acc": 0.9737470167064439,
+        "words": 419,
+        "sentence_acc": 0.775
+      }
+    },
+    "transformer": {
+      "neformalni": {
+        "char_acc": 0.9527389903329753,
+        "word_acc": 0.8996865203761756,
+        "words": 319,
+        "sentence_acc": 0.35
+      },
+      "zpravy": {
+        "char_acc": 0.9862788144895719,
+        "word_acc": 0.954653937947494,
+        "words": 419,
+        "sentence_acc": 0.625
+      }
+    }
+  },
+  "size": {
+    "dictionary": {
+      "entries": 636540,
+      "file_mb": 12.17
+    },
+    "bilstm": {
+      "parameters": 2382468,
+      "file_mb": 9.1
+    },
+    "transformer": {
+      "parameters": 3514372,
+      "file_mb": 13.43
+    }
+  },
+  "speed": {
+    "dictionary": [
+      {
+        "device": "cpu",
+        "sent_per_s_batch": 44018.362653458586,
+        "latency_ms_single": 0.02161750104278326
+      }
+    ],
+    "bilstm": [
+      {
+        "device": "cpu",
+        "sent_per_s_batch": 466.1598763510836,
+        "latency_ms_single": 10.513173751533031
+      },
+      {
+        "device": "mps",
+        "sent_per_s_batch": 809.3969504129255,
+        "latency_ms_single": 6.5399462496861815
+      }
+    ],
+    "transformer": [
+      {
+        "device": "cpu",
+        "sent_per_s_batch": 243.61178713023935,
+        "latency_ms_single": 4.237966248765588
+      },
+      {
+        "device": "mps",
+        "sent_per_s_batch": 1072.9697442104916,
+        "latency_ms_single": 2.6538100000470877
+      }
+    ]
+  }
+}

@@ -1,0 +1,1385 @@
+{
+  "sets": {
+    "wiki": 59955,
+    "titulky": 20000,
+    "neformalni": 40,
+    "zpravy": 40
+  },
+  "metrics": {
+    "dictionary": {
+      "wiki": {
+        "char_acc": 0.9877711613474782,
+        "word_acc": 0.959222429906542,
+        "words": 936250,
+        "sentence_acc": 0.5755650070886498
+      },
+      "titulky": {
+        "char_acc": 0.9662115453567587,
+        "word_acc": 0.9157521956747569,
+        "words": 211780,
+        "sentence_acc": 0.446
+      },
+      "neformalni": {
+        "char_acc": 0.9688506981740065,
+        "word_acc": 0.9310344827586207,
+        "words": 319,
+        "sentence_acc": 0.575
+      },
+      "zpravy": {
+        "char_acc": 0.9879253567508233,
+        "word_acc": 0.964200477326969,
+        "words": 419,
+        "sentence_acc": 0.65
+      }
+    },
+    "dictionary_mix": {
+      "wiki": {
+        "char_acc": 0.9874212038067196,
+        "word_acc": 0.9579407209612817,
+        "words": 936250,
+        "sentence_acc": 0.5644066383120674
+      },
+      "titulky": {
+        "char_acc": 0.9884761563284331,
+        "word_acc": 0.9678109358768533,
+        "words": 211780,
+        "sentence_acc": 0.7357
+      },
+      "neformalni": {
+        "char_acc": 0.9935553168635876,
+        "word_acc": 0.9843260188087775,
+        "words": 319,
+        "sentence_acc": 0.875
+      },
+      "zpravy": {
+        "char_acc": 0.9895718990120747,
+        "word_acc": 0.9618138424821002,
+        "words": 419,
+        "sentence_acc": 0.65
+      }
+    },
+    "bilstm": {
+      "wiki": {
+        "char_acc": 0.9937041746471764,
+        "word_acc": 0.9774024032042724,
+        "words": 936250,
+        "sentence_acc": 0.7317654907847553
+      },
+      "titulky": {
+        "char_acc": 0.9711896737181785,
+        "word_acc": 0.9219095287562565,
+        "words": 211780,
+        "sentence_acc": 0.46465
+      },
+      "neformalni": {
+        "char_acc": 0.9656283566058003,
+        "word_acc": 0.9216300940438872,
+        "words": 319,
+        "sentence_acc": 0.5
+      },
+      "zpravy": {
+        "char_acc": 0.9934138309549945,
+        "word_acc": 0.9737470167064439,
+        "words": 419,
+        "sentence_acc": 0.775
+      }
+    },
+    "bilstm_mix": {
+      "wiki": {
+        "char_acc": 0.9940208153905765,
+        "word_acc": 0.9784405874499332,
+        "words": 936250,
+        "sentence_acc": 0.7430406137936786
+      },
+      "titulky": {
+        "char_acc": 0.9935518106848332,
+        "word_acc": 0.9808386061006705,
+        "words": 211780,
+        "sentence_acc": 0.8362
+      },
+      "neformalni": {
+        "char_acc": 0.9978517722878625,
+        "word_acc": 0.9937304075235109,
+        "words": 319,
+        "sentence_acc": 0.95
+      },
+      "zpravy": {
+        "char_acc": 0.9978046103183315,
+        "word_acc": 0.9904534606205251,
+        "words": 419,
+        "sentence_acc": 0.9
+      }
+    },
+    "bilstm_mix+lex": {
+      "wiki": {
+        "char_acc": 0.9949678519139188,
+        "word_acc": 0.9820624833110815,
+        "words": 936250,
+        "sentence_acc": 0.7778166958552247
+      },
+      "titulky": {
+        "char_acc": 0.9944324130512728,
+        "word_acc": 0.9834686939276608,
+        "words": 211780,
+        "sentence_acc": 0.8567
+      },
+      "neformalni": {
+        "char_acc": 0.9978517722878625,
+        "word_acc": 0.9937304075235109,
+        "words": 319,
+        "sentence_acc": 0.95
+      },
+      "zpravy": {
+        "char_acc": 0.9978046103183315,
+        "word_acc": 0.9904534606205251,
+        "words": 419,
+        "sentence_acc": 0.9
+      }
+    },
+    "transformer": {
+      "wiki": {
+        "char_acc": 0.9893231469630165,
+        "word_acc": 0.9612710280373832,
+        "words": 936250,
+        "sentence_acc": 0.5983487615711783
+      },
+      "titulky": {
+        "char_acc": 0.96113445679455,
+        "word_acc": 0.8930777221645103,
+        "words": 211780,
+        "sentence_acc": 0.35715
+      },
+      "neformalni": {
+        "char_acc": 0.9527389903329753,
+        "word_acc": 0.8996865203761756,
+        "words": 319,
+        "sentence_acc": 0.35
+      },
+      "zpravy": {
+        "char_acc": 0.9862788144895719,
+        "word_acc": 0.954653937947494,
+        "words": 419,
+        "sentence_acc": 0.625
+      }
+    },
+    "transformer_mix": {
+      "wiki": {
+        "char_acc": 0.989418899963299,
+        "word_acc": 0.9614622162883845,
+        "words": 936250,
+        "sentence_acc": 0.5986323075640063
+      },
+      "titulky": {
+        "char_acc": 0.9894241663678738,
+        "word_acc": 0.9688639153838889,
+        "words": 211780,
+        "sentence_acc": 0.7488
+      },
+      "neformalni": {
+        "char_acc": 0.9967776584317938,
+        "word_acc": 0.9905956112852664,
+        "words": 319,
+        "sentence_acc": 0.925
+      },
+      "zpravy": {
+        "char_acc": 0.9906695938529089,
+        "word_acc": 0.9713603818615751,
+        "words": 419,
+        "sentence_acc": 0.775
+      }
+    },
+    "transformer_mix+lex": {
+      "wiki": {
+        "char_acc": 0.992596850224731,
+        "word_acc": 0.9733148197596796,
+        "words": 936250,
+        "sentence_acc": 0.6917855057960137
+      },
+      "titulky": {
+        "char_acc": 0.9922495518106849,
+        "word_acc": 0.9771413731230523,
+        "words": 211780,
+        "sentence_acc": 0.806
+      },
+      "neformalni": {
+        "char_acc": 0.9967776584317938,
+        "word_acc": 0.9905956112852664,
+        "words": 319,
+        "sentence_acc": 0.925
+      },
+      "zpravy": {
+        "char_acc": 0.9928649835345774,
+        "word_acc": 0.9785202863961814,
+        "words": 419,
+        "sentence_acc": 0.825
+      }
+    },
+    "bilstm_mix2": {
+      "wiki": {
+        "char_acc": 0.9943028276516825,
+        "word_acc": 0.9794520694259012,
+        "words": 936250,
+        "sentence_acc": 0.7532315903594362
+      },
+      "titulky": {
+        "char_acc": 0.994717820007171,
+        "word_acc": 0.9843091887808103,
+        "words": 211780,
+        "sentence_acc": 0.8634
+      },
+      "neformalni": {
+        "char_acc": 0.9978517722878625,
+        "word_acc": 0.9937304075235109,
+        "words": 319,
+        "sentence_acc": 0.95
+      },
+      "zpravy": {
+        "char_acc": 0.9978046103183315,
+        "word_acc": 0.9904534606205251,
+        "words": 419,
+        "sentence_acc": 0.9
+      }
+    },
+    "bilstm_mix2+lex": {
+      "wiki": {
+        "char_acc": 0.995100594429379,
+        "word_acc": 0.9825452603471295,
+        "words": 936250,
+        "sentence_acc": 0.7831206738387124
+      },
+      "titulky": {
+        "char_acc": 0.995142344926497,
+        "word_acc": 0.9856407592784966,
+        "words": 211780,
+        "sentence_acc": 0.874
+      },
+      "neformalni": {
+        "char_acc": 0.9978517722878625,
+        "word_acc": 0.9937304075235109,
+        "words": 319,
+        "sentence_acc": 0.95
+      },
+      "zpravy": {
+        "char_acc": 0.9978046103183315,
+        "word_acc": 0.9904534606205251,
+        "words": 419,
+        "sentence_acc": 0.9
+      }
+    },
+    "transformer_mix2": {
+      "wiki": {
+        "char_acc": 0.990663426629985,
+        "word_acc": 0.9661297730307076,
+        "words": 936250,
+        "sentence_acc": 0.6354098907513969
+      },
+      "titulky": {
+        "char_acc": 0.9922036572248117,
+        "word_acc": 0.9766644631221079,
+        "words": 211780,
+        "sentence_acc": 0.80495
+      },
+      "neformalni": {
+        "char_acc": 0.9978517722878625,
+        "word_acc": 0.9937304075235109,
+        "words": 319,
+        "sentence_acc": 0.95
+      },
+      "zpravy": {
+        "char_acc": 0.9928649835345774,
+        "word_acc": 0.9761336515513126,
+        "words": 419,
+        "sentence_acc": 0.8
+      }
+    },
+    "transformer_mix2+lex": {
+      "wiki": {
+        "char_acc": 0.9931734669223228,
+        "word_acc": 0.9754531375166889,
+        "words": 936250,
+        "sentence_acc": 0.7114168960053373
+      },
+      "titulky": {
+        "char_acc": 0.9937439942631767,
+        "word_acc": 0.9812919066956275,
+        "words": 211780,
+        "sentence_acc": 0.83915
+      },
+      "neformalni": {
+        "char_acc": 0.9978517722878625,
+        "word_acc": 0.9937304075235109,
+        "words": 319,
+        "sentence_acc": 0.95
+      },
+      "zpravy": {
+        "char_acc": 0.9945115257958288,
+        "word_acc": 0.9832935560859188,
+        "words": 419,
+        "sentence_acc": 0.85
+      }
+    }
+  },
+  "watch": {
+    "dictionary": {
+      "napiš": {
+        "n": 6,
+        "acc": 0.0
+      },
+      "můžem": {
+        "n": 10,
+        "acc": 0.0
+      },
+      "můžeme": {
+        "n": 92,
+        "acc": 1.0
+      },
+      "dneska": {
+        "n": 71,
+        "acc": 0.0
+      },
+      "promiň": {
+        "n": 54,
+        "acc": 1.0
+      },
+      "nestíhám": {
+        "n": 1,
+        "acc": 0.0
+      },
+      "zavolej": {
+        "n": 17,
+        "acc": 1.0
+      },
+      "vrátím": {
+        "n": 24,
+        "acc": 1.0
+      },
+      "řekni": {
+        "n": 117,
+        "acc": 1.0
+      },
+      "počkej": {
+        "n": 64,
+        "acc": 1.0
+      },
+      "víš": {
+        "n": 281,
+        "acc": 1.0
+      },
+      "jdeš": {
+        "n": 38,
+        "acc": 1.0
+      },
+      "máš": {
+        "n": 335,
+        "acc": 0.0
+      },
+      "půjdem": {
+        "n": 7,
+        "acc": 0.0
+      },
+      "nemůžu": {
+        "n": 128,
+        "acc": 1.0
+      },
+      "díky": {
+        "n": 125,
+        "acc": 1.0
+      },
+      "pojď": {
+        "n": 146,
+        "acc": 1.0
+      },
+      "šel": {
+        "n": 42,
+        "acc": 1.0
+      },
+      "byl": {
+        "n": 536,
+        "acc": 1.0
+      },
+      "být": {
+        "n": 429,
+        "acc": 1.0
+      }
+    },
+    "dictionary_mix": {
+      "napiš": {
+        "n": 6,
+        "acc": 0.0
+      },
+      "můžem": {
+        "n": 10,
+        "acc": 0.0
+      },
+      "můžeme": {
+        "n": 92,
+        "acc": 1.0
+      },
+      "dneska": {
+        "n": 71,
+        "acc": 1.0
+      },
+      "promiň": {
+        "n": 54,
+        "acc": 1.0
+      },
+      "nestíhám": {
+        "n": 1,
+        "acc": 1.0
+      },
+      "zavolej": {
+        "n": 17,
+        "acc": 1.0
+      },
+      "vrátím": {
+        "n": 24,
+        "acc": 1.0
+      },
+      "řekni": {
+        "n": 117,
+        "acc": 1.0
+      },
+      "počkej": {
+        "n": 64,
+        "acc": 1.0
+      },
+      "víš": {
+        "n": 281,
+        "acc": 1.0
+      },
+      "jdeš": {
+        "n": 38,
+        "acc": 1.0
+      },
+      "máš": {
+        "n": 335,
+        "acc": 1.0
+      },
+      "půjdem": {
+        "n": 7,
+        "acc": 1.0
+      },
+      "nemůžu": {
+        "n": 128,
+        "acc": 1.0
+      },
+      "díky": {
+        "n": 125,
+        "acc": 1.0
+      },
+      "pojď": {
+        "n": 146,
+        "acc": 1.0
+      },
+      "šel": {
+        "n": 42,
+        "acc": 1.0
+      },
+      "byl": {
+        "n": 536,
+        "acc": 1.0
+      },
+      "být": {
+        "n": 429,
+        "acc": 1.0
+      }
+    },
+    "bilstm": {
+      "napiš": {
+        "n": 6,
+        "acc": 0.0
+      },
+      "můžem": {
+        "n": 10,
+        "acc": 0.0
+      },
+      "můžeme": {
+        "n": 92,
+        "acc": 1.0
+      },
+      "dneska": {
+        "n": 71,
+        "acc": 0.04225352112676056
+      },
+      "promiň": {
+        "n": 54,
+        "acc": 0.0
+      },
+      "nestíhám": {
+        "n": 1,
+        "acc": 1.0
+      },
+      "zavolej": {
+        "n": 17,
+        "acc": 0.7058823529411765
+      },
+      "vrátím": {
+        "n": 24,
+        "acc": 1.0
+      },
+      "řekni": {
+        "n": 117,
+        "acc": 0.2905982905982906
+      },
+      "počkej": {
+        "n": 64,
+        "acc": 0.9375
+      },
+      "víš": {
+        "n": 281,
+        "acc": 0.30604982206405695
+      },
+      "jdeš": {
+        "n": 38,
+        "acc": 0.8157894736842105
+      },
+      "máš": {
+        "n": 335,
+        "acc": 0.48059701492537316
+      },
+      "půjdem": {
+        "n": 7,
+        "acc": 1.0
+      },
+      "nemůžu": {
+        "n": 128,
+        "acc": 0.6484375
+      },
+      "díky": {
+        "n": 125,
+        "acc": 1.0
+      },
+      "pojď": {
+        "n": 146,
+        "acc": 0.9657534246575342
+      },
+      "šel": {
+        "n": 42,
+        "acc": 1.0
+      },
+      "byl": {
+        "n": 536,
+        "acc": 1.0
+      },
+      "být": {
+        "n": 429,
+        "acc": 0.9627039627039627
+      }
+    },
+    "bilstm_mix": {
+      "napiš": {
+        "n": 6,
+        "acc": 0.8333333333333334
+      },
+      "můžem": {
+        "n": 10,
+        "acc": 0.9
+      },
+      "můžeme": {
+        "n": 92,
+        "acc": 1.0
+      },
+      "dneska": {
+        "n": 71,
+        "acc": 1.0
+      },
+      "promiň": {
+        "n": 54,
+        "acc": 1.0
+      },
+      "nestíhám": {
+        "n": 1,
+        "acc": 1.0
+      },
+      "zavolej": {
+        "n": 17,
+        "acc": 1.0
+      },
+      "vrátím": {
+        "n": 24,
+        "acc": 1.0
+      },
+      "řekni": {
+        "n": 117,
+        "acc": 1.0
+      },
+      "počkej": {
+        "n": 64,
+        "acc": 1.0
+      },
+      "víš": {
+        "n": 281,
+        "acc": 1.0
+      },
+      "jdeš": {
+        "n": 38,
+        "acc": 1.0
+      },
+      "máš": {
+        "n": 335,
+        "acc": 1.0
+      },
+      "půjdem": {
+        "n": 7,
+        "acc": 1.0
+      },
+      "nemůžu": {
+        "n": 128,
+        "acc": 1.0
+      },
+      "díky": {
+        "n": 125,
+        "acc": 1.0
+      },
+      "pojď": {
+        "n": 146,
+        "acc": 1.0
+      },
+      "šel": {
+        "n": 42,
+        "acc": 1.0
+      },
+      "byl": {
+        "n": 536,
+        "acc": 1.0
+      },
+      "být": {
+        "n": 429,
+        "acc": 0.9976689976689976
+      }
+    },
+    "bilstm_mix+lex": {
+      "napiš": {
+        "n": 6,
+        "acc": 0.8333333333333334
+      },
+      "můžem": {
+        "n": 10,
+        "acc": 0.9
+      },
+      "můžeme": {
+        "n": 92,
+        "acc": 1.0
+      },
+      "dneska": {
+        "n": 71,
+        "acc": 1.0
+      },
+      "promiň": {
+        "n": 54,
+        "acc": 1.0
+      },
+      "nestíhám": {
+        "n": 1,
+        "acc": 1.0
+      },
+      "zavolej": {
+        "n": 17,
+        "acc": 1.0
+      },
+      "vrátím": {
+        "n": 24,
+        "acc": 1.0
+      },
+      "řekni": {
+        "n": 117,
+        "acc": 1.0
+      },
+      "počkej": {
+        "n": 64,
+        "acc": 1.0
+      },
+      "víš": {
+        "n": 281,
+        "acc": 1.0
+      },
+      "jdeš": {
+        "n": 38,
+        "acc": 1.0
+      },
+      "máš": {
+        "n": 335,
+        "acc": 1.0
+      },
+      "půjdem": {
+        "n": 7,
+        "acc": 1.0
+      },
+      "nemůžu": {
+        "n": 128,
+        "acc": 1.0
+      },
+      "díky": {
+        "n": 125,
+        "acc": 1.0
+      },
+      "pojď": {
+        "n": 146,
+        "acc": 1.0
+      },
+      "šel": {
+        "n": 42,
+        "acc": 1.0
+      },
+      "byl": {
+        "n": 536,
+        "acc": 1.0
+      },
+      "být": {
+        "n": 429,
+        "acc": 0.9976689976689976
+      }
+    },
+    "transformer": {
+      "napiš": {
+        "n": 6,
+        "acc": 0.0
+      },
+      "můžem": {
+        "n": 10,
+        "acc": 0.4
+      },
+      "můžeme": {
+        "n": 92,
+        "acc": 1.0
+      },
+      "dneska": {
+        "n": 71,
+        "acc": 0.16901408450704225
+      },
+      "promiň": {
+        "n": 54,
+        "acc": 0.0
+      },
+      "nestíhám": {
+        "n": 1,
+        "acc": 1.0
+      },
+      "zavolej": {
+        "n": 17,
+        "acc": 1.0
+      },
+      "vrátím": {
+        "n": 24,
+        "acc": 0.875
+      },
+      "řekni": {
+        "n": 117,
+        "acc": 0.1452991452991453
+      },
+      "počkej": {
+        "n": 64,
+        "acc": 0.125
+      },
+      "víš": {
+        "n": 281,
+        "acc": 0.08540925266903915
+      },
+      "jdeš": {
+        "n": 38,
+        "acc": 0.23684210526315788
+      },
+      "máš": {
+        "n": 335,
+        "acc": 0.12835820895522387
+      },
+      "půjdem": {
+        "n": 7,
+        "acc": 0.7142857142857143
+      },
+      "nemůžu": {
+        "n": 128,
+        "acc": 0.296875
+      },
+      "díky": {
+        "n": 125,
+        "acc": 0.976
+      },
+      "pojď": {
+        "n": 146,
+        "acc": 0.7671232876712328
+      },
+      "šel": {
+        "n": 42,
+        "acc": 0.9523809523809523
+      },
+      "byl": {
+        "n": 536,
+        "acc": 1.0
+      },
+      "být": {
+        "n": 429,
+        "acc": 0.9906759906759907
+      }
+    },
+    "transformer_mix": {
+      "napiš": {
+        "n": 6,
+        "acc": 0.5
+      },
+      "můžem": {
+        "n": 10,
+        "acc": 1.0
+      },
+      "můžeme": {
+        "n": 92,
+        "acc": 1.0
+      },
+      "dneska": {
+        "n": 71,
+        "acc": 1.0
+      },
+      "promiň": {
+        "n": 54,
+        "acc": 1.0
+      },
+      "nestíhám": {
+        "n": 1,
+        "acc": 1.0
+      },
+      "zavolej": {
+        "n": 17,
+        "acc": 1.0
+      },
+      "vrátím": {
+        "n": 24,
+        "acc": 1.0
+      },
+      "řekni": {
+        "n": 117,
+        "acc": 1.0
+      },
+      "počkej": {
+        "n": 64,
+        "acc": 1.0
+      },
+      "víš": {
+        "n": 281,
+        "acc": 1.0
+      },
+      "jdeš": {
+        "n": 38,
+        "acc": 1.0
+      },
+      "máš": {
+        "n": 335,
+        "acc": 0.9970149253731343
+      },
+      "půjdem": {
+        "n": 7,
+        "acc": 1.0
+      },
+      "nemůžu": {
+        "n": 128,
+        "acc": 1.0
+      },
+      "díky": {
+        "n": 125,
+        "acc": 1.0
+      },
+      "pojď": {
+        "n": 146,
+        "acc": 1.0
+      },
+      "šel": {
+        "n": 42,
+        "acc": 1.0
+      },
+      "byl": {
+        "n": 536,
+        "acc": 1.0
+      },
+      "být": {
+        "n": 429,
+        "acc": 1.0
+      }
+    },
+    "transformer_mix+lex": {
+      "napiš": {
+        "n": 6,
+        "acc": 0.5
+      },
+      "můžem": {
+        "n": 10,
+        "acc": 1.0
+      },
+      "můžeme": {
+        "n": 92,
+        "acc": 1.0
+      },
+      "dneska": {
+        "n": 71,
+        "acc": 1.0
+      },
+      "promiň": {
+        "n": 54,
+        "acc": 1.0
+      },
+      "nestíhám": {
+        "n": 1,
+        "acc": 1.0
+      },
+      "zavolej": {
+        "n": 17,
+        "acc": 1.0
+      },
+      "vrátím": {
+        "n": 24,
+        "acc": 1.0
+      },
+      "řekni": {
+        "n": 117,
+        "acc": 1.0
+      },
+      "počkej": {
+        "n": 64,
+        "acc": 1.0
+      },
+      "víš": {
+        "n": 281,
+        "acc": 1.0
+      },
+      "jdeš": {
+        "n": 38,
+        "acc": 1.0
+      },
+      "máš": {
+        "n": 335,
+        "acc": 0.9970149253731343
+      },
+      "půjdem": {
+        "n": 7,
+        "acc": 1.0
+      },
+      "nemůžu": {
+        "n": 128,
+        "acc": 1.0
+      },
+      "díky": {
+        "n": 125,
+        "acc": 1.0
+      },
+      "pojď": {
+        "n": 146,
+        "acc": 1.0
+      },
+      "šel": {
+        "n": 42,
+        "acc": 1.0
+      },
+      "byl": {
+        "n": 536,
+        "acc": 1.0
+      },
+      "být": {
+        "n": 429,
+        "acc": 1.0
+      }
+    },
+    "bilstm_mix2": {
+      "napiš": {
+        "n": 6,
+        "acc": 0.6666666666666666
+      },
+      "můžem": {
+        "n": 10,
+        "acc": 0.9
+      },
+      "můžeme": {
+        "n": 92,
+        "acc": 1.0
+      },
+      "dneska": {
+        "n": 71,
+        "acc": 1.0
+      },
+      "promiň": {
+        "n": 54,
+        "acc": 1.0
+      },
+      "nestíhám": {
+        "n": 1,
+        "acc": 1.0
+      },
+      "zavolej": {
+        "n": 17,
+        "acc": 1.0
+      },
+      "vrátím": {
+        "n": 24,
+        "acc": 1.0
+      },
+      "řekni": {
+        "n": 117,
+        "acc": 1.0
+      },
+      "počkej": {
+        "n": 64,
+        "acc": 1.0
+      },
+      "víš": {
+        "n": 281,
+        "acc": 1.0
+      },
+      "jdeš": {
+        "n": 38,
+        "acc": 1.0
+      },
+      "máš": {
+        "n": 335,
+        "acc": 1.0
+      },
+      "půjdem": {
+        "n": 7,
+        "acc": 1.0
+      },
+      "nemůžu": {
+        "n": 128,
+        "acc": 1.0
+      },
+      "díky": {
+        "n": 125,
+        "acc": 1.0
+      },
+      "pojď": {
+        "n": 146,
+        "acc": 1.0
+      },
+      "šel": {
+        "n": 42,
+        "acc": 1.0
+      },
+      "byl": {
+        "n": 536,
+        "acc": 1.0
+      },
+      "být": {
+        "n": 429,
+        "acc": 1.0
+      }
+    },
+    "bilstm_mix2+lex": {
+      "napiš": {
+        "n": 6,
+        "acc": 0.8333333333333334
+      },
+      "můžem": {
+        "n": 10,
+        "acc": 0.9
+      },
+      "můžeme": {
+        "n": 92,
+        "acc": 1.0
+      },
+      "dneska": {
+        "n": 71,
+        "acc": 1.0
+      },
+      "promiň": {
+        "n": 54,
+        "acc": 1.0
+      },
+      "nestíhám": {
+        "n": 1,
+        "acc": 1.0
+      },
+      "zavolej": {
+        "n": 17,
+        "acc": 1.0
+      },
+      "vrátím": {
+        "n": 24,
+        "acc": 1.0
+      },
+      "řekni": {
+        "n": 117,
+        "acc": 1.0
+      },
+      "počkej": {
+        "n": 64,
+        "acc": 1.0
+      },
+      "víš": {
+        "n": 281,
+        "acc": 1.0
+      },
+      "jdeš": {
+        "n": 38,
+        "acc": 1.0
+      },
+      "máš": {
+        "n": 335,
+        "acc": 1.0
+      },
+      "půjdem": {
+        "n": 7,
+        "acc": 1.0
+      },
+      "nemůžu": {
+        "n": 128,
+        "acc": 1.0
+      },
+      "díky": {
+        "n": 125,
+        "acc": 1.0
+      },
+      "pojď": {
+        "n": 146,
+        "acc": 1.0
+      },
+      "šel": {
+        "n": 42,
+        "acc": 1.0
+      },
+      "byl": {
+        "n": 536,
+        "acc": 1.0
+      },
+      "být": {
+        "n": 429,
+        "acc": 1.0
+      }
+    },
+    "transformer_mix2": {
+      "napiš": {
+        "n": 6,
+        "acc": 0.5
+      },
+      "můžem": {
+        "n": 10,
+        "acc": 1.0
+      },
+      "můžeme": {
+        "n": 92,
+        "acc": 1.0
+      },
+      "dneska": {
+        "n": 71,
+        "acc": 1.0
+      },
+      "promiň": {
+        "n": 54,
+        "acc": 1.0
+      },
+      "nestíhám": {
+        "n": 1,
+        "acc": 1.0
+      },
+      "zavolej": {
+        "n": 17,
+        "acc": 1.0
+      },
+      "vrátím": {
+        "n": 24,
+        "acc": 1.0
+      },
+      "řekni": {
+        "n": 117,
+        "acc": 1.0
+      },
+      "počkej": {
+        "n": 64,
+        "acc": 1.0
+      },
+      "víš": {
+        "n": 281,
+        "acc": 1.0
+      },
+      "jdeš": {
+        "n": 38,
+        "acc": 1.0
+      },
+      "máš": {
+        "n": 335,
+        "acc": 1.0
+      },
+      "půjdem": {
+        "n": 7,
+        "acc": 1.0
+      },
+      "nemůžu": {
+        "n": 128,
+        "acc": 1.0
+      },
+      "díky": {
+        "n": 125,
+        "acc": 1.0
+      },
+      "pojď": {
+        "n": 146,
+        "acc": 1.0
+      },
+      "šel": {
+        "n": 42,
+        "acc": 1.0
+      },
+      "byl": {
+        "n": 536,
+        "acc": 1.0
+      },
+      "být": {
+        "n": 429,
+        "acc": 1.0
+      }
+    },
+    "transformer_mix2+lex": {
+      "napiš": {
+        "n": 6,
+        "acc": 0.6666666666666666
+      },
+      "můžem": {
+        "n": 10,
+        "acc": 1.0
+      },
+      "můžeme": {
+        "n": 92,
+        "acc": 1.0
+      },
+      "dneska": {
+        "n": 71,
+        "acc": 1.0
+      },
+      "promiň": {
+        "n": 54,
+        "acc": 1.0
+      },
+      "nestíhám": {
+        "n": 1,
+        "acc": 1.0
+      },
+      "zavolej": {
+        "n": 17,
+        "acc": 1.0
+      },
+      "vrátím": {
+        "n": 24,
+        "acc": 1.0
+      },
+      "řekni": {
+        "n": 117,
+        "acc": 1.0
+      },
+      "počkej": {
+        "n": 64,
+        "acc": 1.0
+      },
+      "víš": {
+        "n": 281,
+        "acc": 1.0
+      },
+      "jdeš": {
+        "n": 38,
+        "acc": 1.0
+      },
+      "máš": {
+        "n": 335,
+        "acc": 1.0
+      },
+      "půjdem": {
+        "n": 7,
+        "acc": 1.0
+      },
+      "nemůžu": {
+        "n": 128,
+        "acc": 1.0
+      },
+      "díky": {
+        "n": 125,
+        "acc": 1.0
+      },
+      "pojď": {
+        "n": 146,
+        "acc": 1.0
+      },
+      "šel": {
+        "n": 42,
+        "acc": 1.0
+      },
+      "byl": {
+        "n": 536,
+        "acc": 1.0
+      },
+      "být": {
+        "n": 429,
+        "acc": 1.0
+      }
+    }
+  },
+  "demo": [
+    {
+      "input": "ahoj, dneska nestiham, muzem se sejit az zitra vecer? napis kdy ti to vyhovuje",
+      "dictionary": "ahoj, dneška nestiham, mužem se sejít až zítra večer? nápis kdy ti to vyhovuje",
+      "dictionary_mix": "ahoj, dneska nestíhám, mužem se sejít až zítra večer? nápis kdy ti to vyhovuje",
+      "bilstm": "ahoj, dneška nestíhám, mužem se sejít až zítra večer? nápis kdy ti to vyhovuje",
+      "bilstm_mix": "ahoj, dneska nestíhám, můžem se sejít až zítra večer? nápiš kdy ti to vyhovuje",
+      "bilstm_mix+lex": "ahoj, dneska nestíhám, můžem se sejít až zítra večer? nápis kdy ti to vyhovuje",
+      "transformer": "ahoj, dneška nestíhám, můžem se sejít až žítra večer? nápis kdy ti to vyhovuje",
+      "transformer_mix": "ahoj, dneska nestíhám, můžem se sejít až zítra večer? nápis kdy ti to vyhovuje",
+      "transformer_mix+lex": "ahoj, dneska nestíhám, můžem se sejít až zítra večer? nápis kdy ti to vyhovuje",
+      "bilstm_mix2": "ahoj, dneska nestíhám, můžem se sejít až zítra večer? napiš kdy ti to vyhovuje",
+      "bilstm_mix2+lex": "ahoj, dneska nestíhám, můžem se sejít až zítra večer? napiš kdy ti to vyhovuje",
+      "transformer_mix2": "ahoj, dneska nestíhám, můžem se sejít až zítra večer? nápiš kdy ti to vyhovuje",
+      "transformer_mix2+lex": "ahoj, dneska nestíhám, můžem se sejít až zítra večer? napiš kdy ti to vyhovuje"
+    },
+    {
+      "input": "Muzeme uz jit domu? Uz me boli nohy.",
+      "dictionary": "Můžeme už jít domů? Už me bolí nohy.",
+      "dictionary_mix": "Můžeme už jít domů? Už mě bolí nohy.",
+      "bilstm": "Můžeme už jít domů? Už mě bolí nohy.",
+      "bilstm_mix": "Můžeme už jít domů? Už mě bolí nohy.",
+      "bilstm_mix+lex": "Můžeme už jít domů? Už mě bolí nohy.",
+      "transformer": "Můžeme už jít domu? Už mě boli nohy.",
+      "transformer_mix": "Můžeme už jít domů? Už mě bolí nohy.",
+      "transformer_mix+lex": "Můžeme už jít domů? Už mě bolí nohy.",
+      "bilstm_mix2": "Můžeme už jít domů? Už mě bolí nohy.",
+      "bilstm_mix2+lex": "Můžeme už jít domů? Už mě bolí nohy.",
+      "transformer_mix2": "Můžeme už jít domů? Už mě bolí nohy.",
+      "transformer_mix2+lex": "Můžeme už jít domů? Už mě bolí nohy."
+    },
+    {
+      "input": "Zavolej mi pak, jo? Musim ti neco rict.",
+      "dictionary": "Zavolej mi pak, jo? Musím ti něco říct.",
+      "dictionary_mix": "Zavolej mi pak, jo? Musím ti něco říct.",
+      "bilstm": "Zavolej mi pak, jo? Musim ti něco říct.",
+      "bilstm_mix": "Zavolej mi pak, jo? Musím ti něco říct.",
+      "bilstm_mix+lex": "Zavolej mi pak, jo? Musím ti něco říct.",
+      "transformer": "Zavolej mi pak, jo? Musím ti něco říct.",
+      "transformer_mix": "Zavolej mi pak, jo? Musím ti něco říct.",
+      "transformer_mix+lex": "Zavolej mi pak, jo? Musím ti něco říct.",
+      "bilstm_mix2": "Zavolej mi pak, jo? Musím ti něco říct.",
+      "bilstm_mix2+lex": "Zavolej mi pak, jo? Musím ti něco říct.",
+      "transformer_mix2": "Zavolej mi pak, jo? Musím ti něco říct.",
+      "transformer_mix2+lex": "Zavolej mi pak, jo? Musím ti něco říct."
+    },
+    {
+      "input": "Promin, nestihnu to, prijdu asi o pul hodiny pozdeji.",
+      "dictionary": "Promiň, nestihnu to, přijdu asi o půl hodiny později.",
+      "dictionary_mix": "Promiň, nestihnu to, přijdu asi o půl hodiny později.",
+      "bilstm": "Promin, nestihnu to, přijdu asi o půl hodiny později.",
+      "bilstm_mix": "Promiň, nestihnu to, přijdu asi o půl hodiny později.",
+      "bilstm_mix+lex": "Promiň, nestihnu to, přijdu asi o půl hodiny později.",
+      "transformer": "Promín, nestihnu to, přijdu asi o půl hodiny později.",
+      "transformer_mix": "Promiň, nestihnu to, přijdu asi o půl hodiny později.",
+      "transformer_mix+lex": "Promiň, nestihnu to, přijdu asi o půl hodiny později.",
+      "bilstm_mix2": "Promiň, nestihnu to, přijdu asi o půl hodiny později.",
+      "bilstm_mix2+lex": "Promiň, nestihnu to, přijdu asi o půl hodiny později.",
+      "transformer_mix2": "Promiň, nestihnu to, přijdu asi o půl hodiny později.",
+      "transformer_mix2+lex": "Promiň, nestihnu to, přijdu asi o půl hodiny později."
+    },
+    {
+      "input": "Myslim, ze se vrati ze skoly pozdeji. Rada mestske casti schvalila novou radu pravidel pro parkovani.",
+      "dictionary": "Myslím, že se vrátí že školy později. Řada městské části schválila novou řádu pravidel pro parkování.",
+      "dictionary_mix": "Myslím, že se vrátí že školy později. Ráda městské části schválila novou řádu pravidel pro parkování.",
+      "bilstm": "Myslím, že se vrátí ze školy později. Rada městské části schválila novou řadu pravidel pro parkování.",
+      "bilstm_mix": "Myslím, že se vrátí ze školy později. Rada městské části schválila novou řadu pravidel pro parkování.",
+      "bilstm_mix+lex": "Myslím, že se vrátí ze školy později. Rada městské části schválila novou řadu pravidel pro parkování.",
+      "transformer": "Myslím, že se vrátí ze školy později. Rada městské části schválila novou řadu pravidel pro parkování.",
+      "transformer_mix": "Myslím, že se vrátí ze školy později. Ráda městské části schválila novou řadu pravidel pro parkování.",
+      "transformer_mix+lex": "Myslím, že se vrátí ze školy později. Ráda městské části schválila novou řadu pravidel pro parkování.",
+      "bilstm_mix2": "Myslím, že se vrátí ze školy později. Řada městské části schválila novou řadu pravidel pro parkování.",
+      "bilstm_mix2+lex": "Myslím, že se vrátí ze školy později. Řada městské části schválila novou řadu pravidel pro parkování.",
+      "transformer_mix2": "Myslím, že se vrátí ze školy později. Ráda městské části schválila novou řadu pravidel pro parkování.",
+      "transformer_mix2+lex": "Myslím, že se vrátí ze školy později. Ráda městské části schválila novou řadu pravidel pro parkování."
+    }
+  ]
+}

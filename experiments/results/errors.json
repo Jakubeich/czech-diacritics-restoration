@@ -1,0 +1,1124 @@
+{
+  "dictionary": {
+    "top_errors": [
+      [
+        "ze → že",
+        1513
+      ],
+      [
+        "č → c",
+        261
+      ],
+      [
+        "jí → ji",
+        243
+      ],
+      [
+        "obci → obcí",
+        160
+      ],
+      [
+        "lodí → lodi",
+        151
+      ],
+      [
+        "nově → nové",
+        150
+      ],
+      [
+        "řady → rady",
+        147
+      ],
+      [
+        "států → státu",
+        145
+      ],
+      [
+        "zemí → zemi",
+        135
+      ],
+      [
+        "jedna → jedná",
+        132
+      ],
+      [
+        "řadu → řádu",
+        129
+      ],
+      [
+        "stejné → stejně",
+        122
+      ],
+      [
+        "částí → části",
+        121
+      ],
+      [
+        "společností → společnosti",
+        119
+      ],
+      [
+        "tří → tři",
+        118
+      ],
+      [
+        "druhý → druhy",
+        114
+      ],
+      [
+        "dětí → děti",
+        107
+      ],
+      [
+        "domu → domů",
+        97
+      ],
+      [
+        "důvodů → důvodu",
+        93
+      ],
+      [
+        "česky → český",
+        87
+      ],
+      [
+        "prací → práci",
+        85
+      ],
+      [
+        "Ze → Že",
+        83
+      ],
+      [
+        "pomoci → pomocí",
+        82
+      ],
+      [
+        "sezoně → sezóně",
+        81
+      ],
+      [
+        "zápasu → zápasů",
+        78
+      ]
+    ],
+    "by_category": {
+      "jednoznačné": {
+        "acc": 0.9966813198269421,
+        "n": 805742
+      },
+      "víceznačné": {
+        "acc": 0.7603553010699408,
+        "n": 108978
+      },
+      "neznámé (OOV)": {
+        "acc": 0.5639572689270785,
+        "n": 21530
+      }
+    },
+    "context_pairs": {
+      "byt": {
+        "acc": 0.9606481481481481,
+        "n": 864,
+        "variants": {
+          "být": 830,
+          "byť": 28,
+          "byt": 6
+        }
+      },
+      "sel": {
+        "acc": 1.0,
+        "n": 27,
+        "variants": {
+          "šel": 27
+        }
+      },
+      "pak": {
+        "acc": 1.0,
+        "n": 967,
+        "variants": {
+          "pak": 967
+        }
+      },
+      "ze": {
+        "acc": 0.6415263748597082,
+        "n": 4455,
+        "variants": {
+          "že": 2858,
+          "ze": 1597
+        }
+      },
+      "dal": {
+        "acc": 0.6858407079646017,
+        "n": 226,
+        "variants": {
+          "dal": 155,
+          "dál": 71
+        }
+      },
+      "rada": {
+        "acc": 0.6271929824561403,
+        "n": 228,
+        "variants": {
+          "řada": 143,
+          "rada": 71,
+          "ráda": 14
+        }
+      },
+      "tim": {
+        "acc": 0.9782608695652174,
+        "n": 460,
+        "variants": {
+          "tím": 450,
+          "tim": 10
+        }
+      },
+      "nasi": {
+        "acc": 0.8,
+        "n": 35,
+        "variants": {
+          "naší": 28,
+          "naši": 5,
+          "nasi": 2
+        }
+      },
+      "jeji": {
+        "acc": 1.0,
+        "n": 843,
+        "variants": {
+          "její": 843
+        }
+      },
+      "mel": {
+        "acc": 0.9967051070840197,
+        "n": 607,
+        "variants": {
+          "měl": 605,
+          "mel": 2
+        }
+      },
+      "vyrobu": {
+        "acc": 1.0,
+        "n": 66,
+        "variants": {
+          "výrobu": 66
+        }
+      },
+      "zda": {
+        "acc": 0.7545454545454545,
+        "n": 110,
+        "variants": {
+          "zda": 83,
+          "zdá": 27
+        }
+      },
+      "byly": {
+        "acc": 1.0,
+        "n": 1362,
+        "variants": {
+          "byly": 1362
+        }
+      },
+      "dobe": {
+        "acc": 1.0,
+        "n": 660,
+        "variants": {
+          "době": 660
+        }
+      },
+      "pri": {
+        "acc": 0.9974968710888611,
+        "n": 1598,
+        "variants": {
+          "při": 1594,
+          "pri": 3,
+          "pří": 1
+        }
+      },
+      "mira": {
+        "acc": 0.75,
+        "n": 16,
+        "variants": {
+          "míra": 12,
+          "mira": 4
+        }
+      },
+      "cele": {
+        "acc": 0.7787356321839081,
+        "n": 348,
+        "variants": {
+          "celé": 271,
+          "čele": 76,
+          "cele": 1
+        }
+      },
+      "jiz": {
+        "acc": 0.9823477493380406,
+        "n": 1133,
+        "variants": {
+          "již": 1113,
+          "jíž": 20
+        }
+      },
+      "uz": {
+        "acc": 1.0,
+        "n": 411,
+        "variants": {
+          "už": 411
+        }
+      },
+      "vsak": {
+        "acc": 1.0,
+        "n": 1305,
+        "variants": {
+          "však": 1305
+        }
+      }
+    },
+    "by_length": {
+      "1–10": {
+        "acc": 0.9599373652022336,
+        "n": 135388
+      },
+      "11–20": {
+        "acc": 0.9596145543225048,
+        "n": 421538
+      },
+      "21–30": {
+        "acc": 0.9591146329383976,
+        "n": 262490
+      },
+      "31–40": {
+        "acc": 0.9574840540051107,
+        "n": 99398
+      },
+      "41+": {
+        "acc": 0.9557237898600597,
+        "n": 17436
+      }
+    }
+  },
+  "bilstm": {
+    "top_errors": [
+      [
+        "jí → ji",
+        158
+      ],
+      [
+        "sezoně → sezóně",
+        81
+      ],
+      [
+        "jejích → jejich",
+        64
+      ],
+      [
+        "sezony → sezóny",
+        62
+      ],
+      [
+        "spropitné → spropitně",
+        41
+      ],
+      [
+        "jím → jim",
+        39
+      ],
+      [
+        "společností → společnosti",
+        36
+      ],
+      [
+        "pomoci → pomocí",
+        35
+      ],
+      [
+        "ji → jí",
+        28
+      ],
+      [
+        "že → ze",
+        28
+      ],
+      [
+        "svojí → svoji",
+        25
+      ],
+      [
+        "miliónů → milionů",
+        25
+      ],
+      [
+        "Ján → Jan",
+        24
+      ],
+      [
+        "ni → ní",
+        23
+      ],
+      [
+        "tří → tři",
+        22
+      ],
+      [
+        "částí → části",
+        22
+      ],
+      [
+        "ní → ni",
+        22
+      ],
+      [
+        "rady → řady",
+        21
+      ],
+      [
+        "ze → že",
+        21
+      ],
+      [
+        "listu → listů",
+        21
+      ],
+      [
+        "dál → dal",
+        20
+      ],
+      [
+        "Vladimir → Vladimír",
+        20
+      ],
+      [
+        "lodi → lodí",
+        19
+      ],
+      [
+        "obrazu → obrazů",
+        19
+      ],
+      [
+        "Vita → Víta",
+        18
+      ]
+    ],
+    "by_category": {
+      "jednoznačné": {
+        "acc": 0.9918435429703305,
+        "n": 805742
+      },
+      "víceznačné": {
+        "acc": 0.8988603204316468,
+        "n": 108978
+      },
+      "neznámé (OOV)": {
+        "acc": 0.8345099860659545,
+        "n": 21530
+      }
+    },
+    "context_pairs": {
+      "byt": {
+        "acc": 0.9872685185185185,
+        "n": 864,
+        "variants": {
+          "být": 830,
+          "byť": 28,
+          "byt": 6
+        }
+      },
+      "sel": {
+        "acc": 1.0,
+        "n": 27,
+        "variants": {
+          "šel": 27
+        }
+      },
+      "pak": {
+        "acc": 1.0,
+        "n": 967,
+        "variants": {
+          "pak": 967
+        }
+      },
+      "ze": {
+        "acc": 0.9887766554433222,
+        "n": 4455,
+        "variants": {
+          "že": 2858,
+          "ze": 1597
+        }
+      },
+      "dal": {
+        "acc": 0.8849557522123894,
+        "n": 226,
+        "variants": {
+          "dal": 155,
+          "dál": 71
+        }
+      },
+      "rada": {
+        "acc": 0.793859649122807,
+        "n": 228,
+        "variants": {
+          "řada": 143,
+          "rada": 71,
+          "ráda": 14
+        }
+      },
+      "tim": {
+        "acc": 0.991304347826087,
+        "n": 460,
+        "variants": {
+          "tím": 450,
+          "tim": 10
+        }
+      },
+      "nasi": {
+        "acc": 0.7714285714285715,
+        "n": 35,
+        "variants": {
+          "naší": 28,
+          "naši": 5,
+          "nasi": 2
+        }
+      },
+      "jeji": {
+        "acc": 1.0,
+        "n": 843,
+        "variants": {
+          "její": 843
+        }
+      },
+      "mel": {
+        "acc": 1.0,
+        "n": 607,
+        "variants": {
+          "měl": 605,
+          "mel": 2
+        }
+      },
+      "vyrobu": {
+        "acc": 1.0,
+        "n": 66,
+        "variants": {
+          "výrobu": 66
+        }
+      },
+      "zda": {
+        "acc": 0.9272727272727272,
+        "n": 110,
+        "variants": {
+          "zda": 83,
+          "zdá": 27
+        }
+      },
+      "byly": {
+        "acc": 1.0,
+        "n": 1362,
+        "variants": {
+          "byly": 1362
+        }
+      },
+      "dobe": {
+        "acc": 1.0,
+        "n": 660,
+        "variants": {
+          "době": 660
+        }
+      },
+      "pri": {
+        "acc": 0.9981226533166458,
+        "n": 1598,
+        "variants": {
+          "při": 1594,
+          "pri": 3,
+          "pří": 1
+        }
+      },
+      "mira": {
+        "acc": 0.9375,
+        "n": 16,
+        "variants": {
+          "míra": 12,
+          "mira": 4
+        }
+      },
+      "cele": {
+        "acc": 0.8850574712643678,
+        "n": 348,
+        "variants": {
+          "celé": 271,
+          "čele": 76,
+          "cele": 1
+        }
+      },
+      "jiz": {
+        "acc": 0.9876434245366285,
+        "n": 1133,
+        "variants": {
+          "již": 1113,
+          "jíž": 20
+        }
+      },
+      "uz": {
+        "acc": 1.0,
+        "n": 411,
+        "variants": {
+          "už": 411
+        }
+      },
+      "vsak": {
+        "acc": 1.0,
+        "n": 1305,
+        "variants": {
+          "však": 1305
+        }
+      }
+    },
+    "by_length": {
+      "1–10": {
+        "acc": 0.9755665199279109,
+        "n": 135388
+      },
+      "11–20": {
+        "acc": 0.9779782605601393,
+        "n": 421538
+      },
+      "21–30": {
+        "acc": 0.9778315364394834,
+        "n": 262490
+      },
+      "31–40": {
+        "acc": 0.9766997323889817,
+        "n": 99398
+      },
+      "41+": {
+        "acc": 0.9752810277586602,
+        "n": 17436
+      }
+    }
+  },
+  "transformer": {
+    "top_errors": [
+      [
+        "jí → ji",
+        157
+      ],
+      [
+        "sezoně → sezóně",
+        78
+      ],
+      [
+        "jejích → jejich",
+        77
+      ],
+      [
+        "ji → jí",
+        72
+      ],
+      [
+        "že → ze",
+        67
+      ],
+      [
+        "pomoci → pomocí",
+        65
+      ],
+      [
+        "sezony → sezóny",
+        62
+      ],
+      [
+        "společností → společnosti",
+        61
+      ],
+      [
+        "tří → tři",
+        48
+      ],
+      [
+        "nově → nové",
+        47
+      ],
+      [
+        "částí → části",
+        46
+      ],
+      [
+        "jím → jim",
+        39
+      ],
+      [
+        "lodí → lodi",
+        38
+      ],
+      [
+        "prací → práci",
+        35
+      ],
+      [
+        "dětí → děti",
+        34
+      ],
+      [
+        "ze → že",
+        34
+      ],
+      [
+        "ni → ní",
+        33
+      ],
+      [
+        "lidi → lidí",
+        32
+      ],
+      [
+        "lodi → lodí",
+        32
+      ],
+      [
+        "spropitné → spropitně",
+        31
+      ],
+      [
+        "domu → domů",
+        30
+      ],
+      [
+        "česky → český",
+        30
+      ],
+      [
+        "dal → dál",
+        29
+      ],
+      [
+        "metru → metrů",
+        28
+      ],
+      [
+        "společnosti → společností",
+        28
+      ]
+    ],
+    "by_category": {
+      "jednoznačné": {
+        "acc": 0.9817981438227125,
+        "n": 805742
+      },
+      "víceznačné": {
+        "acc": 0.8426838444456679,
+        "n": 108978
+      },
+      "neznámé (OOV)": {
+        "acc": 0.7933116581514166,
+        "n": 21530
+      }
+    },
+    "context_pairs": {
+      "byt": {
+        "acc": 0.9606481481481481,
+        "n": 864,
+        "variants": {
+          "být": 830,
+          "byť": 28,
+          "byt": 6
+        }
+      },
+      "sel": {
+        "acc": 0.9629629629629629,
+        "n": 27,
+        "variants": {
+          "šel": 27
+        }
+      },
+      "pak": {
+        "acc": 1.0,
+        "n": 967,
+        "variants": {
+          "pak": 967
+        }
+      },
+      "ze": {
+        "acc": 0.9768799102132435,
+        "n": 4455,
+        "variants": {
+          "že": 2858,
+          "ze": 1597
+        }
+      },
+      "dal": {
+        "acc": 0.7964601769911505,
+        "n": 226,
+        "variants": {
+          "dal": 155,
+          "dál": 71
+        }
+      },
+      "rada": {
+        "acc": 0.7631578947368421,
+        "n": 228,
+        "variants": {
+          "řada": 143,
+          "rada": 71,
+          "ráda": 14
+        }
+      },
+      "tim": {
+        "acc": 0.9891304347826086,
+        "n": 460,
+        "variants": {
+          "tím": 450,
+          "tim": 10
+        }
+      },
+      "nasi": {
+        "acc": 0.8,
+        "n": 35,
+        "variants": {
+          "naší": 28,
+          "naši": 5,
+          "nasi": 2
+        }
+      },
+      "jeji": {
+        "acc": 0.99644128113879,
+        "n": 843,
+        "variants": {
+          "její": 843
+        }
+      },
+      "mel": {
+        "acc": 1.0,
+        "n": 607,
+        "variants": {
+          "měl": 605,
+          "mel": 2
+        }
+      },
+      "vyrobu": {
+        "acc": 1.0,
+        "n": 66,
+        "variants": {
+          "výrobu": 66
+        }
+      },
+      "zda": {
+        "acc": 0.9181818181818182,
+        "n": 110,
+        "variants": {
+          "zda": 83,
+          "zdá": 27
+        }
+      },
+      "byly": {
+        "acc": 1.0,
+        "n": 1362,
+        "variants": {
+          "byly": 1362
+        }
+      },
+      "dobe": {
+        "acc": 0.9984848484848485,
+        "n": 660,
+        "variants": {
+          "době": 660
+        }
+      },
+      "pri": {
+        "acc": 0.9981226533166458,
+        "n": 1598,
+        "variants": {
+          "při": 1594,
+          "pri": 3,
+          "pří": 1
+        }
+      },
+      "mira": {
+        "acc": 0.75,
+        "n": 16,
+        "variants": {
+          "míra": 12,
+          "mira": 4
+        }
+      },
+      "cele": {
+        "acc": 0.8505747126436781,
+        "n": 348,
+        "variants": {
+          "celé": 271,
+          "čele": 76,
+          "cele": 1
+        }
+      },
+      "jiz": {
+        "acc": 0.9823477493380406,
+        "n": 1133,
+        "variants": {
+          "již": 1113,
+          "jíž": 20
+        }
+      },
+      "uz": {
+        "acc": 1.0,
+        "n": 411,
+        "variants": {
+          "už": 411
+        }
+      },
+      "vsak": {
+        "acc": 1.0,
+        "n": 1305,
+        "variants": {
+          "však": 1305
+        }
+      }
+    },
+    "by_length": {
+      "1–10": {
+        "acc": 0.9631872839542648,
+        "n": 135388
+      },
+      "11–20": {
+        "acc": 0.9635714929614887,
+        "n": 421538
+      },
+      "21–30": {
+        "acc": 0.9601203855384967,
+        "n": 262490
+      },
+      "31–40": {
+        "acc": 0.9532586168735789,
+        "n": 99398
+      },
+      "41+": {
+        "acc": 0.9537738013305804,
+        "n": 17436
+      }
+    }
+  },
+  "examples": [
+    {
+      "input": "Tristan, syn princezny Uny, dcery krale Hromotvrzi, se jako posledni dedic kralovske krve stava kralem a Yvaine kralovnou.",
+      "reference": "Tristan, syn princezny Uny, dcery krále Hromotvrzi, se jako poslední dědic královské krve stává králem a Yvaine královnou.",
+      "dictionary": "Tristan, syn princezny Uny, dcery krále Hromotvrzi, se jako poslední dědic královské krve stává králem a Yvaine královnou.",
+      "bilstm": "Tristan, syn princezny Uny, dcery krále Hromotvrzí, se jako poslední dědic královské krve stává králem a Yvaině královnou.",
+      "transformer": "Trištan, syn princezny Uny, dcery krále Hromotvrzí, se jako poslední dědic královské krve stává králem a Yvaine královnou."
+    },
+    {
+      "input": "Hudebni skladatel Ladislav Vycpalek byl jeho bratrancem.",
+      "reference": "Hudební skladatel Ladislav Vycpálek byl jeho bratrancem.",
+      "dictionary": "Hudební skladatel Ladislav Vycpálek byl jeho bratrancem.",
+      "bilstm": "Hudební skladatel Ladislav Vyčpálek byl jeho bratrancem.",
+      "transformer": "Hudební skladatel Ladislav Vycpálek byl jeho bratrancem."
+    },
+    {
+      "input": "Svou profesi registrovala pod znackou Photographin – nemeckym slovem, ktere melo jasne odkazovat na to, ze byla zena.",
+      "reference": "Svou profesi registrovala pod značkou Photographin – německým slovem, které mělo jasně odkazovat na to, že byla žena.",
+      "dictionary": "Svou profesí registrovala pod značkou Photographin – německým slovem, které mělo jasné odkazovat na to, že byla žena.",
+      "bilstm": "Svou profesí registrovala pod značkou Photographin – německým slovem, které mělo jasně odkazovat na to, že byla žena.",
+      "transformer": "Svou profesí registrovala pod značkou Photographin – německým slovem, které mělo jasně odkazovat na to, že byla žena."
+    },
+    {
+      "input": "V roce 2009 ziskal pro Ukrajinu prvni titul mistra sveta a v roce 2012 se odjizdel jak jeden z favoritu na olympijske hry v Londyne.",
+      "reference": "V roce 2009 získal pro Ukrajinu první titul mistra světa a v roce 2012 se odjížděl jak jeden z favoritů na olympijské hry v Londýně.",
+      "dictionary": "V roce 2009 získal pro Ukrajinu první titul mistra světa a v roce 2012 se odjížděl jak jeden z favoritů na olympijské hry v Londýně.",
+      "bilstm": "V roce 2009 získal pro Ukrajinu první titul mistra světa a v roce 2012 se odjížděl jak jeden z favoritů na olympijské hry v Londýně.",
+      "transformer": "V roce 2009 získal pro Ukrajinu první titul mistra světa a v roce 2012 se odjížděl jak jeden z favoritu na olympijské hry v Londýně."
+    },
+    {
+      "input": "Vetsinu toho, co o nem dnes vime, o nem napsalo jedno z jeho „duchovnich deti“, Nikolaj Motovilov.",
+      "reference": "Většinu toho, co o něm dnes víme, o něm napsalo jedno z jeho „duchovních dětí“, Nikolaj Motovilov.",
+      "dictionary": "Většinu toho, co o něm dnes víme, o něm napsalo jedno z jeho „duchovních děti“, Nikolaj Motovilov.",
+      "bilstm": "Většinu toho, co o něm dnes víme, o něm napsalo jedno z jeho „duchovních dětí“, Nikolaj Motovilov.",
+      "transformer": "Většinu toho, co o něm dnes víme, o něm napsalo jedno z jeho „duchovních dětí“, Nikolaj Motovilov."
+    },
+    {
+      "input": "Lze ji obnovovat i rychleji tim, ze se vyspite v hotelu nebo kasarnach nebo pouzijete jednorazove lektvary a dalsi zvlastni bonusy.",
+      "reference": "Lze ji obnovovat i rychleji tím, že se vyspíte v hotelu nebo kasárnách nebo použijete jednorázové lektvary a další zvláštní bonusy.",
+      "dictionary": "Lze ji obnovovat i rychleji tím, že se vyspite v hotelu nebo kasárnách nebo použijete jednorázové lektvary a další zvláštní bonusy.",
+      "bilstm": "Lze ji obnovovat i rychleji tím, že se vyspíte v hotelu nebo kasárnách nebo použijete jednorázové lektvary a další zvláštní bonusy.",
+      "transformer": "Lze ji obnovovat i rychleji tím, že se vyspitě v hotelu nebo kasárnách nebo použijete jednorázové lektvary a další zvláštní bonusy."
+    },
+    {
+      "input": "12. zari byly symboly zastupitelstvem schvaleny, a protoze nemely vliv na popis symbolu, nemusely byt jiz v podvyboru projednavany.",
+      "reference": "12. září byly symboly zastupitelstvem schváleny, a protože neměly vliv na popis symbolů, nemusely být již v podvýboru projednávány.",
+      "dictionary": "12. září byly symboly zastupitelstvem schváleny, a protože neměly vliv na popis symbolů, nemusely být již v podvýboru projednávány.",
+      "bilstm": "12. září byly symboly zastupitelstvem schváleny, a protože neměly vliv na popis symbolů, nemusely být již v podvýboru projednávány.",
+      "transformer": "12. září byly symboly zastupitelstvem schváleny, a protože neměly vliv na popis symbolu, nemusely být již v podvýboru projednávány."
+    },
+    {
+      "input": "V cervnu 2011 na svem webu FC United zverejnil podrobne informace o planu na novy stadion v Broadhurst Park v Mostonu .",
+      "reference": "V červnu 2011 na svém webu FC United zveřejnil podrobné informace o plánu na nový stadion v Broadhurst Park v Mostonu .",
+      "dictionary": "V červnu 2011 na svém webu FC United zveřejnil podrobně informace o plánu na nový stadion v Broadhurst Park v Mostonu .",
+      "bilstm": "V červnu 2011 na svém webu FC United zveřejnil podrobné informace o plánu na nový stadion v Broadhurst Park v Mostonu .",
+      "transformer": "V červnu 2011 na svém webu FC United zveřejnil podrobné informace o plánu na nový stadion v Broadhurst Park v Mostonu ."
+    },
+    {
+      "input": "Lihnuti je nejnebezpecnejsi casti modraskova zivota, jelikoz prestava vylucovat atraktanty, diky nimz ho mravenci nerozpoznali.",
+      "reference": "Líhnutí je nejnebezpečnější částí modráskova života, jelikož přestává vylučovat atraktanty, díky nimž ho mravenci nerozpoznali.",
+      "dictionary": "Líhnutí je nejnebezpečnější části modraskova života, jelikož přestává vylučovat atraktanty, díky nímž ho mravenci nerozpoznali.",
+      "bilstm": "Líhnutí je nejnebezpečnější částí modrásková života, jelikož přestává vylučovat atraktanty, díky nimž ho mravenci nerozpoznali.",
+      "transformer": "Líhnutí je nejnebezpečnější částí modrášková života, jelikož přestává vylučovat atraktanty, díky nimž ho mravenci nerozpoznali."
+    },
+    {
+      "input": "Pohrbu se ucastni jen tri lide – jeji milenec Chinaski, jeji syn Larry a dusevne vysinuta sestra majitelky hotelu Marcia.",
+      "reference": "Pohřbu se účastní jen tři lidé – její milenec Chinaski, její syn Larry a duševně vyšinutá sestra majitelky hotelu Marcia.",
+      "dictionary": "Pohřbu se účastní jen tři lidé – její milenec Chinaski, její syn Larry a duševně vyšinutá sestra majitelky hotelu Marcia.",
+      "bilstm": "Pohřbu se účastní jen tři lidé – její milenec Chinaski, její syn Larry a duševně vyšinutá sestra majitelky hotelu Marcia.",
+      "transformer": "Pohřbu se účastní jen tři lidé – její milenec Chinaski, její syn Larry a duševně vysinuta sestra majitelky hotelu Marcia."
+    },
+    {
+      "input": "S prvni zenou Karolinou Augustou se ozenil roku 1808. Par nemel deti a byl rozveden roku 1814.",
+      "reference": "S první ženou Karolínou Augustou se oženil roku 1808. Pár neměl děti a byl rozveden roku 1814.",
+      "dictionary": "S první ženou Karolínou Augustou se oženil roku 1808. Pár neměl děti a byl rozveden roku 1814.",
+      "bilstm": "S první ženou Karolínou Augustou se oženil roku 1808. Pár neměl děti a byl rozveden roku 1814.",
+      "transformer": "S první ženou Karolinou Augustou se oženil roku 1808. Pár neměl děti a byl rozveden roku 1814."
+    },
+    {
+      "input": "Lipenky jsou velice vhodne pro hydroponii.",
+      "reference": "Lípěnky jsou velice vhodné pro hydroponii.",
+      "dictionary": "Lipenky jsou velice vhodné pro hydroponii.",
+      "bilstm": "Lipenky jsou velice vhodné pro hydroponii.",
+      "transformer": "Lípenky jsou velice vhodné pro hydroponii."
+    },
+    {
+      "input": "Ponorka UF2 (ex La Favorite) byla dokoncena s nemeckym vybavenim.",
+      "reference": "Ponorka UF2 (ex La Favorite) byla dokončena s německým vybavením.",
+      "dictionary": "Ponorka UF2 (ex La Favorité) byla dokončena s německým vybavením.",
+      "bilstm": "Ponorka UF2 (ex La Favorité) byla dokončena s německým vybavením.",
+      "transformer": "Ponorka UF2 (ex La Favorite) byla dokončena s německým vybavením."
+    },
+    {
+      "input": "Granatnictvi melo ve Svetle mnohaletou tradici.",
+      "reference": "Granátnictví mělo ve Světlé mnohaletou tradici.",
+      "dictionary": "Granatnictvi mělo ve Světle mnohaletou tradici.",
+      "bilstm": "Granátnictví mělo ve Světlé mnohaletou tradici.",
+      "transformer": "Granátnictví mělo ve Světle mnohaletou tradici."
+    },
+    {
+      "input": "Pouzivaji se ruzne algoritmy, ve kterych se nejcasteji vyuzivaji znalosti z oblasti delitelnosti cisel.",
+      "reference": "Používají se různé algoritmy, ve kterých se nejčastěji využívají znalosti z oblasti dělitelnosti čísel.",
+      "dictionary": "Používají se různé algoritmy, ve kterých se nejčastěji využívají znalosti z oblasti dělitelností čísel.",
+      "bilstm": "Používají se různé algoritmy, ve kterých se nejčastěji využívají znalosti z oblasti dělitelnosti čísel.",
+      "transformer": "Používají se různé algoritmy, ve kterých se nejčastěji využívají znalosti z oblasti dělitelnosti čísel."
+    }
+  ],
+  "ood_examples": {
+    "neformalni": [
+      {
+        "input": "Ahoj, dneska to nestihnu, muzeme se sejit az zitra vecer?",
+        "reference": "Ahoj, dneska to nestihnu, můžeme se sejít až zítra večer?",
+        "dictionary": "Ahoj, dneška to nestihnu, můžeme se sejít až zítra večer?",
+        "bilstm": "Ahoj, dneška to nestihnu, můžeme se sejít až zítra večer?",
+        "transformer": "Ahoj, dneška to nestihnu, můžeme se sejít až žítra večer?"
+      },
+      {
+        "input": "Jsem v praci do sesti, pak muzu prijet.",
+        "reference": "Jsem v práci do šesti, pak můžu přijet.",
+        "dictionary": "Jsem v práci do šesti, pak mužů přijet.",
+        "bilstm": "Jsem v práci do šesti, pak mužů přijet.",
+        "transformer": "Jsem v práci do šesti, pak mužů přijet."
+      },
+      {
+        "input": "Diky moc, uz jsem to dostal.",
+        "reference": "Díky moc, už jsem to dostal.",
+        "dictionary": "Díky moc, už jsem to dostal.",
+        "bilstm": "Díky moc, už jsem to dostal.",
+        "transformer": "Díky moc, už jsem to dostal."
+      },
+      {
+        "input": "Kde jsi? Cekam pred kinem uz dvacet minut.",
+        "reference": "Kde jsi? Čekám před kinem už dvacet minut.",
+        "dictionary": "Kde jsi? Čekám před kinem už dvacet minut.",
+        "bilstm": "Kde jsi? Čekám před kinem už dvacet minut.",
+        "transformer": "Kde jsi? Čekam před kinem už dvacet minut."
+      },
+      {
+        "input": "Promin, ujel mi autobus, budu tam za ctvrt hodiny.",
+        "reference": "Promiň, ujel mi autobus, budu tam za čtvrt hodiny.",
+        "dictionary": "Promiň, ujel mi autobus, budu tam za čtvrť hodiny.",
+        "bilstm": "Promin, ujel mi autobus, budu tam za čtvrt hodiny.",
+        "transformer": "Promín, ujel mi autobus, budu tam za čtvrť hodiny."
+      },
+      {
+        "input": "Koupis cestou chleba a mleko? Doma nic neni.",
+        "reference": "Koupíš cestou chleba a mléko? Doma nic není.",
+        "dictionary": "Koupíš cestou chleba a mléko? Doma nic není.",
+        "bilstm": "Koupis cestou chléba a mléko? Doma nic není.",
+        "transformer": "Koupis cestou chleba a mléko? Doma nic není."
+      },
+      {
+        "input": "Jo, v pohode, vezmu i neco k piti.",
+        "reference": "Jo, v pohodě, vezmu i něco k pití.",
+        "dictionary": "Jo, v pohodě, vezmu i něco k pití.",
+        "bilstm": "Jo, v pohodě, vezmu i něco k pití.",
+        "transformer": "Jo, v pohodě, vezmu i něco k pití."
+      },
+      {
+        "input": "Mam hlad jako vlk, pujdeme na obed?",
+        "reference": "Mám hlad jako vlk, půjdeme na oběd?",
+        "dictionary": "Mám hlad jako vlk, půjdeme na oběd?",
+        "bilstm": "Mám hlad jako vlk, půjdeme na oběd?",
+        "transformer": "Mám hlad jako vlk, půjdeme na oběd?"
+      }
+    ],
+    "zpravy": [
+      {
+        "input": "Vlada ve stredu schvalila navrh rozpoctu na pristi rok, schodek ma cinit zhruba dve ste miliard korun.",
+        "reference": "Vláda ve středu schválila návrh rozpočtu na příští rok, schodek má činit zhruba dvě stě miliard korun.",
+        "dictionary": "Vláda ve středu schválila návrh rozpočtu na příští rok, schodek má činit zhruba dvě stě miliard korun.",
+        "bilstm": "Vláda ve středu schválila návrh rozpočtu na příští rok, schodek má činit zhruba dvě stě miliard korun.",
+        "transformer": "Vláda ve středu schválila návrh rozpočtu na příšti rok, schodek má činit zhruba dvě sté miliard korun."
+      },
+      {
+        "input": "Ministr financi uvedl, ze uspory se dotknou predevsim provoznich vydaju statni spravy.",
+        "reference": "Ministr financí uvedl, že úspory se dotknou především provozních výdajů státní správy.",
+        "dictionary": "Ministr financí uvedl, že úspory se dotknou především provozních výdajů státní správy.",
+        "bilstm": "Ministr financí uvedl, že úspory se dotknou především provozních výdajů státní správy.",
+        "transformer": "Ministr financí uvedl, že úspory se dotknou především provozních výdajů státní správy."
+      },
+      {
+        "input": "Opozice navrh kritizuje a tvrdi, ze rozpocet nepocita s rustem cen energii.",
+        "reference": "Opozice návrh kritizuje a tvrdí, že rozpočet nepočítá s růstem cen energií.",
+        "dictionary": "Opozice návrh kritizuje a tvrdí, že rozpočet nepočítá s růstem cen energii.",
+        "bilstm": "Opozice návrh kritizuje a tvrdí, že rozpočet nepočítá s růstem cen energií.",
+        "transformer": "Opozice návrh kritizuje a tvrdí, že rozpočet nepočítá s růstem cen energií."
+      },
+      {
+        "input": "Na dalnici D1 u Humpolce se rano srazila tri nakladni auta, provoz v obou smerech stoji.",
+        "reference": "Na dálnici D1 u Humpolce se ráno srazila tři nákladní auta, provoz v obou směrech stojí.",
+        "dictionary": "Na dálnici D1 u Humpolce se ráno srazila tři nákladní auta, provoz v obou směrech stojí.",
+        "bilstm": "Na dálnici D1 u Humpolce se ráno srazila tři nákladní auta, provoz v obou směrech stojí.",
+        "transformer": "Na dálnici D1 u Humpolce se ráno srazila tři nákladní auta, provoz v obou směrech stojí."
+      },
+      {
+        "input": "Hasici museli jednoho z ridicu vyprostit z kabiny pomoci hydraulickeho naradi.",
+        "reference": "Hasiči museli jednoho z řidičů vyprostit z kabiny pomocí hydraulického nářadí.",
+        "dictionary": "Hasiči museli jednoho z řidičů vyprostit z kabiny pomocí hydraulického nářadí.",
+        "bilstm": "Hasiči museli jednoho z řidičů vyprostit z kabiny pomocí hydraulického nářadí.",
+        "transformer": "Hasici museli jednoho z řidičů vyprostit z kabiny pomocí hydraulického nářadí."
+      },
+      {
+        "input": "Policie doporucuje ridicum objizdnou trasu pres Pelhrimov.",
+        "reference": "Policie doporučuje řidičům objízdnou trasu přes Pelhřimov.",
+        "dictionary": "Policie doporučuje řidičům objizdnou trasu přes Pelhřimov.",
+        "bilstm": "Policie doporučuje řidičům objíždnou trasu přes Pelhřimov.",
+        "transformer": "Policie doporučuje řidičům objízdnou trasu přes Pelhřimov."
+      },
+      {
+        "input": "Meteorologove varuji pred silnym vetrem, ktery v horach muze dosahovat rychlosti az sto kilometru za hodinu.",
+        "reference": "Meteorologové varují před silným větrem, který v horách může dosahovat rychlosti až sto kilometrů za hodinu.",
+        "dictionary": "Meteorologové varují před silným větrem, který v horách může dosahovat rychlosti až sto kilometrů za hodinu.",
+        "bilstm": "Meteorologové varují před silným větrem, který v horách může dosahovat rychlosti až sto kilometrů za hodinu.",
+        "transformer": "Meteorologové varují před silným větrem, který v horách může dosahovat rychlosti až sto kilometru za hodinu."
+      },
+      {
+        "input": "Vystraha plati od ctvrtecniho vecera do soboty.",
+        "reference": "Výstraha platí od čtvrtečního večera do soboty.",
+        "dictionary": "Výstraha platí od ctvrtecniho večera do soboty.",
+        "bilstm": "Výstraha platí od čtvrtečního večera do soboty.",
+        "transformer": "Výstraha platí od čtvrtečního večera do soboty."
+      }
+    ]
+  }
+}
