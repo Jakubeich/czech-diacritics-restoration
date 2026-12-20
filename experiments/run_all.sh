@@ -27,5 +27,8 @@ fi
 [ -f data/mixed2/train.txt ] || $PY -m src.data.mix --wiki 300000 --wiki-offset 600000 --subs 600000 --subs-offset 300000 --out data/mixed2
 [ -f checkpoints/bilstm_mix2.pt ] || $PY -u -m src.train --model bilstm --init checkpoints/bilstm_mix.pt --data-dir data/mixed2 --tag mix2 --lr 7e-4 --warmup 300 --epochs 3 --amp --max-minutes 110 > experiments/logs/bilstm_mix2.log 2>&1
 [ -f checkpoints/transformer_mix2.pt ] || $PY -u -m src.train --model transformer --init checkpoints/transformer_mix.pt --data-dir data/mixed2 --tag mix2 --lr 2e-4 --warmup 300 --epochs 2 --amp --max-minutes 150 > experiments/logs/transformer_mix2.log 2>&1
+# slovní jazykový model pro dekódování
+[ -f data/lm/wiki_extra.txt ] || $PY -m src.data.lm_corpus --shards 0 2 3
+[ -f checkpoints/bigram_lm.npz ] || $PY -m src.lm --build
 $PY -u experiments/finetune_eval.py > experiments/logs/finetune_eval.log 2>&1
 [ "${SKIP_DOCS:-}" ] || $PY docs/build_docs.py

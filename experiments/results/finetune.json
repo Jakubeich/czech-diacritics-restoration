@@ -317,6 +317,58 @@
         "words": 419,
         "sentence_acc": 0.85
       }
+    },
+    "bilstm_mix2+lm": {
+      "wiki": {
+        "char_acc": 0.9965138037787544,
+        "word_acc": 0.9875748998664886,
+        "words": 936250,
+        "sentence_acc": 0.8396297222917188
+      },
+      "titulky": {
+        "char_acc": 0.9971043384725709,
+        "word_acc": 0.9914014543394088,
+        "words": 211780,
+        "sentence_acc": 0.92515
+      },
+      "neformalni": {
+        "char_acc": 0.9989258861439313,
+        "word_acc": 0.9968652037617555,
+        "words": 319,
+        "sentence_acc": 0.975
+      },
+      "zpravy": {
+        "char_acc": 0.9994511525795828,
+        "word_acc": 0.9976133651551312,
+        "words": 419,
+        "sentence_acc": 0.975
+      }
+    },
+    "transformer_mix2+lm": {
+      "wiki": {
+        "char_acc": 0.9958592729960012,
+        "word_acc": 0.9852261682242991,
+        "words": 936250,
+        "sentence_acc": 0.811858894170628
+      },
+      "titulky": {
+        "char_acc": 0.9968576550735031,
+        "word_acc": 0.990608178298234,
+        "words": 211780,
+        "sentence_acc": 0.9186
+      },
+      "neformalni": {
+        "char_acc": 0.9989258861439313,
+        "word_acc": 0.9968652037617555,
+        "words": 319,
+        "sentence_acc": 0.975
+      },
+      "zpravy": {
+        "char_acc": 0.9972557628979144,
+        "word_acc": 0.9952267303102625,
+        "words": 419,
+        "sentence_acc": 0.95
+      }
     }
   },
   "watch": {
@@ -1303,6 +1355,170 @@
         "n": 429,
         "acc": 1.0
       }
+    },
+    "bilstm_mix2+lm": {
+      "napiš": {
+        "n": 6,
+        "acc": 1.0
+      },
+      "můžem": {
+        "n": 10,
+        "acc": 0.9
+      },
+      "můžeme": {
+        "n": 92,
+        "acc": 1.0
+      },
+      "dneska": {
+        "n": 71,
+        "acc": 1.0
+      },
+      "promiň": {
+        "n": 54,
+        "acc": 1.0
+      },
+      "nestíhám": {
+        "n": 1,
+        "acc": 1.0
+      },
+      "zavolej": {
+        "n": 17,
+        "acc": 1.0
+      },
+      "vrátím": {
+        "n": 24,
+        "acc": 1.0
+      },
+      "řekni": {
+        "n": 117,
+        "acc": 1.0
+      },
+      "počkej": {
+        "n": 64,
+        "acc": 1.0
+      },
+      "víš": {
+        "n": 281,
+        "acc": 1.0
+      },
+      "jdeš": {
+        "n": 38,
+        "acc": 1.0
+      },
+      "máš": {
+        "n": 335,
+        "acc": 1.0
+      },
+      "půjdem": {
+        "n": 7,
+        "acc": 1.0
+      },
+      "nemůžu": {
+        "n": 128,
+        "acc": 1.0
+      },
+      "díky": {
+        "n": 125,
+        "acc": 1.0
+      },
+      "pojď": {
+        "n": 146,
+        "acc": 0.9931506849315068
+      },
+      "šel": {
+        "n": 42,
+        "acc": 1.0
+      },
+      "byl": {
+        "n": 536,
+        "acc": 1.0
+      },
+      "být": {
+        "n": 429,
+        "acc": 1.0
+      }
+    },
+    "transformer_mix2+lm": {
+      "napiš": {
+        "n": 6,
+        "acc": 1.0
+      },
+      "můžem": {
+        "n": 10,
+        "acc": 1.0
+      },
+      "můžeme": {
+        "n": 92,
+        "acc": 1.0
+      },
+      "dneska": {
+        "n": 71,
+        "acc": 1.0
+      },
+      "promiň": {
+        "n": 54,
+        "acc": 1.0
+      },
+      "nestíhám": {
+        "n": 1,
+        "acc": 1.0
+      },
+      "zavolej": {
+        "n": 17,
+        "acc": 1.0
+      },
+      "vrátím": {
+        "n": 24,
+        "acc": 1.0
+      },
+      "řekni": {
+        "n": 117,
+        "acc": 1.0
+      },
+      "počkej": {
+        "n": 64,
+        "acc": 1.0
+      },
+      "víš": {
+        "n": 281,
+        "acc": 1.0
+      },
+      "jdeš": {
+        "n": 38,
+        "acc": 1.0
+      },
+      "máš": {
+        "n": 335,
+        "acc": 1.0
+      },
+      "půjdem": {
+        "n": 7,
+        "acc": 1.0
+      },
+      "nemůžu": {
+        "n": 128,
+        "acc": 1.0
+      },
+      "díky": {
+        "n": 125,
+        "acc": 1.0
+      },
+      "pojď": {
+        "n": 146,
+        "acc": 0.9863013698630136
+      },
+      "šel": {
+        "n": 42,
+        "acc": 1.0
+      },
+      "byl": {
+        "n": 536,
+        "acc": 1.0
+      },
+      "být": {
+        "n": 429,
+        "acc": 0.9976689976689976
+      }
     }
   },
   "demo": [
@@ -1319,7 +1535,9 @@
       "bilstm_mix2": "ahoj, dneska nestíhám, můžem se sejít až zítra večer? napiš kdy ti to vyhovuje",
       "bilstm_mix2+lex": "ahoj, dneska nestíhám, můžem se sejít až zítra večer? napiš kdy ti to vyhovuje",
       "transformer_mix2": "ahoj, dneska nestíhám, můžem se sejít až zítra večer? nápiš kdy ti to vyhovuje",
-      "transformer_mix2+lex": "ahoj, dneska nestíhám, můžem se sejít až zítra večer? napiš kdy ti to vyhovuje"
+      "transformer_mix2+lex": "ahoj, dneska nestíhám, můžem se sejít až zítra večer? napiš kdy ti to vyhovuje",
+      "bilstm_mix2+lm": "ahoj, dneska nestíhám, můžem se sejít až zítra večer? napiš kdy ti to vyhovuje",
+      "transformer_mix2+lm": "ahoj, dneska nestíhám, můžem se sejít až zítra večer? napiš kdy ti to vyhovuje"
     },
     {
       "input": "Muzeme uz jit domu? Uz me boli nohy.",
@@ -1334,7 +1552,9 @@
       "bilstm_mix2": "Můžeme už jít domů? Už mě bolí nohy.",
       "bilstm_mix2+lex": "Můžeme už jít domů? Už mě bolí nohy.",
       "transformer_mix2": "Můžeme už jít domů? Už mě bolí nohy.",
-      "transformer_mix2+lex": "Můžeme už jít domů? Už mě bolí nohy."
+      "transformer_mix2+lex": "Můžeme už jít domů? Už mě bolí nohy.",
+      "bilstm_mix2+lm": "Můžeme už jít domů? Už mě bolí nohy.",
+      "transformer_mix2+lm": "Můžeme už jít domů? Už mě bolí nohy."
     },
     {
       "input": "Zavolej mi pak, jo? Musim ti neco rict.",
@@ -1349,7 +1569,9 @@
       "bilstm_mix2": "Zavolej mi pak, jo? Musím ti něco říct.",
       "bilstm_mix2+lex": "Zavolej mi pak, jo? Musím ti něco říct.",
       "transformer_mix2": "Zavolej mi pak, jo? Musím ti něco říct.",
-      "transformer_mix2+lex": "Zavolej mi pak, jo? Musím ti něco říct."
+      "transformer_mix2+lex": "Zavolej mi pak, jo? Musím ti něco říct.",
+      "bilstm_mix2+lm": "Zavolej mi pak, jo? Musím ti něco říct.",
+      "transformer_mix2+lm": "Zavolej mi pak, jo? Musím ti něco říct."
     },
     {
       "input": "Promin, nestihnu to, prijdu asi o pul hodiny pozdeji.",
@@ -1364,7 +1586,9 @@
       "bilstm_mix2": "Promiň, nestihnu to, přijdu asi o půl hodiny později.",
       "bilstm_mix2+lex": "Promiň, nestihnu to, přijdu asi o půl hodiny později.",
       "transformer_mix2": "Promiň, nestihnu to, přijdu asi o půl hodiny později.",
-      "transformer_mix2+lex": "Promiň, nestihnu to, přijdu asi o půl hodiny později."
+      "transformer_mix2+lex": "Promiň, nestihnu to, přijdu asi o půl hodiny později.",
+      "bilstm_mix2+lm": "Promiň, nestihnu to, přijdu asi o půl hodiny později.",
+      "transformer_mix2+lm": "Promiň, nestihnu to, přijdu asi o půl hodiny později."
     },
     {
       "input": "Myslim, ze se vrati ze skoly pozdeji. Rada mestske casti schvalila novou radu pravidel pro parkovani.",
@@ -1379,7 +1603,9 @@
       "bilstm_mix2": "Myslím, že se vrátí ze školy později. Řada městské části schválila novou řadu pravidel pro parkování.",
       "bilstm_mix2+lex": "Myslím, že se vrátí ze školy později. Řada městské části schválila novou řadu pravidel pro parkování.",
       "transformer_mix2": "Myslím, že se vrátí ze školy později. Ráda městské části schválila novou řadu pravidel pro parkování.",
-      "transformer_mix2+lex": "Myslím, že se vrátí ze školy později. Ráda městské části schválila novou řadu pravidel pro parkování."
+      "transformer_mix2+lex": "Myslím, že se vrátí ze školy později. Ráda městské části schválila novou řadu pravidel pro parkování.",
+      "bilstm_mix2+lm": "Myslím, že se vrátí ze školy později. Rada městské části schválila novou řadu pravidel pro parkování.",
+      "transformer_mix2+lm": "Myslím, že se vrátí ze školy později. Rada městské části schválila novou řadu pravidel pro parkování."
     }
   ]
 }

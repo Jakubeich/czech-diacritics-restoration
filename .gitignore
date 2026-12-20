@@ -11,3 +11,4 @@ data/mixed2/*.txt
 .DS_Store
 .env*
 .claude/
+data/lm/*.txt

@@ -37,16 +37,26 @@ DEVICE = os.environ.get("DIACRITICS_DEVICE", "cpu")
 MAX_CHARS = 5000
 CKPT = ROOT / "checkpoints"
 
-app = FastAPI(title="Doplňování diakritiky", version="1.1")
+app = FastAPI(title="Doplňování diakritiky", version="1.2")
 
 
-def checkpoint(m: str) -> tuple[str, bool] | None:
-    """(název checkpointu, omezené dekódování) pro model m, nebo None, pokud chybí."""
+LM_WEIGHT = 0.6  # stejná váha jako v experiments/finetune_eval.py
+
+
+def decoding(m: str) -> str:
+    """Způsob dekódování sítě: „lm“ = známé tvary + slovní trigramový model, „lex“ = jen známé tvary."""
+    if m == "dictionary" or not (CKPT / "lexicon.json.gz").exists():
+        return ""
+    return "lm" if (CKPT / "bigram_lm.npz").exists() else "lex"
+
+
+def checkpoint(m: str) -> tuple[str, str] | None:
+    """(název checkpointu, způsob dekódování) pro model m, nebo None, pokud chybí."""
     ext = ".json.gz" if m == "dictionary" else ".pt"
     # nejnovější kolo dotrénování má přednost (mix2 = delší trénink, mix = 1. kolo)
     for name in (f"{m}_mix2", f"{m}_mix", m):
         if (CKPT / f"{name}{ext}").exists():
-            return name, m != "dictionary" and (CKPT / "lexicon.json.gz").exists()
+            return name, decoding(m)
     return None
 
 
@@ -65,7 +75,7 @@ def accuracies() -> dict[str, float]:
         ft = json.loads(path.read_text())["metrics"]
         for m in MODELS:
             ck = checkpoint(m)
-            key = ck and ck[0] + ("+lex" if ck[1] else "")
+            key = ck and ck[0] + (f"+{ck[1]}" if ck[1] else "")
             if key in ft:
                 out[m] = ft[key]["wiki"]["word_acc"]
     return out
@@ -80,8 +90,8 @@ def best_model() -> str:
 
 @lru_cache(maxsize=None)
 def get_model(name: str):
-    ck, lex = checkpoint(name)
-    return load_model(ck, DEVICE, lexicon=lex)
+    ck, mode = checkpoint(name)
+    return load_model(ck, DEVICE, lexicon=bool(mode), lm=mode == "lm", lm_weight=LM_WEIGHT)
 
 
 class RestoreRequest(BaseModel):

@@ -81,7 +81,8 @@ class NeuralRestorer:
     """Obal kolem sítě: text → text s diakritikou."""
 
     def __init__(self, model: torch.nn.Module, vocab: CharVocab, device: torch.device,
-                 max_len: int = 256, lexicon: dict[str, frozenset[str]] | None = None):
+                 max_len: int = 256, lexicon: dict[str, frozenset[str]] | None = None,
+                 lm=None, lm_weight: float = 0.5, extra: list[torch.nn.Module] | None = None):
         self.model = model.to(device).eval()
         self.vocab = vocab
         self.device = device
@@ -93,16 +94,25 @@ class NeuralRestorer:
         # výsledné slovo není ve slovníku tvarů, vybereme ze známých tvarů toho slova
         # ten, kterému síť dává nejvyšší součet log-pravděpodobností.
         self.lexicon = lexicon
+        # Slovní bigramový model (src/lm.py): mezi známými tvary víceznačných slov vybírá
+        # Viterbiho algoritmem i podle sousedních slov (ji/jí, pomoci/pomocí).
+        self.lm, self.lm_weight = lm, lm_weight
+        # Ansámbl: log-pravděpodobnosti dalších sítí se zprůměrují s hlavní sítí.
+        self.extra = [m.to(device).eval() for m in (extra or [])]
+        if self.extra:
+            self.name = "+".join([model.name] + [m.name for m in self.extra])
 
     def num_parameters(self) -> int:
         return sum(p.numel() for p in self.model.parameters())
 
     @torch.no_grad()
     def predict_logprobs(self, ids: torch.Tensor) -> torch.Tensor:
-        logits = self.model(ids).float()
+        mask = ~self.allowed[ids]
         # neplatné kombinace (např. „a“ + háček) zakážeme
-        logits = logits.masked_fill(~self.allowed[ids], float("-inf"))
-        return logits.log_softmax(-1)
+        logp = self.model(ids).float().masked_fill(mask, float("-inf")).log_softmax(-1)
+        for m in self.extra:
+            logp = logp + m(ids).float().masked_fill(mask, float("-inf")).log_softmax(-1)
+        return logp / (1 + len(self.extra))
 
     def predict_labels(self, ids: torch.Tensor) -> torch.Tensor:
         return self.predict_logprobs(ids).argmax(-1)
@@ -111,6 +121,8 @@ class NeuralRestorer:
         out = apply_labels(src, labels)
         if not self.lexicon:
             return out
+        if self.lm is not None:
+            return self._decode_lm(src, out, logp)
         pieces, last = [], 0
         for m in WORD_RE.finditer(src):
             a, b = m.span()
@@ -123,6 +135,26 @@ class NeuralRestorer:
                     fixed = apply_labels(src[a:b], text_labels(best))
                     pieces.append(out[last:a] + fixed)
                     last = b
+        pieces.append(out[last:])
+        return "".join(pieces)
+
+    def _decode_lm(self, src: str, out: str, logp) -> str:
+        from src.lm import viterbi
+        spans, cands = [], []
+        for m in WORD_RE.finditer(src):
+            a, b = m.span()
+            variants = [v for v in self.lexicon.get(src[a:b].lower(), ()) if len(v) == b - a]
+            if not variants:
+                variants = [out[a:b].lower()]
+            scored = [(v, sum(logp[a + i][l] for i, l in enumerate(text_labels(v)))) for v in variants]
+            top = max(sc for _, sc in scored)
+            scored = [(v, sc) for v, sc in scored if sc > top - 20] if len(scored) > 1 else scored
+            spans.append((a, b))
+            cands.append(scored)
+        pieces, last = [], 0
+        for (a, b), pos, k in zip(spans, cands, viterbi(cands, self.lm, self.lm_weight)):
+            pieces.append(out[last:a] + apply_labels(src[a:b], text_labels(pos[k][0])))
+            last = b
         pieces.append(out[last:])
         return "".join(pieces)
 
@@ -154,7 +186,28 @@ class NeuralRestorer:
         return self.restore_batch([text])[0]
 
 
-def load_model(name: str, device: str | torch.device = "auto", lexicon: bool = False):
+_LM = None
+
+
+def _load_lm():
+    """(jazykový model, rozšířený lexikon); obojí je velké, sdílí to všechny načtené sítě.
+
+    Lexikon známých tvarů rozšíříme o všechna slova jazykového modelu (≥ 2 výskyty v celé
+    Wikipedii a titulcích): víc jmen a vzácných tvarů má pak šanci být vybráno.
+    """
+    global _LM
+    if _LM is None:
+        from src.lm import BigramLM
+        lm = BigramLM.load()
+        lex: dict[str, set[str]] = {k: set(v) for k, v in (load_lexicon() or {}).items()}
+        for w in lm.vocab[1:]:
+            lex.setdefault(strip_diacritics(w), set()).add(w)
+        _LM = lm, {k: frozenset(v) for k, v in lex.items()}
+    return _LM
+
+
+def load_model(name: str, device: str | torch.device = "auto", lexicon: bool = False,
+               lm: bool = False, lm_weight: float = 0.5, ensemble: list[str] | None = None):
     """Načte model podle jména (dictionary, bilstm, transformer, příp. s příponou _mix) nebo cesty k checkpointu."""
     if name.startswith("dictionary"):
         return DictionaryModel.load(CKPT / f"{name}.json.gz")
@@ -163,8 +216,19 @@ def load_model(name: str, device: str | torch.device = "auto", lexicon: bool = F
     ck = torch.load(path, map_location="cpu", weights_only=False)
     model = ARCHS[ck["arch"]](**ck["config"])
     model.load_state_dict(ck["state_dict"])
+    extra = []
+    for other in ensemble or []:
+        ck2 = torch.load(CKPT / f"{other}.pt", map_location="cpu", weights_only=False)
+        assert ck2["vocab"] == ck["vocab"], "ansámbl vyžaduje stejný slovník znaků"
+        m2 = ARCHS[ck2["arch"]](**ck2["config"])
+        m2.load_state_dict(ck2["state_dict"])
+        extra.append(m2)
+    bigram, lex = None, load_lexicon() if lexicon else None
+    if lm:
+        bigram, lex = _load_lm()
     return NeuralRestorer(model, CharVocab.from_dict(ck["vocab"]), dev, ck.get("max_len", 256),
-                          lexicon=load_lexicon() if lexicon else None)
+                          lexicon=lex, lm=bigram, lm_weight=lm_weight,
+                          extra=extra)
 
 
 def main() -> None:
@@ -173,8 +237,9 @@ def main() -> None:
     ap.add_argument("--model", default="transformer")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--lexicon", action="store_true", help="omezené dekódování na známé tvary slov")
+    ap.add_argument("--lm", action="store_true", help="+ slovní trigramový model (checkpoints/bigram_lm.npz)")
     args = ap.parse_args()
-    model = load_model(args.model, args.device, args.lexicon)
+    model = load_model(args.model, args.device, args.lexicon, lm=args.lm, lm_weight=0.6)
     text = " ".join(args.text) if args.text else sys.stdin.read()
     lines = text.split("\n")
     print("\n".join(model.restore_batch(lines)))

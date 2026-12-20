@@ -1,0 +1,11 @@
+{
+  "shards": [
+    0,
+    2,
+    3
+  ],
+  "articles": 400533,
+  "articles_train": 359930,
+  "sentences": 5841402,
+  "dropped_held_out": 1571
+}

@@ -50,7 +50,24 @@ Přesnost na slova [%]:
 | Transformer 2. kolo + omezení | 97,55 | 98,13 | 99,37 | 98,33 |
 
 Ve 2. kole sítě pokračovaly z dotrénovaných modelů na dalších 600 000 vzorcích titulků a 300 000 větách
-Wikipedie (`data/mixed2`). Webová aplikace používá modely z 2. kola. Podrobnosti jsou v kap. 7.5 dokumentace.
+Wikipedie (`data/mixed2`).
+
+### Slovní jazykový model při dekódování
+
+Polovina zbývajících chyb jsou víceznačná slova (*ji/jí*, *pomoci/pomocí*, *řadu/řádu*), o kterých rozhoduje
+sousední slovo. Ke skóre sítě proto přidáváme slovní trigramový model (`src/lm.py`) z celé české Wikipedie
+(všechny 4 shardy, bez validačních a testovacích článků) a všech titulků; Viterbiho algoritmus vybere
+posloupnost známých tvarů s nejvyšším součtem *skóre sítě + 0,6 · log P(slovo | dvě předchozí)*.
+Síť se nemění. Přesnost na slova / **podíl vět bez jediné chyby** [%]:
+
+| model | Wikipedie | titulky | neformální zprávy | zprávy |
+|---|---:|---:|---:|---:|
+| BiLSTM (Wikipedie) | 97,74 / 73,2 | 92,19 / 46,5 | 92,16 / 50,0 | 97,37 / 77,5 |
+| BiLSTM 2. kolo + známé tvary | 98,25 / 78,3 | 98,56 / 87,4 | 99,37 / 95,0 | 99,05 / 90,0 |
+| **BiLSTM 2. kolo + jazykový model** | **98,76 / 84,0** | **99,14 / 92,5** | **99,69 / 97,5** | **99,76 / 97,5** |
+| Transformer 2. kolo + jazykový model | 98,52 / 81,2 | 99,06 / 91,9 | 99,69 / 97,5 | 99,52 / 95,0 |
+
+Webová aplikace používá modely z 2. kola s jazykovým modelem. Podrobnosti jsou v kap. 7.5 dokumentace.
 
 Podrobnosti, grafy a rozbor chyb jsou v [docs/dokumentace.pdf](docs/dokumentace.pdf).
 
@@ -98,6 +115,8 @@ python -m src.train --model transformer --init checkpoints/transformer.pt --data
 python -m src.data.mix --wiki 300000 --wiki-offset 600000 --subs 600000 --subs-offset 300000 --out data/mixed2
 python -m src.train --model bilstm --init checkpoints/bilstm_mix.pt --data-dir data/mixed2 --tag mix2 --lr 7e-4 --warmup 300 --epochs 3 --amp
 python -m src.train --model transformer --init checkpoints/transformer_mix.pt --data-dir data/mixed2 --tag mix2 --lr 2e-4 --warmup 300 --epochs 2 --amp --max-minutes 150
+# slovní jazykový model: ostatní 3 shardy Wikipedie (~740 MB) + stavba modelu
+python -m src.data.lm_corpus --shards 0 2 3 && python -m src.lm --build
 python experiments/finetune_eval.py                              # srovnání před/po
 python docs/build_docs.py                                        # dokumentace (HTML → PDF)
 ```
@@ -108,7 +127,7 @@ k tomu slouží [notebooks/colab_train.ipynb](notebooks/colab_train.ipynb).
 ## Použití modelu
 
 ```bash
-python -m src.predict --model bilstm_mix2 --lexicon "napis mi, az budes doma"
+python -m src.predict --model bilstm_mix2 --lm "napis mi, az budes doma"
 echo "Ze by to byl uz konec?" | python -m src.predict --model bilstm
 ```
 
@@ -150,6 +169,8 @@ src/models/               dictionary.py, bilstm.py, transformer.py
 src/train.py              trénink (AdamW, warmup + cosine, early stopping, fp16)
 src/evaluate.py           metriky, rychlost, rozbor chyb, grafy
 src/predict.py            použití modelu na libovolný text
+src/lm.py                 slovní trigramový model a Viterbiho dekódování
+src/data/lm_corpus.py     další text Wikipedie pro jazykový model
 checkpoints/              natrénované modely
 experiments/results/      metrics.json, errors.json, *_history.json, grafy
 experiments/logs/         logy tréninku

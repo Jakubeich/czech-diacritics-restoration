@@ -446,6 +446,74 @@ Na všech {num(900)} výskytech dvojice <i>rada/řada</i> v testu Wikipedie je a
 """
 
 
+def lm_section(ctx) -> str:
+    """Kap. 7.6: slovní trigramový model při dekódování (src/lm.py)."""
+    path = RES / "finetune.json"
+    if not path.exists():
+        return ""
+    M = json.loads(path.read_text())["metrics"]
+    if "bilstm_mix2+lm" not in M:
+        return ""
+    lmst = json.loads((ROOT / "data/lm/stats.json").read_text()) if (ROOT / "data/lm/stats.json").exists() else None
+    sets = [("wiki", "Wikipedie"), ("titulky", "titulky"), ("neformalni", "neformální"), ("zpravy", "zprávy")]
+    runs = [("bilstm", "BiLSTM (Wikipedie, kap. 6)"), ("bilstm_mix2+lex", "BiLSTM 2. kolo + známé tvary"),
+            ("bilstm_mix2+lm", "BiLSTM 2. kolo + jazykový model"),
+            ("transformer_mix2+lex", "Transformer 2. kolo + známé tvary"),
+            ("transformer_mix2+lm", "Transformer 2. kolo + jazykový model")]
+    rows = []
+    for n, lab in runs:
+        r = [lab]
+        for k, _ in sets:
+            v, best = M[n][k]["sentence_acc"], max(M[x][k]["sentence_acc"] for x, _ in runs)
+            s = f"{pct(M[n][k]['word_acc'])} / {pct(v, 1)}"
+            r.append(f"<b>{s}</b>" if v == best else s)
+        rows.append(r)
+    t = table(["model"] + [s for _, s in sets], rows,
+              "Tabulka 14: Přesnost na slova / podíl vět bez jediné chyby [%] na testovacích sadách. "
+              "„Známé tvary“ = omezené dekódování z kap. 7.5, „jazykový model“ = Viterbiho dekódování se slovním "
+              "trigramovým modelem a rozšířeným lexikonem.", num_from=1)
+    tune = table(["dekódování (BiLSTM 2. kolo)", "Wikipedie", "titulky"], [
+        ["jen známé tvary (kap. 7.5)", "98,38 / 79,2", "98,73 / 88,6"],
+        ["+ bigramy (Wikipedie shard 1 + 2 mil. titulků), λ = 0,6", "98,58 / 81,7", "98,90 / 90,0"],
+        ["+ trigramy", "98,59 / 81,9", "98,95 / 90,4"],
+        ["+ všechny titulky (4,2 mil.)", "98,58 / 81,8", "99,13 / 91,9"],
+        ["+ ostatní tři shardy Wikipedie", "98,71 / 83,4", "99,13 / 91,9"],
+        ["+ lexikon rozšířený o slova jazykového modelu", "<b>98,86 / 85,0</b>", "<b>99,25 / 93,0</b>"],
+        ["ansámbl BiLSTM + Transformer (jen známé tvary)", "98,30 / 78,0", "98,68 / 88,3"],
+    ], "Tabulka 13: Ladění dekódování na validačních sadách (3 000 vět Wikipedie, 3 000 vzorků titulků): "
+       "přesnost na slova / věty bez chyby [%].", num_from=1)
+    b, l = M["bilstm_mix2+lex"], M["bilstm_mix2+lm"]
+    extra = (f"{num(lmst['sentences'])} vět z {num(lmst['articles_train'])} článků ostatních tří shardů Wikipedie "
+             f"(bez článků, které by podle hashe patřily do validace či testu, a bez {num(lmst['dropped_held_out'])} vět, "
+             f"které se doslova vyskytují ve validační nebo testovací sadě)") if lmst else "ostatní tři shardy Wikipedie"
+    return f"""
+<h3>7.6 Slovní jazykový model při dekódování</h3>
+<p><b>Kde zbývají chyby.</b> Rozbor 6 000 testovacích vět Wikipedie po 2. kole dotrénování ukázal, že 81&nbsp;% chybných
+vět má jedinou chybu. Polovina chybných slov jsou víceznačná slova, jejichž oba tvary existují (<i>ji/jí</i>,
+<i>jejich/jejích</i>, <i>pomoci/pomocí</i>, <i>rychlosti/rychlostí</i>, <i>řadu/řádu</i>), necelá třetina vlastní jména
+(<i>Páchová</i>, <i>Ceresolou</i>), zbytek slova mimo lexikon. U víceznačných slov rozhoduje sousední slovo, které síť
+pracující po znacích zachytí jen nepřímo.</p>
+<p><b>Metoda.</b> Ke skóre sítě přidáváme slovní trigramový jazykový model (<code>src/lm.py</code>, „stupid backoff“
+na bigramy a unigramy). Pro každé slovo vezmeme jeho známé tvary s diakritikou, ohodnotíme je součtem
+log-pravděpodobností tříd podle sítě a Viterbiho algoritmem druhého řádu vybereme posloupnost tvarů s nejvyšším
+součtem <i>skóre sítě + λ · log P(slovo | dvě předchozí slova)</i>. Model počítá výskyty n-gramů v trénovacích datech:
+Wikipedie (kap. 3), všech 4,2&nbsp;mil. vzorků titulků a {extra}. Má 1,17&nbsp;mil. slov, 10,8&nbsp;mil. bigramů
+a 14,9&nbsp;mil. trigramů (s aspoň dvěma výskyty); seřazené klíče ukládáme jako rozdíly, takže soubor má 98&nbsp;MB.
+Slova modelu zároveň rozšiřují lexikon známých tvarů (415&nbsp;tis. → 1,08&nbsp;mil. tvarů bez diakritiky), takže lze vybrat
+i vzácnější jména. Váhu λ = 0,6 jsme zvolili na validačních sadách (tab. 13); síť samotná se nemění.</p>
+{tune}
+{t}
+<p><b>Výsledky.</b> Jazykový model snížil podíl chybných vět na Wikipedii z {pct(1 - b['wiki']['sentence_acc'], 1)}
+na {pct(1 - l['wiki']['sentence_acc'], 1)} % a na titulcích z {pct(1 - b['titulky']['sentence_acc'], 1)} na
+{pct(1 - l['titulky']['sentence_acc'], 1)} %; přesnost na slova na Wikipedii vzrostla na {pct(l['wiki']['word_acc'])} %.
+Na titulcích, neformálních zprávách i zprávách je bez jediné chyby přes 90&nbsp;% vět. Na Wikipedii (průměrně 16 slov na větu)
+by 90&nbsp;% bezchybných vět vyžadovalo přesnost na slova kolem 99,3&nbsp;%; zbývající chyby jsou z velké části vlastní
+jména a pravopisné dublety (<i>sezona/sezóna</i>), které z textu bez diakritiky určit nelze. Ansámbl obou sítí výsledek
+nezlepšil, protože Transformer je slabší a jeho chyby BiLSTM spíš přidávají. Dekódování je pomalejší (jednotky ms na větu
+navíc) a jazykový model s rozšířeným lexikonem zabere v paměti přes 1&nbsp;GB (backend se všemi modely asi 1,8&nbsp;GB); pro webovou ukázku je to přijatelné, a proto ho používá.</p>
+"""
+
+
 def build() -> str:
     import discussion as D
 
@@ -746,6 +814,7 @@ Sady jsou malé (kolem 300–400 slov), rozdíly v řádu jednotek slov proto ne
 {D.ood(ctx)}
 {examples(ood_ex, names)}
 {finetune_section(ctx)}
+{lm_section(ctx)}
 
 <h2 id="s8">8 Webová ukázka</h2>
 <p>Webová aplikace má dvě části. <b>Backend</b> (<code>app/server.py</code>) je REST server ve FastAPI, který drží
@@ -756,7 +825,7 @@ stránku skládají komponenty <code>DiacriticsApp</code>, <code>ModelPicker</co
 <code>--card</code> …) je v <code>globals.css</code> nastavené na barvy projektu pro světlý i tmavý režim. Next.js
 přeposílá požadavky na <code>/restore</code> a <code>/api/models</code> backendu (rewrites v <code>next.config.ts</code>),
 takže prohlížeč mluví jen s jedním serverem a není třeba řešit CORS. Backend při
-startu načte modely dotrénované na Wikipedii + titulcích (kap. 7.5; sítě s omezeným dekódováním, na CPU) a jako
+startu načte modely dotrénované na Wikipedii + titulcích (kap. 7.5; sítě dekódují se slovním jazykovým modelem z kap. 7.6, na CPU) a jako
 výchozí nabídne ten s nejvyšší přesností na slova – v našem případě {SHORT[best]}. Pokud dotrénované modely chybí,
 použije původní.</p>
 {fig(svg_app(), "Obrázek 10: Architektura webové ukázky.", "85%")}
@@ -770,7 +839,7 @@ změnila, a umí zobrazit výstupy všech modelů vedle sebe.</p>
 uvicorn app.server:app --port 8000          # backend
 cd frontend && npm install && npm run dev   # frontend
 # pak otevřít http://localhost:3000</pre>
-{fig('<img class="shot" src="data:image/png;base64,' + base64.b64encode((DOCS / 'webapp.png').read_bytes()).decode() + '" style="width:100%">', "Obrázek 11: Webová ukázka s dotrénovanými modely – zvýrazněná písmena doplnil model, dole porovnání všech tří modelů. Obě sítě (po 2. kole dotrénování) doplnily zprávu správně včetně hovorového <i>dneska</i>, <i>můžem</i> a <i>napiš</i>; slovník napsal <i>mužem</i> a <i>nápis</i> (kap. 7.5).", "88%") if (DOCS / 'webapp.png').exists() else ''}
+{fig('<img class="shot" src="data:image/png;base64,' + base64.b64encode((DOCS / 'webapp.png').read_bytes()).decode() + '" style="width:100%">', "Obrázek 11: Webová ukázka s dotrénovanými modely – zvýrazněná písmena doplnil model, dole porovnání všech tří modelů. Obě sítě (po 2. kole dotrénování, s jazykovým modelem) doplnily zprávu správně včetně hovorového <i>dneska</i>, <i>můžem</i> a <i>napiš</i>; slovník napsal <i>mužem</i> a <i>nápis</i> (kap. 7.5).", "88%") if (DOCS / 'webapp.png').exists() else ''}
 
 <h2 id="s9">9 Závěr</h2>
 {D.conclusion(ctx)}
@@ -782,6 +851,8 @@ src/models/            dictionary.py, bilstm.py, transformer.py
 src/train.py           trénovací smyčka, checkpointy, historie
 src/evaluate.py        metriky, rychlost, rozbor chyb, grafy
 src/predict.py         použití modelu na libovolný text, omezené dekódování (lexikon)
+src/lm.py              slovní trigramový model a Viterbiho dekódování
+src/data/lm_corpus.py  další text Wikipedie pro jazykový model
 src/data/subtitles.py  hovorová čeština z titulků OpenSubtitles
 src/data/mix.py        směs Wikipedie a titulků pro dotrénování
 checkpoints/           natrénované modely (.pt) a slovník

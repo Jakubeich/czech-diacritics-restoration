@@ -35,6 +35,10 @@ RUNS = [("dictionary", "dictionary", False), ("dictionary_mix", "dictionary_mix"
 RUNS += [(f"{m}_mix2" + ("+lex" if lex else ""), f"{m}_mix2", lex)
          for m in ("bilstm", "transformer") for lex in (False, True)
          if (ROOT / f"checkpoints/{m}_mix2.pt").exists()]
+# + slovní trigramový model (src/lm.py) při dekódování
+RUNS += [(f"{m}_mix2+lm", f"{m}_mix2", "lm") for m in ("bilstm", "transformer")
+         if (ROOT / "checkpoints/bigram_lm.npz").exists() and (ROOT / f"checkpoints/{m}_mix2.pt").exists()]
+LM_WEIGHT = 0.6  # vyladěno na validačních sadách (Wikipedie + titulky)
 # hovorová slova, která mají „spisovného“ dvojníka bez diakritiky / s jinou diakritikou
 WATCH = ["napiš", "můžem", "můžeme", "dneska", "promiň", "nestíhám", "zavolej", "vrátím", "řekni",
          "počkej", "víš", "jdeš", "máš", "půjdem", "nemůžu", "díky", "pojď", "šel", "byl", "být"]
@@ -68,8 +72,15 @@ def main() -> None:
     names = [r[0] for r in RUNS]
     res: dict = {"sets": {k: len(v) for k, v in sets.items()}, "metrics": {}, "watch": {}, "demo": []}
     outputs: dict = {}
+    out = ROOT / "experiments/results/finetune.json"
+    # --only-new: přepočítat jen běhy, které ve výsledcích ještě nejsou
+    old = json.loads(out.read_text()) if "--only-new" in sys.argv and out.exists() else None
     for name, ckpt, lex in RUNS:
-        model = load_model(ckpt, device, lexicon=lex)
+        if old and name in old["metrics"]:
+            res["metrics"][name], res["watch"][name] = old["metrics"][name], old["watch"][name]
+            outputs[name] = [d[name] for d in old["demo"]]
+            continue
+        model = load_model(ckpt, device, lexicon=bool(lex), lm=lex == "lm", lm_weight=LM_WEIGHT)
         res["metrics"][name] = {}
         for k, refs in sets.items():
             hyps = model.restore_batch([strip_diacritics(r) for r in refs])
@@ -80,7 +91,6 @@ def main() -> None:
         print(name, json.dumps({k: round(v["word_acc"], 4) for k, v in res["metrics"][name].items()}))
     for i, src in enumerate(DEMO):
         res["demo"].append({"input": src, **{n: outputs[n][i] for n in names}})
-    out = ROOT / "experiments/results/finetune.json"
     out.write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
     print("→", out)
 
