@@ -229,7 +229,7 @@ Další komponenty shadcn/ui se přidávají příkazem `npx shadcn@latest add <
 Na serveru s Dockerem běží backend a frontend jako dva kontejnery (`deploy/docker-compose.yml`) s omezenou pamětí a procesorem.
 
 **Z GitHubu:** Actions → *Nasadit na server* → *Run workflow*. Nasadí se poslední commit z větve `main`. Server novou verzi sestaví,
-spustí a vyzkouší na jedné větě; když nefunguje, vrátí předchozí. Během výměny je web zhruba půl minuty nedostupný.
+spustí a vyzkouší na jedné větě; když nefunguje, vrátí předchozí. Celé to trvá asi 5 minut, web je při výměně zhruba minutu nedostupný.
 
 **Z počítače** (nasadí poslední commit):
 
