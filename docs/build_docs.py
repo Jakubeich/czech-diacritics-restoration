@@ -514,6 +514,198 @@ navíc) a jazykový model s rozšířeným lexikonem zabere v paměti přes 1&nb
 """
 
 
+DOMAIN_SETS = [("wiki", "Wikipedie"), ("titulky", "titulky"), ("zpravodajstvi", "zprávy"), ("web", "web"),
+               ("parlament", "parlament"), ("pravo", "právo"), ("prednasky", "přednášky")]
+
+
+def domains_section(ctx) -> str:
+    """Kap. 7.7: test na sedmi typech textu, tolerantní měření a 3. kolo dotrénování (experiments/stress_test.py)."""
+    r2p, r3p = RES / "round2_all.json", RES / "round3_all.json"
+    if not (r2p.exists() and r3p.exists()):
+        return ""
+    R2, R3 = json.loads(r2p.read_text())["runs"], json.loads(r3p.read_text())["runs"]
+    st = json.loads((ROOT / "data/domains/stats.json").read_text())
+    tr = json.loads((ROOT / "data/domains/train_stats.json").read_text())
+    mix3 = json.loads((ROOT / "data/mixed3/stats.json").read_text())["train"]
+    tune = json.loads((RES / "tune_lm.json").read_text())
+    src = {"zpravodajstvi": ("WMT News Crawl 2024 [19]", "zpravodajské články z roku 2024"),
+           "web": ("FineWeb-2, ces_Latn [20]", "náhodné české webové stránky; test a trénink z různých stránek"),
+           "parlament": ("Europarl v8, OPUS [21, 24]", "projevy v Evropském parlamentu (překlady)"),
+           "pravo": ("JRC-Acquis 3.0, OPUS [22, 24]", "právní předpisy EU"),
+           "prednasky": ("TED2020, OPUS [23, 24]", "titulky přednášek TED (mluvený projev)")}
+    drows = [[f"{n}", esc(src[k][0]), esc(src[k][1]), num(st[k]["test_sentences"]), dec(st[k]["avg_words"]),
+              num(tr[k]["train"]), num(mix3.get(k, 0))] for k, n in DOMAIN_SETS if k in st]
+    tdata = table(["sada", "zdroj", "obsah", "test vět", "slov/větu", "k dispozici pro trénink", "použito v mixu"], drows,
+                  "Tabulka 15: Nové typy textu. Testovací věty se do tréninku nedostaly: kromě oddělení vět jsme "
+                  "z trénovacích dat vyřadili i věty, které se od testovacích liší jen velikostí písmen nebo čísly "
+                  "(u webu celé stránky podle URL).", num_from=3)
+
+    def cell(R, key, k, tol=False):
+        d = R.get(f"{key}/{k}")
+        if not d:
+            return None
+        d = d["tolerant"] if tol else d
+        return d["word_acc"], d["sentence_acc"]
+
+    runs = [("Slovník (Wiki + titulky)", R3, "dictionary", False),
+            ("BiLSTM 2. kolo + starší jazykový model", R2, "bilstm", False),
+            ("Transformer 2. kolo + starší jazykový model", R2, "transformer", False),
+            ("Transformer 3. kolo + nový jazykový model", R3, "transformer", False),
+            ("BiLSTM 3. kolo + nový jazykový model", R3, "bilstm", False),
+            ("— totéž, tolerantní měření", R3, "bilstm", True)]
+    rows = []
+    for lab, R, key, tol in runs:
+        r = [lab]
+        for k, _ in DOMAIN_SETS:
+            v = cell(R, key, k, tol)
+            s = "–" if v is None else f"{pct(v[0])}<br>{pct(v[1], 1)}"
+            r.append(f"<b>{s}</b>" if (key == "bilstm" and R is R3 and not tol) else s)
+        rows.append(r)
+    tres = table(["model"] + [n for _, n in DOMAIN_SETS], rows,
+                 "Tabulka 17: Přesnost na slova (nahoře) a podíl vět bez jediné chyby (dole) [%] na sedmi typech textu "
+                 f"({num(R3['bilstm/wiki']['sentences'])} vět Wikipedie a titulků, po {num(R3['bilstm/web']['sentences'])} "
+                 "vět ostatních sad; v obou kolech tytéž věty). Měřeno přes REST API webové aplikace.", num_from=1)
+
+    lam = [(k.split("|"), v) for k, v in tune.items()]
+    trows = []
+    for (model, lm, w), v in lam:
+        name = ("BiLSTM 2. kolo" if model.endswith("mix2") else "BiLSTM 3. kolo") + \
+               (", starší jazykový model" if lm.endswith("round2.npz") else ", nový jazykový model")
+        trows.append([name, w.replace(".", ","), pct(v["avg_word"]), pct(v["avg_sentence"], 1)])
+    best = max(lam, key=lambda x: (x[0][0].endswith("mix3"), x[1]["avg_sentence"]))
+    ttune = table(["síť a jazykový model", "λ", "slova [%]", "věty [%]"], trows,
+                  "Tabulka 16: Ladění váhy jazykového modelu na validačních sadách všech sedmi typů textu "
+                  "(po 2 000 větách, průměr přes sady).", num_from=2)
+
+    b2, b3 = (lambda R, k: R[f"bilstm/{k}"]), None
+    worst2 = min(DOMAIN_SETS, key=lambda s: R2[f"bilstm/{s[0]}"]["sentence_acc"])
+    gains = sorted(((R3[f"bilstm/{k}"]["sentence_acc"] - R2[f"bilstm/{k}"]["sentence_acc"], n) for k, n in DOMAIN_SETS), reverse=True)
+    w3 = [R3[f"bilstm/{k}"]["word_acc"] for k, _ in DOMAIN_SETS]
+    s3 = [R3[f"bilstm/{k}"]["sentence_acc"] for k, _ in DOMAIN_SETS]
+    exc = {}
+    for k, _ in DOMAIN_SETS:
+        for why, c in R3[f"bilstm/{k}"]["tolerant"]["excused"].items():
+            exc[why] = exc.get(why, 0) + c
+    errs = sum(R3[f"bilstm/{k}"]["word_errors"] for k, _ in DOMAIN_SETS)
+    kinds = {}
+    for k, _ in DOMAIN_SETS:
+        for why, c in R3[f"bilstm/{k}"]["error_kinds"].items():
+            kinds[why] = kinds.get(why, 0) + c
+    hb = json.loads((RES / "bilstm_mix3_history.json").read_text())
+    htp = RES / "transformer_mix3_history.json"
+    ht = json.loads(htp.read_text()) if htp.exists() else None
+    tr_txt = (f"Transformer (z 2. kola, lr 2·10<sup>-4</sup>) stihl v časovém limitu {num(ht['epochs'][-1]['step'])} kroků "
+              f"(55&nbsp;% epochy; trénink zpomaloval nedostatek paměti)" if ht else "Transformer jsme dotrénovali stejně, ale jen jednu epochu")
+    return f"""
+<h3>7.7 Sedm typů textu a 3. kolo dotrénování</h3>
+<p><b>Motivace.</b> Do 2. kola jsme testovali jen na Wikipedii, titulcích a dvou malých vlastních sadách. Abychom zjistili,
+jak model funguje na textu, který nikdy neviděl, sestavili jsme pět dalších testovacích sad po 10&nbsp;000 větách
+z volně dostupných korpusů (tab. 15) a otestovali všechny modely přes REST API webové aplikace
+(<code>experiments/stress_test.py</code>, <code>src/data/domains.py</code>).</p>
+{tdata}
+<p><b>Tolerantní měření.</b> Část „chyb“ nejsou chyby modelu. Náplava a kol. [25] ručně prošli chyby svého modelu na
+Wikipedii a zjistili, že 44&nbsp;% z nich jsou buď přípustné varianty, nebo chyby v referenčním textu. Vedle přísné
+přesnosti proto počítáme i tolerantní (<code>src/tolerant.py</code>): chybu odpustíme, (a) jde-li o pravopisný dublet
+(<i>sezona/sezóna</i>, <i>milion/milión</i> …), nebo (b) když v referenci chybí diakritika úplně, referenční tvar
+neuznává český slovník kontroly pravopisu systému macOS a tvar modelu ano (např. reference <i>servitky</i>,
+model <i>servítky</i>). Pravidlo (b) neplatí pro vlastní jména uvnitř věty a zkratky. Z ruční kontroly 100 odpuštěných
+chyb vychází přesnost pravidla asi 85–90&nbsp;% (omyly jsou hlavně cizojazyčné věty a místní jména jako obec <i>Divoky</i>).
+U nejlepšího modelu tak odpouštíme {num(sum(exc.values()))} z {num(errs)} chybných slov
+({num(exc.get('dublet', 0))} dubletů, {num(exc.get('chyba v referenci', 0))} chyb v referenci) – přesnost to zvedne jen
+o desetiny procentního bodu, takže zbývající chyby jsou skutečné.</p>
+<p><b>3. kolo.</b> Na nových sadách byl nejslabší typ textu {worst2[1]} (BiLSTM 2. kola
+{pct(R2[f"bilstm/{worst2[0]}"]["sentence_acc"], 1)} % bezchybných vět). Ze stejných zdrojů jsme proto stáhli další text,
+odstranili věty shodné s testovacími a sestavili směs {num(mix3['total'])} vět (<code>data/mixed3</code>: všech pět nových
+zdrojů, {num(mix3['wiki'])} nových vět Wikipedie a {num(mix3['subtitles'])} nových vzorků titulků, tab. 15). BiLSTM
+pokračoval z 2. kola {hb['args']['epochs']} epochy s lr 7·10<sup>-4</sup>;
+{tr_txt}. Slovní jazykový model jsme postavili znovu i z trénovacích částí nových zdrojů: má 1,24&nbsp;mil. slov,
+13,0&nbsp;mil. bigramů a 18,5&nbsp;mil. trigramů. Aby se soubor vešel pod limit GitHubu 100&nbsp;MB, ukládáme každé pole
+v nejmenším postačujícím celočíselném typu a s bajty přerovnanými po řádech (nejdřív všechny nejnižší bajty …);
+zlib pak data zkomprimuje na 88&nbsp;MB místo 117&nbsp;MB, a to bezztrátově. Váhu jazykového modelu jsme znovu vyladili na
+validačních sadách všech sedmi typů textu (tab. 16) a zvolili λ = {best[0][2].replace('.', ',')}.</p>
+{ttune}
+{tres}
+<p><b>Výsledky.</b> BiLSTM po 3. kole s novým jazykovým modelem dosahuje na všech sedmi typech textu
+{pct(min(w3))}–{pct(max(w3))} % správných slov a {pct(min(s3), 1)}–{pct(max(s3), 1)} % vět bez jediné chyby. Nejvíc
+se zlepšily sady, které v tréninku dosud chyběly: {gains[0][1]} o {pct(gains[0][0], 1)} a {gains[1][1]} o
+{pct(gains[1][0], 1)} procentního bodu vět bez chyby. Na Wikipedii a titulcích, kde už model data znal, je zlepšení malé.
+Samotný nový jazykový model (se sítí z 2. kola) zvedl průměr validačních sad z {pct(tune['bilstm_mix2|checkpoints/bigram_lm_round2.npz|0.6']['avg_sentence'], 1)}
+na {pct(tune['bilstm_mix2|checkpoints/bigram_lm.npz|0.8']['avg_sentence'], 1)} % bezchybných vět, dotrénování sítě pak na
+{pct(best[1]['avg_sentence'], 1)} % (tab. 16).</p>
+<p><b>Co zbývá.</b> Ze zbývajících chybných slov je {pct(kinds.get('špatná varianta', 0) / errs, 0)} % „špatná varianta“
+(model zvolil jiný existující tvar), {pct(kinds.get('chybí diakritika', 0) / errs, 0)} % chybějící diakritika a
+{pct(kinds.get('diakritika navíc', 0) / errs, 0)} % diakritika navíc. Nejčastější jsou dvojice, kde rozhoduje význam nebo
+vzdálenější kontext: <i>ji/jí</i>, <i>jejich/jejích</i>, 2. pád jednotného a množného čísla (<i>článku/článků</i>,
+<i>systému/systémů</i>, <i>bodu/bodů</i>), 1. osoba jednotného a 3. osoba množného čísla (<i>považuji/považují</i>)
+a vlastní jména (<i>Lounová/Louňová</i>). Víc formálního textu v tréninku má i odvrácenou stranu: v ukázkové zprávě
+<i>„… zitra vecer? napis kdy ti to vyhovuje“</i> obě sítě po 3. kole doplní <i>nápis</i> místo <i>napiš</i> (po 2. kole
+správně), protože malé <i>napis</i> na začátku věty teď síť častěji čte jako podstatné jméno a jazykový model spojení
+<i>napiš kdy</i> nezná. Na testu titulků je ale <i>napiš</i> správně ve všech výskytech a celkově se titulky mírně zlepšily.
+Pro srovnání: nejlepší publikovaný systém pro češtinu (Náplava a kol. [25],
+doladěný vícejazyčný BERT trénovaný asi 14 dní na GPU) dosahuje na Wikipedii 99,22&nbsp;% slov, náš BiLSTM s 2,4&nbsp;mil.
+parametrů {pct(R3['bilstm/wiki']['word_acc'])} %. Při 15–20 slovech na větu by 98&nbsp;% bezchybných vět vyžadovalo
+přesnost kolem 99,9&nbsp;% slov, což je i nad současným stavem poznání. Další zlepšení vyžaduje model, který pracuje
+s celou větou, viz kap. 7.8.</p>
+"""
+
+
+def judge_section(ctx) -> str:
+    """Kap. 7.8: RobeCzech jako rozhodčí u nejistých slov (src/judge.py)."""
+    p = RES / "round3_robeczech.json"
+    if not p.exists():
+        return ""
+    A = json.loads((RES / "round3_all.json").read_text())["runs"]
+    B = json.loads(p.read_text())["runs"]
+    C = json.loads((RES / "robeczech_compare.json").read_text())
+    tune = json.loads((RES / "tune_judge.json").read_text())
+    key = "bilstm_mix3+robeczech"
+    c2 = lambda d: f"{pct(d['word_acc'])}<br>{pct(d['sentence_acc'], 1)}"
+    rows = [["BiLSTM + jazykový model (kap. 7.7)"] + [c2(A[f"bilstm/{k}"]) for k, _ in DOMAIN_SETS],
+            ["<b>+ RobeCzech jako rozhodčí</b>"] + [f"<b>{c2(B[f'{key}/{k}'])}</b>" for k, _ in DOMAIN_SETS],
+            ["— totéž, tolerantní měření"] + [c2(B[f"{key}/{k}"]["tolerant"]) for k, _ in DOMAIN_SETS],
+            ["slov opravil / zkazil"] + [f"{num(C[k]['fixed'])}<br>{num(C[k]['broken'])}" for k, _ in DOMAIN_SETS]]
+    tres = table(["model"] + [n for _, n in DOMAIN_SETS], rows,
+                 "Tabulka 19: Přesnost na slova (nahoře) a podíl vět bez jediné chyby (dole) [%] s rozhodčím a bez něj; "
+                 "tytéž testovací věty jako v tab. 17.")
+    grid = [("2", "1.0"), ("4", "1.0"), ("8", "0.5"), ("8", "1.0"), ("8", "2.0"), ("8", "5.0"), ("12", "1.5")]
+    base = tune["bilstm_mix3|2.0|0.0"]
+    trows = [["bez rozhodčího", "–", pct(base["avg_word"]), pct(base["avg_sentence"], 1)]]
+    for mg, w in grid:
+        v = tune[f"bilstm_mix3|{float(mg)}|{w}"]
+        r = [mg, w.replace(".", ","), pct(v["avg_word"]), pct(v["avg_sentence"], 1)]
+        trows.append([f"<b>{x}</b>" for x in r] if (mg, w) == ("8", "2.0") else r)
+    ttune = table(["hranice nejistoty", "μ", "slova [%]", "věty [%]"], trows,
+                  "Tabulka 18: Ladění rozhodčího na validačních sadách sedmi typů textu (po 2 000 větách, průměr přes "
+                  "sady; výběr z mřížky v <code>experiments/results/tune_judge.json</code>).")
+    fixed = sum(C[k]["fixed"] for k, _ in DOMAIN_SETS)
+    broken = sum(C[k]["broken"] for k, _ in DOMAIN_SETS)
+    s = [B[f"{key}/{k}"] for k, _ in DOMAIN_SETS]
+    d = lambda k: pct(B[f"{key}/{k}"]["sentence_acc"] - A[f"bilstm/{k}"]["sentence_acc"], 1)
+    return f"""
+<h3>7.8 RobeCzech jako rozhodčí u nejistých slov</h3>
+<p><b>Myšlenka.</b> Naše síť ani trigramový model větě nerozumějí: síť vidí znaky, jazykový model jen dvě předchozí slova.
+Proto jsme na nejistá slova nasadili RobeCzech [14], český model typu RoBERTa s asi 125&nbsp;mil. parametrů, předtrénovaný na velkém
+množství českého textu. Nedotrénováváme ho, jen se ho ptáme (<code>src/judge.py</code>): slovo ve větě zamaskujeme a
+model podle celého levého i pravého okolí ohodnotí jeho skutečné tvary (<i>nápis/napiš</i>, <i>ji/jí</i>). Tvar složený
+z více podslovních jednotek hodnotíme postupně, každou jednotku se znalostí předchozích. Vyhraje tvar s nejvyšším součtem
+<i>skóre sítě + λ · jazykový model + μ · RobeCzech</i>. RobeCzech tedy nikdy nevymyslí nový tvar, jen vybírá z tvarů,
+které navrhla naše síť a lexikon.</p>
+<p><b>Nastavení.</b> Ptáme se jen tam, kde další tvar ztrácí v základním skóre méně než danou hranici. Hranici 8 a váhu
+μ&nbsp;=&nbsp;2 jsme vybrali na validačních sadách (tab. 18).</p>
+{ttune}
+{tres}
+<p><b>Výsledky.</b> Rozhodčí zlepšil všech sedm typů textu: přesnost na slova je {pct(min(x['word_acc'] for x in s))}–{pct(max(x['word_acc'] for x in s))}&nbsp;%
+a bez jediné chyby je {pct(min(x['sentence_acc'] for x in s), 1)}–{pct(max(x['sentence_acc'] for x in s), 1)}&nbsp;% vět. Celkem opravil {num(fixed)}
+slov a {num(broken)} zkazil. Nejčastěji opravuje <i>ji/jí</i>, <i>jejich/jejích</i>, <i>že/ze</i> a <i>pomoci/pomocí</i>; mezi
+zkaženými jsou často dublety (<i>sezony/sezóny</i>). U zpráv přibylo {d('zpravodajstvi')} procentního bodu bezchybných vět, u titulků
+jen {d('titulky')}, protože krátké repliky dávají málo kontextu. Ukázkovou zprávu z kap. 7.7 doplní správně (<i>napiš</i>).</p>
+<p><b>Omezení.</b> RobeCzech je z roku 2021 a mezi jeho trénovacími texty byla i česká Wikipedie a webové texty, takže část našich testovacích vět
+mohl vidět a zlepšení na nich může být nadhodnocené. Zpravodajství z roku 2024 vidět nemohl a zlepšení je tam stejně
+výrazné. Doplňování je pomalejší (na CPU notebooku medián asi 44&nbsp;ms na větu místo 9&nbsp;ms) a model zabere dalších 500&nbsp;MB.
+Jde o cizí předtrénovaný model, proto v tabulkách i v aplikaci uvádíme vlastní sítě zvlášť.</p>
+"""
+
+
 def build() -> str:
     import discussion as D
 
@@ -659,8 +851,8 @@ s reziduálními spoji, kterou při dekódování kombinovali s jazykovým model
 přesnosti na slovech nad 99 %. Naše BiLSTM vychází ze stejné myšlenky klasifikace každého znaku, ale bez externího
 jazykového modelu. Transformer [7] nahrazuje rekurenci mechanismem pozornosti (self-attention), který dává každé
 pozici přímý přístup k celé větě. Velké předtrénované modely – např. český RoBERTa model RobeCzech [14] nebo
-bajtový ByT5 [15] – lze na úlohu doladit; tuto volitelnou variantu v práci neimplementujeme a uvádíme ji jako
-rozšíření.</p>
+bajtový ByT5 [15] – lze na úlohu doladit. My RobeCzech nedolaďujeme, ale používáme ho jako
+rozhodčího mezi víceznačnými tvary (kap. 7.8).</p>
 
 <h2 id="s3">3 Data</h2>
 <h3>3.1 Zdroj</h3>
@@ -815,6 +1007,8 @@ Sady jsou malé (kolem 300–400 slov), rozdíly v řádu jednotek slov proto ne
 {examples(ood_ex, names)}
 {finetune_section(ctx)}
 {lm_section(ctx)}
+{domains_section(ctx)}
+{judge_section(ctx)}
 
 <h2 id="s8">8 Webová ukázka</h2>
 <p>Webová aplikace má dvě části. <b>Backend</b> (<code>app/server.py</code>) je REST server ve FastAPI, který drží
@@ -823,14 +1017,16 @@ Tooltip, Badge, Alert a notifikace Sonner; zdrojové kódy komponent jsou přím
 stránku skládají komponenty <code>DiacriticsApp</code>, <code>ModelPicker</code>, <code>Examples</code>,
 <code>ResultCard</code> a <code>Highlighted</code>, typovaná volání API jsou v <code>src/lib/api.ts</code>. Téma shadcn/ui (proměnné <code>--primary</code>,
 <code>--card</code> …) je v <code>globals.css</code> nastavené na barvy projektu pro světlý i tmavý režim. Next.js
-přeposílá požadavky na <code>/restore</code> a <code>/api/models</code> backendu (rewrites v <code>next.config.ts</code>),
+přeposílá požadavky na <code>/restore</code>, <code>/api/models</code> a <code>/api/suggest</code> backendu (rewrites v <code>next.config.ts</code>),
 takže prohlížeč mluví jen s jedním serverem a není třeba řešit CORS. Backend při
-startu načte modely dotrénované na Wikipedii + titulcích (kap. 7.5; sítě dekódují se slovním jazykovým modelem z kap. 7.6, na CPU) a jako
-výchozí nabídne ten s nejvyšší přesností na slova – v našem případě {SHORT[best]}. Pokud dotrénované modely chybí,
-použije původní.</p>
+startu načte nejnovější dotrénované modely (3. kolo, kap. 7.7; sítě dekódují se slovním jazykovým modelem, na CPU) a jako
+výchozí nabídne ten s nejvyšší přesností na slova – v našem případě BiLSTM s rozhodčím RobeCzech (kap. 7.8). Bez staženého
+RobeCzechu nabídne samotný {SHORT[best]}; pokud dotrénované modely chybí, použije původní.</p>
 {fig(svg_app(), "Obrázek 10: Architektura webové ukázky.", "85%")}
 <ul><li><code>POST /restore</code> – vstup <code>{{"text": "...", "model": "transformer"}}</code>, výstup text s diakritikou,
 použitý model, doba zpracování a pozice změněných znaků.</li>
+<li><code>GET /api/suggest</code> – náhodné souvětí bez diakritiky z testovacích sad; prázdné pole ho nabídne šedě a klávesa
+Tab ho vloží.</li>
 <li><code>GET /api/models</code> – seznam modelů a jejich přesnost; <code>GET /docs</code> – dokumentace API.</li></ul>
 <p>Text se zpracovává po řádcích, dlouhé řádky se dělí na úseky do 256 znaků (ideálně na konci věty). Stránka doplňuje
 diakritiku průběžně při psaní (se zpožděním 250 ms; odpovědi na starší dotazy zahodí), zvýrazní písmena, která síť
@@ -854,9 +1050,13 @@ src/predict.py         použití modelu na libovolný text, omezené dekódován
 src/lm.py              slovní trigramový model a Viterbiho dekódování
 src/data/lm_corpus.py  další text Wikipedie pro jazykový model
 src/data/subtitles.py  hovorová čeština z titulků OpenSubtitles
-src/data/mix.py        směs Wikipedie a titulků pro dotrénování
+src/data/mix.py        směs Wikipedie, titulků a dalších zdrojů pro dotrénování
+src/data/domains.py    testovací a trénovací data dalších pěti typů textu (kap. 7.7)
+src/tolerant.py        tolerantní měření (dublety, chyby v referenci)
+src/judge.py           RobeCzech jako rozhodčí u nejistých slov (kap. 7.8)
 checkpoints/           natrénované modely (.pt) a slovník
-experiments/           run_all.sh, finetune_eval.py, výsledky (JSON, PNG), logy
+experiments/           run_all.sh, finetune_eval.py, stress_test.py, tune_lm.py, tune_judge.py, výsledky (JSON, PNG), logy
+tools/                 spellcheck_cs.swift (kontrola pravopisu macOS pro tolerantní měření)
 notebooks/             analysis.ipynb (grafy, rozbor), colab_train.ipynb
 app/server.py          backend webové ukázky (FastAPI)
 frontend/              frontend webové ukázky (Next.js, React, TypeScript, Tailwind, shadcn/ui)
@@ -882,6 +1082,13 @@ docs/                  tato dokumentace (build_docs.py → HTML/PDF)</pre>
 <li>Wikimedia Foundation. <i>Wikipedia dataset</i> (wikimedia/wikipedia, 20231101.cs). Hugging Face, 2023.</li>
 <li>A. Gulati a kol. <i>Conformer: Convolution-augmented Transformer for Speech Recognition.</i> Interspeech 2020.</li>
 <li>P. Lison, J. Tiedemann. <i>OpenSubtitles2016: Extracting Large Parallel Corpora from Movie and TV Subtitles.</i> LREC 2016 (data z www.opensubtitles.org, korpus OPUS).</li>
+<li>T. Kocmi a kol. <i>Findings of the WMT24 General Machine Translation Shared Task.</i> WMT 2024 (korpus News Crawl).</li>
+<li>G. Penedo a kol. <i>FineWeb2: One Pipeline to Scale Them All – Adapting Pre-Training Data Processing to Every Language.</i> arXiv:2506.20920, 2025.</li>
+<li>P. Koehn. <i>Europarl: A Parallel Corpus for Statistical Machine Translation.</i> MT Summit X, 2005.</li>
+<li>R. Steinberger a kol. <i>The JRC-Acquis: A Multilingual Aligned Parallel Corpus with 20+ Languages.</i> LREC 2006.</li>
+<li>N. Reimers, I. Gurevych. <i>Making Monolingual Sentence Embeddings Multilingual using Knowledge Distillation.</i> EMNLP 2020 (korpus TED2020).</li>
+<li>J. Tiedemann. <i>Parallel Data, Tools and Interfaces in OPUS.</i> LREC 2012.</li>
+<li>J. Náplava, M. Straka, J. Straková. <i>Diacritics Restoration using BERT with Analysis on Czech language.</i> The Prague Bulletin of Mathematical Linguistics 116, 2021 (arXiv:2105.11408).</li>
 </ol>
 """)
     return f'<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><title>Doplňování diakritiky – dokumentace</title><style>{CSS}</style></head><body>{"".join(H)}</body></html>'

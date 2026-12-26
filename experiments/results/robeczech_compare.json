@@ -1,0 +1,241 @@
+{
+ "wiki": {
+  "fixed": 1373,
+  "broken": 398,
+  "both_wrong": 41
+ },
+ "titulky": {
+  "fixed": 388,
+  "broken": 316,
+  "both_wrong": 9
+ },
+ "zpravodajstvi": {
+  "fixed": 757,
+  "broken": 144,
+  "both_wrong": 10
+ },
+ "web": {
+  "fixed": 800,
+  "broken": 222,
+  "both_wrong": 7
+ },
+ "parlament": {
+  "fixed": 585,
+  "broken": 112,
+  "both_wrong": 3
+ },
+ "pravo": {
+  "fixed": 617,
+  "broken": 179,
+  "both_wrong": 8
+ },
+ "prednasky": {
+  "fixed": 541,
+  "broken": 131,
+  "both_wrong": 6
+ },
+ "top_fixed": [
+  [
+   "ji → jí",
+   95
+  ],
+  [
+   "jí → ji",
+   35
+  ],
+  [
+   "jejich → jejích",
+   31
+  ],
+  [
+   "že → ze",
+   22
+  ],
+  [
+   "ní → ni",
+   22
+  ],
+  [
+   "jim → jím",
+   20
+  ],
+  [
+   "milionů → milionu",
+   20
+  ],
+  [
+   "sezóně → sezoně",
+   20
+  ],
+  [
+   "pomocí → pomoci",
+   16
+  ],
+  [
+   "mě → mé",
+   15
+  ],
+  [
+   "lidí → lidi",
+   14
+  ],
+  [
+   "společnosti → společností",
+   13
+  ],
+  [
+   "mně → mne",
+   13
+  ],
+  [
+   "ni → ní",
+   13
+  ],
+  [
+   "dal → dál",
+   12
+  ],
+  [
+   "může → muže",
+   12
+  ],
+  [
+   "plně → plné",
+   12
+  ],
+  [
+   "támhle → tamhle",
+   12
+  ],
+  [
+   "špatně → špatné",
+   12
+  ],
+  [
+   "článku → článků",
+   12
+  ],
+  [
+   "dobře → dobré",
+   10
+  ],
+  [
+   "práci → prací",
+   10
+  ],
+  [
+   "organizací → organizaci",
+   10
+  ],
+  [
+   "části → částí",
+   9
+  ],
+  [
+   "věci → věcí",
+   9
+  ]
+ ],
+ "top_broken": [
+  [
+   "ji → jí",
+   14
+  ],
+  [
+   "sezóny → sezony",
+   13
+  ],
+  [
+   "ted → teď",
+   12
+  ],
+  [
+   "mně → mne",
+   11
+  ],
+  [
+   "sezóně → sezoně",
+   10
+  ],
+  [
+   "ní → ni",
+   10
+  ],
+  [
+   "sezony → sezóny",
+   9
+  ],
+  [
+   "milionů → milionu",
+   9
+  ],
+  [
+   "jí → ji",
+   8
+  ],
+  [
+   "dopadu → dopadů",
+   8
+  ],
+  [
+   "támhle → tamhle",
+   7
+  ],
+  [
+   "sezónu → sezonu",
+   6
+  ],
+  [
+   "druhu → druhů",
+   5
+  ],
+  [
+   "sezóna → sezona",
+   5
+  ],
+  [
+   "řídící → řídicí",
+   5
+  ],
+  [
+   "jděte → jdete",
+   5
+  ],
+  [
+   "pojd → pojď",
+   5
+  ],
+  [
+   "dobře → dobré",
+   5
+  ],
+  [
+   "stádiu → stadiu",
+   5
+  ],
+  [
+   "dovozů → dovozu",
+   5
+  ],
+  [
+   "oš → os",
+   5
+  ],
+  [
+   "květů → květu",
+   4
+  ],
+  [
+   "současné → současně",
+   4
+  ],
+  [
+   "programů → programu",
+   4
+  ],
+  [
+   "sezoně → sezóně",
+   4
+  ]
+ ]
+}

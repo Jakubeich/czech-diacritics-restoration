@@ -38,7 +38,17 @@ RUNS += [(f"{m}_mix2" + ("+lex" if lex else ""), f"{m}_mix2", lex)
 # + slovní trigramový model (src/lm.py) při dekódování
 RUNS += [(f"{m}_mix2+lm", f"{m}_mix2", "lm") for m in ("bilstm", "transformer")
          if (ROOT / "checkpoints/bigram_lm.npz").exists() and (ROOT / f"checkpoints/{m}_mix2.pt").exists()]
-LM_WEIGHT = 0.6  # vyladěno na validačních sadách (Wikipedie + titulky)
+# 3. kolo (data/mixed3: + zprávy, web, parlament, právo, přednášky), pokud existuje
+RUNS += [(f"{m}_mix3" + ("+" + lex if lex else ""), f"{m}_mix3", lex)
+         for m in ("bilstm", "transformer") for lex in (False, "lex", "lm")
+         if (ROOT / f"checkpoints/{m}_mix3.pt").exists()]
+# + RobeCzech jako rozhodčí u nejistých slov (src/judge.py)
+if (ROOT / "checkpoints/robeczech/model.safetensors").exists():
+    RUNS += [("bilstm_mix3+lm+robeczech", "bilstm_mix3", "judge")]
+# Vyladěno na validačních sadách 7 typů textu (experiments/tune_lm.py) pro jazykový model
+# 3. kola. Pozn.: řádky …_mix2+lm ve finetune.json vznikly ještě se starším jazykovým modelem
+# (jen Wikipedie + titulky) a vahou 0,6; s přepínačem --only-new se nepřepočítávají.
+LM_WEIGHT = 0.8
 # hovorová slova, která mají „spisovného“ dvojníka bez diakritiky / s jinou diakritikou
 WATCH = ["napiš", "můžem", "můžeme", "dneska", "promiň", "nestíhám", "zavolej", "vrátím", "řekni",
          "počkej", "víš", "jdeš", "máš", "půjdem", "nemůžu", "díky", "pojď", "šel", "byl", "být"]
@@ -80,7 +90,8 @@ def main() -> None:
             res["metrics"][name], res["watch"][name] = old["metrics"][name], old["watch"][name]
             outputs[name] = [d[name] for d in old["demo"]]
             continue
-        model = load_model(ckpt, device, lexicon=bool(lex), lm=lex == "lm", lm_weight=LM_WEIGHT)
+        model = load_model(ckpt, device, lexicon=bool(lex), lm=lex in ("lm", "judge"), lm_weight=LM_WEIGHT,
+                           judge=lex == "judge")
         res["metrics"][name] = {}
         for k, refs in sets.items():
             hyps = model.restore_batch([strip_diacritics(r) for r in refs])

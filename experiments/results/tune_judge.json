@@ -1,0 +1,1328 @@
+{
+ "bilstm_mix3|2.0|0.0": {
+  "avg_word": 0.9906679550275663,
+  "avg_sentence": 0.8808571428571429,
+  "wiki": {
+   "word_acc": 0.9886652335352746,
+   "words": 30702,
+   "sentence_acc": 0.863
+  },
+  "titulky": {
+   "word_acc": 0.9926743411663971,
+   "words": 21022,
+   "sentence_acc": 0.934
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.990212453233565,
+   "words": 29936,
+   "sentence_acc": 0.8715
+  },
+  "web": {
+   "word_acc": 0.9860229143567517,
+   "words": 29763,
+   "sentence_acc": 0.831
+  },
+  "parlament": {
+   "word_acc": 0.9945888011711194,
+   "words": 38254,
+   "sentence_acc": 0.904
+  },
+  "pravo": {
+   "word_acc": 0.9930702402486561,
+   "words": 39251,
+   "sentence_acc": 0.8835
+  },
+  "prednasky": {
+   "word_acc": 0.9894417014812001,
+   "words": 26330,
+   "sentence_acc": 0.879
+  }
+ },
+ "bilstm_mix3|2.0|0.3": {
+  "avg_word": 0.9920122347438554,
+  "avg_sentence": 0.8972142857142857,
+  "wiki": {
+   "word_acc": 0.9900983649273662,
+   "words": 30702,
+   "sentence_acc": 0.8765
+  },
+  "titulky": {
+   "word_acc": 0.9928170488060127,
+   "words": 21022,
+   "sentence_acc": 0.935
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9918826830571886,
+   "words": 29936,
+   "sentence_acc": 0.8925
+  },
+  "web": {
+   "word_acc": 0.9881060376978127,
+   "words": 29763,
+   "sentence_acc": 0.8555
+  },
+  "parlament": {
+   "word_acc": 0.9957390076854707,
+   "words": 38254,
+   "sentence_acc": 0.9225
+  },
+  "pravo": {
+   "word_acc": 0.9940638455071208,
+   "words": 39251,
+   "sentence_acc": 0.8995
+  },
+  "prednasky": {
+   "word_acc": 0.991378655526016,
+   "words": 26330,
+   "sentence_acc": 0.899
+  }
+ },
+ "bilstm_mix3|2.0|0.5": {
+  "avg_word": 0.9922012333593105,
+  "avg_sentence": 0.8997857142857143,
+  "wiki": {
+   "word_acc": 0.9903263631033808,
+   "words": 30702,
+   "sentence_acc": 0.8795
+  },
+  "titulky": {
+   "word_acc": 0.9927219103796023,
+   "words": 21022,
+   "sentence_acc": 0.934
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9920163014430786,
+   "words": 29936,
+   "sentence_acc": 0.895
+  },
+  "web": {
+   "word_acc": 0.9882404327520747,
+   "words": 29763,
+   "sentence_acc": 0.857
+  },
+  "parlament": {
+   "word_acc": 0.9960265593140587,
+   "words": 38254,
+   "sentence_acc": 0.9275
+  },
+  "pravo": {
+   "word_acc": 0.9943186160862144,
+   "words": 39251,
+   "sentence_acc": 0.903
+  },
+  "prednasky": {
+   "word_acc": 0.9917584504367641,
+   "words": 26330,
+   "sentence_acc": 0.9025
+  }
+ },
+ "bilstm_mix3|2.0|0.7": {
+  "avg_word": 0.9923388980761639,
+  "avg_sentence": 0.9016428571428571,
+  "wiki": {
+   "word_acc": 0.990391505439385,
+   "words": 30702,
+   "sentence_acc": 0.8805
+  },
+  "titulky": {
+   "word_acc": 0.992864618019218,
+   "words": 21022,
+   "sentence_acc": 0.935
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.992183324425441,
+   "words": 29936,
+   "sentence_acc": 0.8975
+  },
+  "web": {
+   "word_acc": 0.9884420253334677,
+   "words": 29763,
+   "sentence_acc": 0.86
+  },
+  "parlament": {
+   "word_acc": 0.9962618288283578,
+   "words": 38254,
+   "sentence_acc": 0.932
+  },
+  "pravo": {
+   "word_acc": 0.9943186160862144,
+   "words": 39251,
+   "sentence_acc": 0.903
+  },
+  "prednasky": {
+   "word_acc": 0.9919103684010634,
+   "words": 26330,
+   "sentence_acc": 0.9035
+  }
+ },
+ "bilstm_mix3|2.0|1.0": {
+  "avg_word": 0.9923496431074282,
+  "avg_sentence": 0.9018571428571428,
+  "wiki": {
+   "word_acc": 0.9903263631033808,
+   "words": 30702,
+   "sentence_acc": 0.8795
+  },
+  "titulky": {
+   "word_acc": 0.992864618019218,
+   "words": 21022,
+   "sentence_acc": 0.935
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9922167290219134,
+   "words": 29936,
+   "sentence_acc": 0.898
+  },
+  "web": {
+   "word_acc": 0.9884084265699022,
+   "words": 29763,
+   "sentence_acc": 0.8585
+  },
+  "parlament": {
+   "word_acc": 0.9962879698855022,
+   "words": 38254,
+   "sentence_acc": 0.9325
+  },
+  "pravo": {
+   "word_acc": 0.9943950472599424,
+   "words": 39251,
+   "sentence_acc": 0.9055
+  },
+  "prednasky": {
+   "word_acc": 0.9919483478921383,
+   "words": 26330,
+   "sentence_acc": 0.904
+  }
+ },
+ "bilstm_mix3|2.0|1.5": {
+  "avg_word": 0.9923831595132763,
+  "avg_sentence": 0.9024285714285715,
+  "wiki": {
+   "word_acc": 0.9903263631033808,
+   "words": 30702,
+   "sentence_acc": 0.88
+  },
+  "titulky": {
+   "word_acc": 0.9927219103796023,
+   "words": 21022,
+   "sentence_acc": 0.9335
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9922835382148584,
+   "words": 29936,
+   "sentence_acc": 0.899
+  },
+  "web": {
+   "word_acc": 0.9884756240970333,
+   "words": 29763,
+   "sentence_acc": 0.859
+  },
+  "parlament": {
+   "word_acc": 0.9963663930569352,
+   "words": 38254,
+   "sentence_acc": 0.934
+  },
+  "pravo": {
+   "word_acc": 0.9944460013757611,
+   "words": 39251,
+   "sentence_acc": 0.9065
+  },
+  "prednasky": {
+   "word_acc": 0.9920622863653628,
+   "words": 26330,
+   "sentence_acc": 0.905
+  }
+ },
+ "bilstm_mix3|4.0|0.3": {
+  "avg_word": 0.9921177165963794,
+  "avg_sentence": 0.8986428571428571,
+  "wiki": {
+   "word_acc": 0.9900983649273662,
+   "words": 30702,
+   "sentence_acc": 0.8765
+  },
+  "titulky": {
+   "word_acc": 0.9927694795928075,
+   "words": 21022,
+   "sentence_acc": 0.935
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.992183324425441,
+   "words": 29936,
+   "sentence_acc": 0.896
+  },
+  "web": {
+   "word_acc": 0.9883748278063367,
+   "words": 29763,
+   "sentence_acc": 0.859
+  },
+  "parlament": {
+   "word_acc": 0.9957651487426151,
+   "words": 38254,
+   "sentence_acc": 0.923
+  },
+  "pravo": {
+   "word_acc": 0.9941402766808489,
+   "words": 39251,
+   "sentence_acc": 0.9005
+  },
+  "prednasky": {
+   "word_acc": 0.9914925939992404,
+   "words": 26330,
+   "sentence_acc": 0.9005
+  }
+ },
+ "bilstm_mix3|4.0|0.5": {
+  "avg_word": 0.9924686674082641,
+  "avg_sentence": 0.9034285714285714,
+  "wiki": {
+   "word_acc": 0.9905543612793954,
+   "words": 30702,
+   "sentence_acc": 0.8825
+  },
+  "titulky": {
+   "word_acc": 0.9926743411663971,
+   "words": 21022,
+   "sentence_acc": 0.9335
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9925841795831106,
+   "words": 29936,
+   "sentence_acc": 0.902
+  },
+  "web": {
+   "word_acc": 0.9888116117326883,
+   "words": 29763,
+   "sentence_acc": 0.8645
+  },
+  "parlament": {
+   "word_acc": 0.9962618288283578,
+   "words": 38254,
+   "sentence_acc": 0.932
+  },
+  "pravo": {
+   "word_acc": 0.9944460013757611,
+   "words": 39251,
+   "sentence_acc": 0.905
+  },
+  "prednasky": {
+   "word_acc": 0.9919483478921383,
+   "words": 26330,
+   "sentence_acc": 0.9045
+  }
+ },
+ "bilstm_mix3|4.0|0.7": {
+  "avg_word": 0.9927276161843472,
+  "avg_sentence": 0.9070714285714285,
+  "wiki": {
+   "word_acc": 0.9905543612793954,
+   "words": 30702,
+   "sentence_acc": 0.883
+  },
+  "titulky": {
+   "word_acc": 0.9929121872324231,
+   "words": 21022,
+   "sentence_acc": 0.9355
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9929182255478354,
+   "words": 29936,
+   "sentence_acc": 0.906
+  },
+  "web": {
+   "word_acc": 0.9891811981319087,
+   "words": 29763,
+   "sentence_acc": 0.87
+  },
+  "parlament": {
+   "word_acc": 0.9965493804569456,
+   "words": 38254,
+   "sentence_acc": 0.9375
+  },
+  "pravo": {
+   "word_acc": 0.9946498178390359,
+   "words": 39251,
+   "sentence_acc": 0.909
+  },
+  "prednasky": {
+   "word_acc": 0.9923281428028864,
+   "words": 26330,
+   "sentence_acc": 0.9085
+  }
+ },
+ "bilstm_mix3|4.0|1.0": {
+  "avg_word": 0.9928979593682039,
+  "avg_sentence": 0.9096428571428571,
+  "wiki": {
+   "word_acc": 0.9905543612793954,
+   "words": 30702,
+   "sentence_acc": 0.8835
+  },
+  "titulky": {
+   "word_acc": 0.992864618019218,
+   "words": 21022,
+   "sentence_acc": 0.935
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9933524853019775,
+   "words": 29936,
+   "sentence_acc": 0.9125
+  },
+  "web": {
+   "word_acc": 0.9894499882404327,
+   "words": 29763,
+   "sentence_acc": 0.871
+  },
+  "parlament": {
+   "word_acc": 0.9966800857426674,
+   "words": 38254,
+   "sentence_acc": 0.94
+  },
+  "pravo": {
+   "word_acc": 0.9948281572444014,
+   "words": 39251,
+   "sentence_acc": 0.9145
+  },
+  "prednasky": {
+   "word_acc": 0.9925560197493354,
+   "words": 26330,
+   "sentence_acc": 0.911
+  }
+ },
+ "bilstm_mix3|4.0|1.5": {
+  "avg_word": 0.9930490336177125,
+  "avg_sentence": 0.9116428571428571,
+  "wiki": {
+   "word_acc": 0.990749788287408,
+   "words": 30702,
+   "sentence_acc": 0.887
+  },
+  "titulky": {
+   "word_acc": 0.9928170488060127,
+   "words": 21022,
+   "sentence_acc": 0.934
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9936531266702299,
+   "words": 29936,
+   "sentence_acc": 0.916
+  },
+  "web": {
+   "word_acc": 0.9896851795853913,
+   "words": 29763,
+   "sentence_acc": 0.8725
+  },
+  "parlament": {
+   "word_acc": 0.9968630731426779,
+   "words": 38254,
+   "sentence_acc": 0.9435
+  },
+  "pravo": {
+   "word_acc": 0.9949810195918576,
+   "words": 39251,
+   "sentence_acc": 0.917
+  },
+  "prednasky": {
+   "word_acc": 0.9925939992404101,
+   "words": 26330,
+   "sentence_acc": 0.9115
+  }
+ },
+ "bilstm_mix3|6.0|0.3": {
+  "avg_word": 0.9921277952619618,
+  "avg_sentence": 0.8987857142857143,
+  "wiki": {
+   "word_acc": 0.9901309360953684,
+   "words": 30702,
+   "sentence_acc": 0.877
+  },
+  "titulky": {
+   "word_acc": 0.9927694795928075,
+   "words": 21022,
+   "sentence_acc": 0.935
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.992183324425441,
+   "words": 29936,
+   "sentence_acc": 0.896
+  },
+  "web": {
+   "word_acc": 0.9883748278063367,
+   "words": 29763,
+   "sentence_acc": 0.859
+  },
+  "parlament": {
+   "word_acc": 0.9957651487426151,
+   "words": 38254,
+   "sentence_acc": 0.923
+  },
+  "pravo": {
+   "word_acc": 0.9941402766808489,
+   "words": 39251,
+   "sentence_acc": 0.9005
+  },
+  "prednasky": {
+   "word_acc": 0.9915305734903153,
+   "words": 26330,
+   "sentence_acc": 0.901
+  }
+ },
+ "bilstm_mix3|6.0|0.5": {
+  "avg_word": 0.9925210332454946,
+  "avg_sentence": 0.904,
+  "wiki": {
+   "word_acc": 0.9906520747834018,
+   "words": 30702,
+   "sentence_acc": 0.884
+  },
+  "titulky": {
+   "word_acc": 0.9926743411663971,
+   "words": 21022,
+   "sentence_acc": 0.9335
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.992684393372528,
+   "words": 29936,
+   "sentence_acc": 0.9025
+  },
+  "web": {
+   "word_acc": 0.9888788092598192,
+   "words": 29763,
+   "sentence_acc": 0.8655
+  },
+  "parlament": {
+   "word_acc": 0.9962618288283578,
+   "words": 38254,
+   "sentence_acc": 0.932
+  },
+  "pravo": {
+   "word_acc": 0.9944714784336705,
+   "words": 39251,
+   "sentence_acc": 0.905
+  },
+  "prednasky": {
+   "word_acc": 0.9920243068742879,
+   "words": 26330,
+   "sentence_acc": 0.9055
+  }
+ },
+ "bilstm_mix3|6.0|0.7": {
+  "avg_word": 0.9928235208296571,
+  "avg_sentence": 0.9081428571428571,
+  "wiki": {
+   "word_acc": 0.9907172171194059,
+   "words": 30702,
+   "sentence_acc": 0.885
+  },
+  "titulky": {
+   "word_acc": 0.9929121872324231,
+   "words": 21022,
+   "sentence_acc": 0.9355
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9931186531266702,
+   "words": 29936,
+   "sentence_acc": 0.908
+  },
+  "web": {
+   "word_acc": 0.9892483956590398,
+   "words": 29763,
+   "sentence_acc": 0.871
+  },
+  "parlament": {
+   "word_acc": 0.9965493804569456,
+   "words": 38254,
+   "sentence_acc": 0.9375
+  },
+  "pravo": {
+   "word_acc": 0.9947007719548546,
+   "words": 39251,
+   "sentence_acc": 0.909
+  },
+  "prednasky": {
+   "word_acc": 0.9925180402582605,
+   "words": 26330,
+   "sentence_acc": 0.911
+  }
+ },
+ "bilstm_mix3|6.0|1.0": {
+  "avg_word": 0.993085416351217,
+  "avg_sentence": 0.912,
+  "wiki": {
+   "word_acc": 0.9908475017914142,
+   "words": 30702,
+   "sentence_acc": 0.8865
+  },
+  "titulky": {
+   "word_acc": 0.9927694795928075,
+   "words": 21022,
+   "sentence_acc": 0.934
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9936197220737574,
+   "words": 29936,
+   "sentence_acc": 0.9155
+  },
+  "web": {
+   "word_acc": 0.9897859758760877,
+   "words": 29763,
+   "sentence_acc": 0.8755
+  },
+  "parlament": {
+   "word_acc": 0.9968107910283892,
+   "words": 38254,
+   "sentence_acc": 0.9425
+  },
+  "pravo": {
+   "word_acc": 0.9949045884181295,
+   "words": 39251,
+   "sentence_acc": 0.915
+  },
+  "prednasky": {
+   "word_acc": 0.9928598556779339,
+   "words": 26330,
+   "sentence_acc": 0.915
+  }
+ },
+ "bilstm_mix3|6.0|1.5": {
+  "avg_word": 0.9932769205255587,
+  "avg_sentence": 0.9145714285714286,
+  "wiki": {
+   "word_acc": 0.9910103576314246,
+   "words": 30702,
+   "sentence_acc": 0.889
+  },
+  "titulky": {
+   "word_acc": 0.9926743411663971,
+   "words": 21022,
+   "sentence_acc": 0.9325
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.994087386424372,
+   "words": 29936,
+   "sentence_acc": 0.921
+  },
+  "web": {
+   "word_acc": 0.9901891610388738,
+   "words": 29763,
+   "sentence_acc": 0.8795
+  },
+  "parlament": {
+   "word_acc": 0.997098342656977,
+   "words": 38254,
+   "sentence_acc": 0.948
+  },
+  "pravo": {
+   "word_acc": 0.9949810195918576,
+   "words": 39251,
+   "sentence_acc": 0.9165
+  },
+  "prednasky": {
+   "word_acc": 0.9928978351690088,
+   "words": 26330,
+   "sentence_acc": 0.9155
+  }
+ },
+ "bilstm_mix3|8.0|0.3": {
+  "avg_word": 0.9921277952619618,
+  "avg_sentence": 0.8987857142857143,
+  "wiki": {
+   "word_acc": 0.9901309360953684,
+   "words": 30702,
+   "sentence_acc": 0.877
+  },
+  "titulky": {
+   "word_acc": 0.9927694795928075,
+   "words": 21022,
+   "sentence_acc": 0.935
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.992183324425441,
+   "words": 29936,
+   "sentence_acc": 0.896
+  },
+  "web": {
+   "word_acc": 0.9883748278063367,
+   "words": 29763,
+   "sentence_acc": 0.859
+  },
+  "parlament": {
+   "word_acc": 0.9957651487426151,
+   "words": 38254,
+   "sentence_acc": 0.923
+  },
+  "pravo": {
+   "word_acc": 0.9941402766808489,
+   "words": 39251,
+   "sentence_acc": 0.9005
+  },
+  "prednasky": {
+   "word_acc": 0.9915305734903153,
+   "words": 26330,
+   "sentence_acc": 0.901
+  }
+ },
+ "bilstm_mix3|8.0|0.5": {
+  "avg_word": 0.9925258330688612,
+  "avg_sentence": 0.904,
+  "wiki": {
+   "word_acc": 0.9906520747834018,
+   "words": 30702,
+   "sentence_acc": 0.884
+  },
+  "titulky": {
+   "word_acc": 0.9926743411663971,
+   "words": 21022,
+   "sentence_acc": 0.9335
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.992684393372528,
+   "words": 29936,
+   "sentence_acc": 0.9025
+  },
+  "web": {
+   "word_acc": 0.9889124080233848,
+   "words": 29763,
+   "sentence_acc": 0.8655
+  },
+  "parlament": {
+   "word_acc": 0.9962618288283578,
+   "words": 38254,
+   "sentence_acc": 0.932
+  },
+  "pravo": {
+   "word_acc": 0.9944714784336705,
+   "words": 39251,
+   "sentence_acc": 0.905
+  },
+  "prednasky": {
+   "word_acc": 0.9920243068742879,
+   "words": 26330,
+   "sentence_acc": 0.9055
+  }
+ },
+ "bilstm_mix3|8.0|0.7": {
+  "avg_word": 0.992836854913125,
+  "avg_sentence": 0.9082857142857144,
+  "wiki": {
+   "word_acc": 0.9907172171194059,
+   "words": 30702,
+   "sentence_acc": 0.885
+  },
+  "titulky": {
+   "word_acc": 0.9929121872324231,
+   "words": 21022,
+   "sentence_acc": 0.9355
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9931186531266702,
+   "words": 29936,
+   "sentence_acc": 0.908
+  },
+  "web": {
+   "word_acc": 0.9893155931861708,
+   "words": 29763,
+   "sentence_acc": 0.8715
+  },
+  "parlament": {
+   "word_acc": 0.99657552151409,
+   "words": 38254,
+   "sentence_acc": 0.938
+  },
+  "pravo": {
+   "word_acc": 0.9947007719548546,
+   "words": 39251,
+   "sentence_acc": 0.909
+  },
+  "prednasky": {
+   "word_acc": 0.9925180402582605,
+   "words": 26330,
+   "sentence_acc": 0.911
+  }
+ },
+ "bilstm_mix3|8.0|1.0": {
+  "avg_word": 0.9931004184400428,
+  "avg_sentence": 0.9121428571428571,
+  "wiki": {
+   "word_acc": 0.9908149306234122,
+   "words": 30702,
+   "sentence_acc": 0.886
+  },
+  "titulky": {
+   "word_acc": 0.9927219103796023,
+   "words": 21022,
+   "sentence_acc": 0.9335
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9936531266702299,
+   "words": 29936,
+   "sentence_acc": 0.916
+  },
+  "web": {
+   "word_acc": 0.9898867721667842,
+   "words": 29763,
+   "sentence_acc": 0.8765
+  },
+  "parlament": {
+   "word_acc": 0.9968107910283892,
+   "words": 38254,
+   "sentence_acc": 0.9425
+  },
+  "pravo": {
+   "word_acc": 0.9949555425339481,
+   "words": 39251,
+   "sentence_acc": 0.9155
+  },
+  "prednasky": {
+   "word_acc": 0.9928598556779339,
+   "words": 26330,
+   "sentence_acc": 0.915
+  }
+ },
+ "bilstm_mix3|8.0|1.5": {
+  "avg_word": 0.9933159653832548,
+  "avg_sentence": 0.915,
+  "wiki": {
+   "word_acc": 0.9909777864634226,
+   "words": 30702,
+   "sentence_acc": 0.8885
+  },
+  "titulky": {
+   "word_acc": 0.9925792027399867,
+   "words": 21022,
+   "sentence_acc": 0.9315
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.994154195617317,
+   "words": 29936,
+   "sentence_acc": 0.922
+  },
+  "web": {
+   "word_acc": 0.9903571548567013,
+   "words": 29763,
+   "sentence_acc": 0.881
+  },
+  "parlament": {
+   "word_acc": 0.9971506247712657,
+   "words": 38254,
+   "sentence_acc": 0.949
+  },
+  "pravo": {
+   "word_acc": 0.9949810195918576,
+   "words": 39251,
+   "sentence_acc": 0.916
+  },
+  "prednasky": {
+   "word_acc": 0.9930117736422331,
+   "words": 26330,
+   "sentence_acc": 0.917
+  }
+ },
+ "bilstm_mix3|12.0|0.3": {
+  "avg_word": 0.9921277952619618,
+  "avg_sentence": 0.8987857142857143,
+  "wiki": {
+   "word_acc": 0.9901309360953684,
+   "words": 30702,
+   "sentence_acc": 0.877
+  },
+  "titulky": {
+   "word_acc": 0.9927694795928075,
+   "words": 21022,
+   "sentence_acc": 0.935
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.992183324425441,
+   "words": 29936,
+   "sentence_acc": 0.896
+  },
+  "web": {
+   "word_acc": 0.9883748278063367,
+   "words": 29763,
+   "sentence_acc": 0.859
+  },
+  "parlament": {
+   "word_acc": 0.9957651487426151,
+   "words": 38254,
+   "sentence_acc": 0.923
+  },
+  "pravo": {
+   "word_acc": 0.9941402766808489,
+   "words": 39251,
+   "sentence_acc": 0.9005
+  },
+  "prednasky": {
+   "word_acc": 0.9915305734903153,
+   "words": 26330,
+   "sentence_acc": 0.901
+  }
+ },
+ "bilstm_mix3|12.0|0.5": {
+  "avg_word": 0.9925258330688612,
+  "avg_sentence": 0.904,
+  "wiki": {
+   "word_acc": 0.9906520747834018,
+   "words": 30702,
+   "sentence_acc": 0.884
+  },
+  "titulky": {
+   "word_acc": 0.9926743411663971,
+   "words": 21022,
+   "sentence_acc": 0.9335
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.992684393372528,
+   "words": 29936,
+   "sentence_acc": 0.9025
+  },
+  "web": {
+   "word_acc": 0.9889124080233848,
+   "words": 29763,
+   "sentence_acc": 0.8655
+  },
+  "parlament": {
+   "word_acc": 0.9962618288283578,
+   "words": 38254,
+   "sentence_acc": 0.932
+  },
+  "pravo": {
+   "word_acc": 0.9944714784336705,
+   "words": 39251,
+   "sentence_acc": 0.905
+  },
+  "prednasky": {
+   "word_acc": 0.9920243068742879,
+   "words": 26330,
+   "sentence_acc": 0.9055
+  }
+ },
+ "bilstm_mix3|12.0|0.7": {
+  "avg_word": 0.9928452943161928,
+  "avg_sentence": 0.9083571428571429,
+  "wiki": {
+   "word_acc": 0.9907172171194059,
+   "words": 30702,
+   "sentence_acc": 0.885
+  },
+  "titulky": {
+   "word_acc": 0.9929121872324231,
+   "words": 21022,
+   "sentence_acc": 0.9355
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9931186531266702,
+   "words": 29936,
+   "sentence_acc": 0.908
+  },
+  "web": {
+   "word_acc": 0.9893491919497363,
+   "words": 29763,
+   "sentence_acc": 0.8715
+  },
+  "parlament": {
+   "word_acc": 0.99657552151409,
+   "words": 38254,
+   "sentence_acc": 0.938
+  },
+  "pravo": {
+   "word_acc": 0.994726249012764,
+   "words": 39251,
+   "sentence_acc": 0.9095
+  },
+  "prednasky": {
+   "word_acc": 0.9925180402582605,
+   "words": 26330,
+   "sentence_acc": 0.911
+  }
+ },
+ "bilstm_mix3|12.0|1.0": {
+  "avg_word": 0.9931381080640029,
+  "avg_sentence": 0.9125714285714286,
+  "wiki": {
+   "word_acc": 0.9908475017914142,
+   "words": 30702,
+   "sentence_acc": 0.886
+  },
+  "titulky": {
+   "word_acc": 0.9927219103796023,
+   "words": 21022,
+   "sentence_acc": 0.9335
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9936865312667023,
+   "words": 29936,
+   "sentence_acc": 0.9165
+  },
+  "web": {
+   "word_acc": 0.9900211672210463,
+   "words": 29763,
+   "sentence_acc": 0.878
+  },
+  "parlament": {
+   "word_acc": 0.9968107910283892,
+   "words": 38254,
+   "sentence_acc": 0.9425
+  },
+  "pravo": {
+   "word_acc": 0.9949810195918576,
+   "words": 39251,
+   "sentence_acc": 0.916
+  },
+  "prednasky": {
+   "word_acc": 0.9928978351690088,
+   "words": 26330,
+   "sentence_acc": 0.9155
+  }
+ },
+ "bilstm_mix3|12.0|1.5": {
+  "avg_word": 0.9933491476158359,
+  "avg_sentence": 0.9152142857142858,
+  "wiki": {
+   "word_acc": 0.9910429287994268,
+   "words": 30702,
+   "sentence_acc": 0.889
+  },
+  "titulky": {
+   "word_acc": 0.9925792027399867,
+   "words": 21022,
+   "sentence_acc": 0.9315
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9942210048102619,
+   "words": 29936,
+   "sentence_acc": 0.9225
+  },
+  "web": {
+   "word_acc": 0.9904579511473978,
+   "words": 29763,
+   "sentence_acc": 0.882
+  },
+  "parlament": {
+   "word_acc": 0.9971506247712657,
+   "words": 38254,
+   "sentence_acc": 0.949
+  },
+  "pravo": {
+   "word_acc": 0.9949045884181295,
+   "words": 39251,
+   "sentence_acc": 0.9145
+  },
+  "prednasky": {
+   "word_acc": 0.9930877326243829,
+   "words": 26330,
+   "sentence_acc": 0.918
+  }
+ },
+ "bilstm_mix3|6.0|2.0": {
+  "avg_word": 0.9933397421389731,
+  "avg_sentence": 0.9153571428571429,
+  "wiki": {
+   "word_acc": 0.9910103576314246,
+   "words": 30702,
+   "sentence_acc": 0.889
+  },
+  "titulky": {
+   "word_acc": 0.9925792027399867,
+   "words": 21022,
+   "sentence_acc": 0.931
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9942210048102619,
+   "words": 29936,
+   "sentence_acc": 0.922
+  },
+  "web": {
+   "word_acc": 0.9903571548567013,
+   "words": 29763,
+   "sentence_acc": 0.8815
+  },
+  "parlament": {
+   "word_acc": 0.9972551889998431,
+   "words": 38254,
+   "sentence_acc": 0.951
+  },
+  "pravo": {
+   "word_acc": 0.9950574507655856,
+   "words": 39251,
+   "sentence_acc": 0.918
+  },
+  "prednasky": {
+   "word_acc": 0.9928978351690088,
+   "words": 26330,
+   "sentence_acc": 0.915
+  }
+ },
+ "bilstm_mix3|6.0|2.5": {
+  "avg_word": 0.9932708500252323,
+  "avg_sentence": 0.9146428571428571,
+  "wiki": {
+   "word_acc": 0.9910103576314246,
+   "words": 30702,
+   "sentence_acc": 0.89
+  },
+  "titulky": {
+   "word_acc": 0.992436495100371,
+   "words": 21022,
+   "sentence_acc": 0.9295
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9941876002137894,
+   "words": 29936,
+   "sentence_acc": 0.922
+  },
+  "web": {
+   "word_acc": 0.9902563585660048,
+   "words": 29763,
+   "sentence_acc": 0.879
+  },
+  "parlament": {
+   "word_acc": 0.9971767658284101,
+   "words": 38254,
+   "sentence_acc": 0.9495
+  },
+  "pravo": {
+   "word_acc": 0.9950064966497669,
+   "words": 39251,
+   "sentence_acc": 0.918
+  },
+  "prednasky": {
+   "word_acc": 0.9928218761868591,
+   "words": 26330,
+   "sentence_acc": 0.9145
+  }
+ },
+ "bilstm_mix3|6.0|3.0": {
+  "avg_word": 0.9932539764951003,
+  "avg_sentence": 0.9146428571428571,
+  "wiki": {
+   "word_acc": 0.9909452152954205,
+   "words": 30702,
+   "sentence_acc": 0.8885
+  },
+  "titulky": {
+   "word_acc": 0.9923413566739606,
+   "words": 21022,
+   "sentence_acc": 0.929
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9942210048102619,
+   "words": 29936,
+   "sentence_acc": 0.923
+  },
+  "web": {
+   "word_acc": 0.9901891610388738,
+   "words": 29763,
+   "sentence_acc": 0.8785
+  },
+  "parlament": {
+   "word_acc": 0.9971767658284101,
+   "words": 38254,
+   "sentence_acc": 0.9495
+  },
+  "pravo": {
+   "word_acc": 0.9950064966497669,
+   "words": 39251,
+   "sentence_acc": 0.9185
+  },
+  "prednasky": {
+   "word_acc": 0.9928978351690088,
+   "words": 26330,
+   "sentence_acc": 0.9155
+  }
+ },
+ "bilstm_mix3|6.0|5.0": {
+  "avg_word": 0.993238687438447,
+  "avg_sentence": 0.9140714285714286,
+  "wiki": {
+   "word_acc": 0.9908800729594163,
+   "words": 30702,
+   "sentence_acc": 0.8865
+  },
+  "titulky": {
+   "word_acc": 0.992198649034345,
+   "words": 21022,
+   "sentence_acc": 0.928
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9943212185996794,
+   "words": 29936,
+   "sentence_acc": 0.924
+  },
+  "web": {
+   "word_acc": 0.9902563585660048,
+   "words": 29763,
+   "sentence_acc": 0.879
+  },
+  "parlament": {
+   "word_acc": 0.9970722015998327,
+   "words": 38254,
+   "sentence_acc": 0.947
+  },
+  "pravo": {
+   "word_acc": 0.9950064966497669,
+   "words": 39251,
+   "sentence_acc": 0.918
+  },
+  "prednasky": {
+   "word_acc": 0.9929358146600835,
+   "words": 26330,
+   "sentence_acc": 0.916
+  }
+ },
+ "bilstm_mix3|8.0|2.0": {
+  "avg_word": 0.9934110233106033,
+  "avg_sentence": 0.9161428571428571,
+  "wiki": {
+   "word_acc": 0.9910429287994268,
+   "words": 30702,
+   "sentence_acc": 0.889
+  },
+  "titulky": {
+   "word_acc": 0.9924840643135763,
+   "words": 21022,
+   "sentence_acc": 0.93
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9942878140032069,
+   "words": 29936,
+   "sentence_acc": 0.923
+  },
+  "web": {
+   "word_acc": 0.9905587474380942,
+   "words": 29763,
+   "sentence_acc": 0.883
+  },
+  "parlament": {
+   "word_acc": 0.9973074711141319,
+   "words": 38254,
+   "sentence_acc": 0.952
+  },
+  "pravo": {
+   "word_acc": 0.9951084048814043,
+   "words": 39251,
+   "sentence_acc": 0.9185
+  },
+  "prednasky": {
+   "word_acc": 0.9930877326243829,
+   "words": 26330,
+   "sentence_acc": 0.9175
+  }
+ },
+ "bilstm_mix3|8.0|2.5": {
+  "avg_word": 0.9933505274178792,
+  "avg_sentence": 0.9157142857142857,
+  "wiki": {
+   "word_acc": 0.9910429287994268,
+   "words": 30702,
+   "sentence_acc": 0.891
+  },
+  "titulky": {
+   "word_acc": 0.9923413566739606,
+   "words": 21022,
+   "sentence_acc": 0.929
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9942210048102619,
+   "words": 29936,
+   "sentence_acc": 0.9225
+  },
+  "web": {
+   "word_acc": 0.9904243523838323,
+   "words": 29763,
+   "sentence_acc": 0.8805
+  },
+  "parlament": {
+   "word_acc": 0.9972029068855545,
+   "words": 38254,
+   "sentence_acc": 0.95
+  },
+  "pravo": {
+   "word_acc": 0.9950574507655856,
+   "words": 39251,
+   "sentence_acc": 0.9185
+  },
+  "prednasky": {
+   "word_acc": 0.9931636916065325,
+   "words": 26330,
+   "sentence_acc": 0.9185
+  }
+ },
+ "bilstm_mix3|8.0|3.0": {
+  "avg_word": 0.9933230047879158,
+  "avg_sentence": 0.9154285714285715,
+  "wiki": {
+   "word_acc": 0.9910103576314246,
+   "words": 30702,
+   "sentence_acc": 0.8895
+  },
+  "titulky": {
+   "word_acc": 0.992198649034345,
+   "words": 21022,
+   "sentence_acc": 0.928
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9942210048102619,
+   "words": 29936,
+   "sentence_acc": 0.9225
+  },
+  "web": {
+   "word_acc": 0.9903571548567013,
+   "words": 29763,
+   "sentence_acc": 0.88
+  },
+  "parlament": {
+   "word_acc": 0.9971767658284101,
+   "words": 38254,
+   "sentence_acc": 0.9495
+  },
+  "pravo": {
+   "word_acc": 0.9950574507655856,
+   "words": 39251,
+   "sentence_acc": 0.919
+  },
+  "prednasky": {
+   "word_acc": 0.9932396505886821,
+   "words": 26330,
+   "sentence_acc": 0.9195
+  }
+ },
+ "bilstm_mix3|8.0|5.0": {
+  "avg_word": 0.9932245312290046,
+  "avg_sentence": 0.9135714285714285,
+  "wiki": {
+   "word_acc": 0.9909126441274184,
+   "words": 30702,
+   "sentence_acc": 0.887
+  },
+  "titulky": {
+   "word_acc": 0.9919132337551136,
+   "words": 21022,
+   "sentence_acc": 0.9255
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9942544094067344,
+   "words": 29936,
+   "sentence_acc": 0.9225
+  },
+  "web": {
+   "word_acc": 0.9902899573295703,
+   "words": 29763,
+   "sentence_acc": 0.879
+  },
+  "parlament": {
+   "word_acc": 0.9969937784283996,
+   "words": 38254,
+   "sentence_acc": 0.9455
+  },
+  "pravo": {
+   "word_acc": 0.9949300654760388,
+   "words": 39251,
+   "sentence_acc": 0.9165
+  },
+  "prednasky": {
+   "word_acc": 0.9932776300797569,
+   "words": 26330,
+   "sentence_acc": 0.919
+  }
+ }
+}

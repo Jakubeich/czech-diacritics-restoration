@@ -1,0 +1,7 @@
+bilstm_mix3+robeczech wiki       n= 20000  slova 99.15 %  věty 88.8 %  chyb  2657 (8.5/1000 slov)  tolerantně 99.20 / 89.4 %  7.68 ms/věta
+bilstm_mix3+robeczech titulky    n= 20000  slova 99.22 %  věty 93.0 %  chyb  1652 (7.8/1000 slov)  tolerantně 99.31 / 93.5 %  3.6 ms/věta
+bilstm_mix3+robeczech zpravodajstvi n= 10000  slova 99.37 %  věty 91.4 %  chyb   942 (6.3/1000 slov)  tolerantně 99.41 / 91.8 %  6.57 ms/věta
+bilstm_mix3+robeczech web        n= 10000  slova 98.94 %  věty 87.2 %  chyb  1580 (10.6/1000 slov)  tolerantně 99.04 / 87.9 %  8.9 ms/věta
+bilstm_mix3+robeczech parlament  n= 10000  slova 99.64 %  věty 93.8 %  chyb   685 (3.6/1000 slov)  tolerantně 99.64 / 93.8 %  7.14 ms/věta
+bilstm_mix3+robeczech pravo      n= 10000  slova 99.53 %  věty 92.2 %  chyb   895 (4.7/1000 slov)  tolerantně 99.54 / 92.3 %  7.44 ms/věta
+bilstm_mix3+robeczech prednasky  n= 10000  slova 99.33 %  věty 92.1 %  chyb   870 (6.7/1000 slov)  tolerantně 99.37 / 92.5 %  6.02 ms/věta

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Celý experiment: data → slovník → BiLSTM → Transformer → vyhodnocení → dotrénování na titulcích → dokumentace (PDF).
+# Celý experiment: data → slovník → BiLSTM → Transformer → vyhodnocení → dotrénování (titulky, další typy textu)
+# → jazykový model → dokumentace (PDF). Test přes REST API: experiments/stress_test.py (potřebuje běžící aplikaci).
 # Hotové kroky (existující checkpoint) se přeskočí; pro nový trénink smažte checkpoints/*.pt.
 # Lokálně (Apple M2) trénujeme na podmnožině 300 tis. vět; v Colabu jde vynechat --max-train.
 set -euo pipefail
@@ -27,8 +28,20 @@ fi
 [ -f data/mixed2/train.txt ] || $PY -m src.data.mix --wiki 300000 --wiki-offset 600000 --subs 600000 --subs-offset 300000 --out data/mixed2
 [ -f checkpoints/bilstm_mix2.pt ] || $PY -u -m src.train --model bilstm --init checkpoints/bilstm_mix.pt --data-dir data/mixed2 --tag mix2 --lr 7e-4 --warmup 300 --epochs 3 --amp --max-minutes 110 > experiments/logs/bilstm_mix2.log 2>&1
 [ -f checkpoints/transformer_mix2.pt ] || $PY -u -m src.train --model transformer --init checkpoints/transformer_mix.pt --data-dir data/mixed2 --tag mix2 --lr 2e-4 --warmup 300 --epochs 2 --amp --max-minutes 150 > experiments/logs/transformer_mix2.log 2>&1
-# slovní jazykový model pro dekódování
+# 3. kolo: dalších pět typů textu (zprávy, web, parlament, právo, přednášky; src/data/domains.py)
+[ -f data/domains/stats.json ] || $PY -m src.data.domains --n 10000
+[ -f data/domains/train_stats.json ] || $PY -m src.data.domains --train
+[ -f data/mixed3/train.txt ] || $PY -m src.data.mix --wiki 180799 --wiki-offset 900000 --subs 300000 --subs-offset 900000 --val 3000 \
+  --domains zpravodajstvi=200000,web=200000,parlament=150000,pravo=150000,prednasky=120000 --out data/mixed3
+[ -f checkpoints/bilstm_mix3.pt ] || $PY -u -m src.train --model bilstm --init checkpoints/bilstm_mix2.pt --data-dir data/mixed3 --tag mix3 --lr 7e-4 --warmup 300 --epochs 2 --amp --max-minutes 130 > experiments/logs/bilstm_mix3.log 2>&1
+[ -f checkpoints/transformer_mix3.pt ] || $PY -u -m src.train --model transformer --init checkpoints/transformer_mix2.pt --data-dir data/mixed3 --tag mix3 --lr 2e-4 --warmup 300 --epochs 1 --amp --max-minutes 200 > experiments/logs/transformer_mix3.log 2>&1
+# slovní jazykový model pro dekódování (Wikipedie, titulky a trénovací části nových zdrojů)
 [ -f data/lm/wiki_extra.txt ] || $PY -m src.data.lm_corpus --shards 0 2 3
-[ -f checkpoints/bigram_lm.npz ] || $PY -m src.lm --build
+[ -f checkpoints/bigram_lm.npz ] || $PY -m src.lm --build --domains
+# RobeCzech jako rozhodčí (volitelné, ~500 MB; potřebuje pip install -e ".[judge]")
+if [ "${WITH_JUDGE:-}" ]; then
+  $PY -m src.judge --download
+  $PY -m experiments.tune_judge --score && $PY -m experiments.tune_judge
+fi
 $PY -u experiments/finetune_eval.py > experiments/logs/finetune_eval.log 2>&1
 [ "${SKIP_DOCS:-}" ] || $PY docs/build_docs.py

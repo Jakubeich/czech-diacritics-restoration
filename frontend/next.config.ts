@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/restore", destination: `${BACKEND_URL}/restore` },
       { source: "/api/models", destination: `${BACKEND_URL}/api/models` },
+      { source: "/api/suggest", destination: `${BACKEND_URL}/api/suggest` },
       { source: "/docs", destination: `${BACKEND_URL}/docs` },
       { source: "/openapi.json", destination: `${BACKEND_URL}/openapi.json` },
     ];

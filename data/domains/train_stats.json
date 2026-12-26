@@ -1,0 +1,32 @@
+{
+ "zpravodajstvi": {
+  "unique": 493913,
+  "removed_overlap_with_test": 10012,
+  "val": 2000,
+  "train": 481901
+ },
+ "web": {
+  "unique": 417302,
+  "removed_overlap_with_test": 427,
+  "val": 2000,
+  "train": 414875
+ },
+ "parlament": {
+  "unique": 580465,
+  "removed_overlap_with_test": 10037,
+  "val": 2000,
+  "train": 568428
+ },
+ "pravo": {
+  "unique": 732512,
+  "removed_overlap_with_test": 14125,
+  "val": 2000,
+  "train": 716387
+ },
+ "prednasky": {
+  "unique": 153891,
+  "removed_overlap_with_test": 10003,
+  "val": 2000,
+  "train": 141888
+ }
+}

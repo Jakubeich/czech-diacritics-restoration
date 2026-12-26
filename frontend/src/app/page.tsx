@@ -14,8 +14,8 @@ export default function Home() {
       <DiacriticsApp />
 
       <footer className="mt-7 text-center text-[0.8rem] text-muted-foreground">
-        Semestrální projekt do předmětu Neuronové sítě · modely BiLSTM a Transformer nad znaky · trénováno na české Wikipedii
-        a filmových titulcích ·{" "}
+        Semestrální projekt do předmětu Neuronové sítě · modely BiLSTM a Transformer nad znaky · trénováno na Wikipedii,
+        titulcích, zprávách, webu, právu a přednáškách · rozhodčí RobeCzech (ÚFAL) ·{" "}
         <a href="/docs" className="underline underline-offset-2 hover:text-foreground">
           API
         </a>

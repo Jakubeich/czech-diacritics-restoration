@@ -16,6 +16,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+judge = ["transformers>=4.56", "safetensors"]  # RobeCzech jako rozhodčí (src/judge.py)
 notebook = ["jupyter", "nbformat", "nbconvert"]
 
 [tool.setuptools.packages.find]

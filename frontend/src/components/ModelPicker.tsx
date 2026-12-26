@@ -20,7 +20,7 @@ export function ModelPicker({ models, value, onChange }: Props) {
       // Zvýraznění je přes aria-checked: data-state na tlačítku přepisuje Tooltip.
       onValueChange={(v) => v && onChange(v as ModelId)}
       aria-label="Model"
-      className="rounded-full border p-[3px]"
+      className="max-w-full flex-wrap rounded-[1.2rem] border p-[3px]"
     >
       {models.map((m) => (
         <Tooltip key={m.id}>

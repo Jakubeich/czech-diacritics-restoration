@@ -23,6 +23,7 @@ TOKEN_RE = re.compile(r"[^\W\d_]+")
 SHIFT = 24  # id slova < 2^24
 T = 21      # trigramový klíč: 3 × 21 bitů (id slova < 2^21)
 BOS = "<s>"
+UNK = "<unk>"
 
 
 class BigramLM:
@@ -40,9 +41,22 @@ class BigramLM:
     # -- stavba -----------------------------------------------------------------------------
     @classmethod
     def build(cls, files: list[tuple[Path, int | None]], min_bigram: int = 2,
-              min_trigram: int = 2) -> "BigramLM":
-        ids: dict[str, int] = {BOS: 0}
-        uni: list[int] = [0]
+              min_trigram: int = 2, min_word: int = 2) -> "BigramLM":
+        # 1. průchod: slova s četností < min_word dostanou společné id <unk>, aby slovník
+        #    zůstal pod 2^21 slov (trigramový klíč) i pro velký korpus
+        from collections import Counter
+        wc: Counter = Counter()
+        for path, limit in files:
+            with open(path, encoding="utf-8") as f:
+                for n, line in enumerate(f):
+                    if limit is not None and n >= limit:
+                        break
+                    wc.update(TOKEN_RE.findall(line.lower()))
+        known = {w for w, c in wc.items() if c >= min_word}
+        print(f"  slov celkem {len(wc):,}, s četností ≥ {min_word}: {len(known):,}")
+        del wc
+        ids: dict[str, int] = {BOS: 0, UNK: 1}
+        uni: list[int] = [0, 0]
         def merge(ch, min_count):
             k = np.concatenate([a for a, _ in ch])
             c = np.concatenate([b for _, b in ch])
@@ -63,6 +77,8 @@ class BigramLM:
                     prev = pprev = 0
                     uni[0] += 1
                     for w in TOKEN_RE.findall(line.lower()):
+                        if w not in known:
+                            w = UNK
                         i = ids.get(w)
                         if i is None:
                             i = ids[w] = len(uni)
@@ -112,13 +128,27 @@ class BigramLM:
     def save(self, path: Path = LM_PATH) -> None:
         # klíče jsou seřazené: rozdíly sousedních hodnot jsou malá čísla a komprimují se
         # mnohem lépe (soubor se tak vejde pod limit GitHubu 100 MB)
+        # Navíc každé pole převedeme na nejmenší postačující typ a „přerovnáme bajty“
+        # (nejdřív všechny 1. bajty, pak 2. …): zlib pak komprimuje asi o čtvrtinu lépe.
+        arrays = {"uni": self.uni, "dkeys": np.diff(self.keys, prepend=0), "counts": self.counts,
+                  "dtkeys": np.diff(self.tkeys, prepend=0), "tcounts": self.tcounts}
+        packed = {}
+        for name, a in arrays.items():
+            a = np.asarray(a)
+            dt = next(t for t in (np.uint8, np.uint16, np.uint32, np.uint64) if a.max(initial=0) <= np.iinfo(t).max)
+            assert a.min(initial=0) >= 0
+            packed[f"{name}__{np.dtype(dt).name}"] = np.ascontiguousarray(
+                a.astype(dt).view(np.uint8).reshape(-1, np.dtype(dt).itemsize).T)
         np.savez_compressed(path, vocab=np.frombuffer("\n".join(self.vocab).encode(), dtype=np.uint8),
-                            total=np.asarray(self.total), uni=self.uni, dkeys=np.diff(self.keys, prepend=0), counts=self.counts,
-                            dtkeys=np.diff(self.tkeys, prepend=0), tcounts=self.tcounts)
+                            total=np.asarray(self.total), **packed)
 
     @classmethod
     def load(cls, path: Path = LM_PATH) -> "BigramLM":
-        z = np.load(path)
+        z = dict(np.load(path))
+        for key in [k for k in z if "__" in k]:  # pole s přerovnanými bajty (viz save)
+            name, dt = key.split("__")
+            z[name] = np.ascontiguousarray(z.pop(key).T).view(dt).reshape(-1).astype(
+                np.int32 if name.endswith("counts") else np.int64)
         vocab = (z["vocab"].tobytes().decode().split("\n") if z["vocab"].dtype == np.uint8
                  else json.loads(str(z["vocab"])))
         keys = np.cumsum(z["dkeys"]) if "dkeys" in z else z["keys"]
@@ -225,16 +255,23 @@ def main() -> None:
     ap.add_argument("--build", action="store_true")
     ap.add_argument("--subs", type=int, default=5_000_000, help="řádků titulků (výchozí: všechny)")
     ap.add_argument("--min-trigram", type=int, default=2)
+    ap.add_argument("--domains", action="store_true",
+                    help="přidat trénovací části zpráv, webu, parlamentu, práva a přednášek (data/domains/train)")
+    ap.add_argument("--min-word", type=int, default=2, help="vyřadit slova s menší četností")
+    ap.add_argument("--out", default=str(LM_PATH))
     args = ap.parse_args()
     if args.build:
         files = [(ROOT / "data/processed/train.txt", None), (ROOT / "data/subtitles/train.txt", args.subs)]
         extra = ROOT / "data/lm/wiki_extra.txt"  # src/data/lm_corpus.py: ostatní shardy Wikipedie
         if extra.exists():
             files.append((extra, None))
-        lm = BigramLM.build(files, min_trigram=args.min_trigram)
-        lm.save()
-        print(f"slov {len(lm.vocab):,}, bigramů {len(lm.keys):,}, trigramů {len(lm.tkeys):,} → {LM_PATH} "
-              f"({LM_PATH.stat().st_size / 1e6:.1f} MB)")
+        if args.domains:
+            files += [(p, None) for p in sorted((ROOT / "data/domains/train").glob("*.txt"))]
+        lm = BigramLM.build(files, min_trigram=args.min_trigram, min_word=args.min_word)
+        out = Path(args.out)
+        lm.save(out)
+        print(f"slov {len(lm.vocab):,}, bigramů {len(lm.keys):,}, trigramů {len(lm.tkeys):,} → {out} "
+              f"({out.stat().st_size / 1e6:.1f} MB)")
 
 
 if __name__ == "__main__":

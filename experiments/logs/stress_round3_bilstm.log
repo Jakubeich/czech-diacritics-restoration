@@ -1,0 +1,14 @@
+bilstm      wiki       n= 20000  slova 98.84 %  věty 85.0 %  chyb  3632 (11.6/1000 slov)  tolerantně 98.88 / 85.6 %  10.63 ms/věta
+bilstm      titulky    n= 20000  slova 99.19 %  věty 92.7 %  chyb  1724 (8.1/1000 slov)  tolerantně 99.27 / 93.1 %  8.63 ms/věta
+bilstm      zpravodajstvi n= 10000  slova 98.96 %  věty 86.3 %  chyb  1555 (10.4/1000 slov)  tolerantně 99.00 / 86.8 %  17.07 ms/věta
+bilstm      web        n= 10000  slova 98.55 %  věty 82.5 %  chyb  2158 (14.5/1000 slov)  tolerantně 98.64 / 83.1 %  11.74 ms/věta
+bilstm      parlament  n= 10000  slova 99.39 %  věty 89.7 %  chyb  1158 (6.1/1000 slov)  tolerantně 99.39 / 89.8 %  13.31 ms/věta
+bilstm      pravo      n= 10000  slova 99.30 %  věty 88.6 %  chyb  1333 (7.0/1000 slov)  tolerantně 99.31 / 88.7 %  11.88 ms/věta
+bilstm      prednasky  n= 10000  slova 99.02 %  věty 88.6 %  chyb  1280 (9.8/1000 slov)  tolerantně 99.05 / 88.9 %  9.77 ms/věta
+dictionary  wiki       n= 20000  slova 95.83 %  věty 56.9 %  chyb 13016 (41.7/1000 slov)  tolerantně 95.89 / 57.4 %  0.1 ms/věta
+dictionary  titulky    n= 20000  slova 96.88 %  věty 73.8 %  chyb  6634 (31.2/1000 slov)  tolerantně 97.00 / 74.5 %  0.03 ms/věta
+dictionary  zpravodajstvi n= 10000  slova 95.63 %  věty 54.6 %  chyb  6568 (43.7/1000 slov)  tolerantně 95.70 / 55.2 %  0.03 ms/věta
+dictionary  web        n= 10000  slova 95.02 %  věty 51.9 %  chyb  7398 (49.8/1000 slov)  tolerantně 95.12 / 52.3 %  0.03 ms/věta
+dictionary  parlament  n= 10000  slova 95.73 %  věty 47.9 %  chyb  8073 (42.7/1000 slov)  tolerantně 95.73 / 47.9 %  0.04 ms/věta
+dictionary  pravo      n= 10000  slova 94.38 %  věty 38.1 %  chyb 10693 (56.2/1000 slov)  tolerantně 94.40 / 38.2 %  0.05 ms/věta
+dictionary  prednasky  n= 10000  slova 96.19 %  věty 63.8 %  chyb  4969 (38.1/1000 slov)  tolerantně 96.22 / 64.0 %  0.06 ms/věta

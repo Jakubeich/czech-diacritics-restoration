@@ -1,0 +1,7 @@
+transformer wiki       n= 20000  slova 98.57 %  věty 81.8 %  chyb  4458 (14.3/1000 slov)  tolerantně 98.62 / 82.3 %  7.34 ms/věta
+transformer titulky    n= 20000  slova 99.09 %  věty 91.8 %  chyb  1930 (9.1/1000 slov)  tolerantně 99.17 / 92.3 %  5.42 ms/věta
+transformer zpravodajstvi n= 10000  slova 98.67 %  věty 82.8 %  chyb  2002 (13.3/1000 slov)  tolerantně 98.71 / 83.3 %  9.17 ms/věta
+transformer web        n= 10000  slova 98.25 %  věty 79.7 %  chyb  2598 (17.5/1000 slov)  tolerantně 98.35 / 80.2 %  8.29 ms/věta
+transformer parlament  n= 10000  slova 99.16 %  věty 86.4 %  chyb  1590 (8.4/1000 slov)  tolerantně 99.16 / 86.5 %  9.21 ms/věta
+transformer pravo      n= 10000  slova 99.13 %  věty 86.1 %  chyb  1652 (8.7/1000 slov)  tolerantně 99.14 / 86.2 %  9.09 ms/věta
+transformer prednasky  n= 10000  slova 98.76 %  věty 85.7 %  chyb  1616 (12.4/1000 slov)  tolerantně 98.79 / 86.0 %  7.75 ms/věta

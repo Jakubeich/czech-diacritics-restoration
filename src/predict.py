@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import gzip
 import json
 import re
@@ -17,6 +18,7 @@ import torch
 
 from src.data.dataset import CharVocab, collate
 from src.data.strip import apply_labels, strip_diacritics, text_labels
+from src.judge import Item, Judge
 from src.models.bilstm import BiLSTMTagger
 from src.models.dictionary import DictionaryModel
 from src.models.transformer import TransformerTagger
@@ -82,7 +84,8 @@ class NeuralRestorer:
 
     def __init__(self, model: torch.nn.Module, vocab: CharVocab, device: torch.device,
                  max_len: int = 256, lexicon: dict[str, frozenset[str]] | None = None,
-                 lm=None, lm_weight: float = 0.5, extra: list[torch.nn.Module] | None = None):
+                 lm=None, lm_weight: float = 0.5, extra: list[torch.nn.Module] | None = None,
+                 judge: Judge | None = None):
         self.model = model.to(device).eval()
         self.vocab = vocab
         self.device = device
@@ -97,6 +100,8 @@ class NeuralRestorer:
         # Slovní bigramový model (src/lm.py): mezi známými tvary víceznačných slov vybírá
         # Viterbiho algoritmem i podle sousedních slov (ji/jí, pomoci/pomocí).
         self.lm, self.lm_weight = lm, lm_weight
+        # RobeCzech (src/judge.py) rozhoduje tam, kde si síť s jazykovým modelem nejsou jisté.
+        self.judge = judge
         # Ansámbl: log-pravděpodobnosti dalších sítí se zprůměrují s hlavní sítí.
         self.extra = [m.to(device).eval() for m in (extra or [])]
         if self.extra:
@@ -121,8 +126,6 @@ class NeuralRestorer:
         out = apply_labels(src, labels)
         if not self.lexicon:
             return out
-        if self.lm is not None:
-            return self._decode_lm(src, out, logp)
         pieces, last = [], 0
         for m in WORD_RE.finditer(src):
             a, b = m.span()
@@ -138,7 +141,7 @@ class NeuralRestorer:
         pieces.append(out[last:])
         return "".join(pieces)
 
-    def _decode_lm(self, src: str, out: str, logp) -> str:
+    def _decode_lm(self, src: str, out: str, logp) -> Item:
         from src.lm import viterbi
         spans, cands = [], []
         for m in WORD_RE.finditer(src):
@@ -151,34 +154,42 @@ class NeuralRestorer:
             scored = [(v, sc) for v, sc in scored if sc > top - 20] if len(scored) > 1 else scored
             spans.append((a, b))
             cands.append(scored)
-        pieces, last = [], 0
-        for (a, b), pos, k in zip(spans, cands, viterbi(cands, self.lm, self.lm_weight)):
-            pieces.append(out[last:a] + apply_labels(src[a:b], text_labels(pos[k][0])))
-            last = b
-        pieces.append(out[last:])
-        return "".join(pieces)
+        return Item(src, out, spans, cands, viterbi(cands, self.lm, self.lm_weight))
+
+    def decode(self, sources: list[str], batch_size: int = 256) -> list[str] | list[Item]:
+        """Úseky bez diakritiky → texty; s jazykovým modelem → Item (kandidáti a zvolené tvary)."""
+        order = sorted((k for k, s in enumerate(sources) if s), key=lambda k: len(sources[k]))
+        items = self.lexicon and self.lm is not None
+        done: list = [Item("", "", [], [], []) if items else "" for _ in sources]
+        for b in range(0, len(order), batch_size):
+            idx = order[b : b + batch_size]
+            batch = [(np.asarray(self.vocab.encode(sources[k]), dtype=np.int64),
+                      np.zeros(len(sources[k]), dtype=np.int64)) for k in idx]
+            ids, _ = collate(batch)
+            logp = self.predict_logprobs(ids.to(self.device))
+            labels = logp.argmax(-1).cpu().tolist()
+            logp = logp.cpu().tolist() if self.lexicon else None
+            for j, (k, lab) in enumerate(zip(idx, labels)):
+                src = sources[k]
+                lab = lab[: len(src)]
+                if items:
+                    done[k] = self._decode_lm(src, apply_labels(src, lab), logp[j])
+                else:
+                    done[k] = self._constrain(src, lab, logp[j]) if logp else apply_labels(src, lab)
+        return done
 
     def restore_batch(self, texts: list[str], batch_size: int = 256) -> list[str]:
         pieces: list[tuple[int, str]] = []
         for i, t in enumerate(texts):
             for c in split_chunks(strip_diacritics(t), self.max_len):
                 pieces.append((i, c))
-        order = sorted(range(len(pieces)), key=lambda k: len(pieces[k][1]))
-        restored = [""] * len(pieces)
-        for b in range(0, len(order), batch_size):
-            idx = order[b : b + batch_size]
-            batch = [(np.asarray(self.vocab.encode(pieces[k][1]), dtype=np.int64),
-                      np.zeros(len(pieces[k][1]), dtype=np.int64)) for k in idx]
-            ids, _ = collate(batch)
-            logp = self.predict_logprobs(ids.to(self.device))
-            labels = logp.argmax(-1).cpu().tolist()
-            logp = logp.cpu().tolist() if self.lexicon else None
-            for j, (k, lab) in enumerate(zip(idx, labels)):
-                src = pieces[k][1]
-                lab = lab[: len(src)]
-                restored[k] = self._constrain(src, lab, logp[j]) if logp else apply_labels(src, lab)
+        done = self.decode([c for _, c in pieces], batch_size)
+        if self.lexicon and self.lm is not None:
+            if self.judge is not None:
+                self.judge.decide(done, self.lm, self.lm_weight)
+            done = [it.text() for it in done]
         out = [""] * len(texts)
-        for (i, _), r in zip(pieces, restored):
+        for (i, _), r in zip(pieces, done):
             out[i] += r
         return out
 
@@ -197,8 +208,8 @@ def _load_lm():
     """
     global _LM
     if _LM is None:
-        from src.lm import BigramLM
-        lm = BigramLM.load()
+        from src.lm import LM_PATH, BigramLM
+        lm = BigramLM.load(Path(os.environ.get("DIACRITICS_LM", LM_PATH)))
         lex: dict[str, set[str]] = {k: set(v) for k, v in (load_lexicon() or {}).items()}
         for w in lm.vocab[1:]:
             lex.setdefault(strip_diacritics(w), set()).add(w)
@@ -207,7 +218,8 @@ def _load_lm():
 
 
 def load_model(name: str, device: str | torch.device = "auto", lexicon: bool = False,
-               lm: bool = False, lm_weight: float = 0.5, ensemble: list[str] | None = None):
+               lm: bool = False, lm_weight: float = 0.5, ensemble: list[str] | None = None,
+               judge: bool = False):
     """Načte model podle jména (dictionary, bilstm, transformer, příp. s příponou _mix) nebo cesty k checkpointu."""
     if name.startswith("dictionary"):
         return DictionaryModel.load(CKPT / f"{name}.json.gz")
@@ -228,7 +240,7 @@ def load_model(name: str, device: str | torch.device = "auto", lexicon: bool = F
         bigram, lex = _load_lm()
     return NeuralRestorer(model, CharVocab.from_dict(ck["vocab"]), dev, ck.get("max_len", 256),
                           lexicon=lex, lm=bigram, lm_weight=lm_weight,
-                          extra=extra)
+                          extra=extra, judge=Judge(dev) if judge else None)
 
 
 def main() -> None:
@@ -238,8 +250,10 @@ def main() -> None:
     ap.add_argument("--device", default="auto")
     ap.add_argument("--lexicon", action="store_true", help="omezené dekódování na známé tvary slov")
     ap.add_argument("--lm", action="store_true", help="+ slovní trigramový model (checkpoints/bigram_lm.npz)")
+    ap.add_argument("--judge", action="store_true",
+                    help="+ RobeCzech jako rozhodčí u nejistých slov (zapne i --lm; viz src/judge.py)")
     args = ap.parse_args()
-    model = load_model(args.model, args.device, args.lexicon, lm=args.lm, lm_weight=0.6)
+    model = load_model(args.model, args.device, args.lexicon, lm=args.lm or args.judge, lm_weight=0.8, judge=args.judge)
     text = " ".join(args.text) if args.text else sys.stdin.read()
     lines = text.split("\n")
     print("\n".join(model.restore_batch(lines)))

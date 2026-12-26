@@ -1,6 +1,6 @@
 /** Typy a volání FastAPI backendu (app/server.py). */
 
-export type ModelId = "bilstm" | "transformer" | "dictionary";
+export type ModelId = "robeczech" | "bilstm" | "transformer" | "dictionary";
 
 export interface ModelInfo {
   id: ModelId;
@@ -42,6 +42,12 @@ async function asJson<T>(r: Response): Promise<T> {
 
 export async function fetchModels(): Promise<ModelsResponse> {
   return asJson(await fetch("/api/models"));
+}
+
+/** Náhodná věta bez diakritiky jako návrh do prázdného pole (null, když backend nemá data). */
+export async function fetchSuggestion(): Promise<string | null> {
+  const r = await asJson<{ text: string | null }>(await fetch("/api/suggest", { cache: "no-store" }));
+  return r.text;
 }
 
 export async function restore(text: string, model: ModelId): Promise<RestoreResponse> {

@@ -1,0 +1,1664 @@
+{
+ "url": "http://localhost:3000/restore",
+ "n_per_set": 20000,
+ "seed": 2026,
+ "runs": {
+  "bilstm/wiki": {
+   "sentences": 20000,
+   "words": 311865,
+   "word_errors": 3868,
+   "word_acc": 0.9875971975053308,
+   "sentence_acc": 0.84085,
+   "char_acc": 0.9965466649130917,
+   "words_needing_diacritics": 143742,
+   "acc_on_words_needing_diacritics": 0.9800962836192623,
+   "baseline_word_acc_without_model": 0.5390890289067385,
+   "errors_per_1000_words": 12.402802494669167,
+   "sentences_by_error_count": {
+    "0": 16817,
+    "1": 2662,
+    "2": 412,
+    "3": 73,
+    "4+": 36
+   },
+   "error_kinds": {
+    "špatná varianta": 1598,
+    "chybí diakritika": 1263,
+    "diakritika navíc": 1007
+   },
+   "error_word_type": {
+    "běžné slovo": 2780,
+    "vlastní jméno (velké písmeno uvnitř věty)": 1088
+   },
+   "top_errors": [
+    [
+     "sezoně → sezóně",
+     32
+    ],
+    [
+     "jí → ji",
+     25
+    ],
+    [
+     "sezony → sezóny",
+     19
+    ],
+    [
+     "jejích → jejich",
+     15
+    ],
+    [
+     "částí → části",
+     10
+    ],
+    [
+     "ji → jí",
+     9
+    ],
+    [
+     "Vaňov → Vanov",
+     9
+    ],
+    [
+     "milionu → milionů",
+     8
+    ],
+    [
+     "pomoci → pomocí",
+     8
+    ],
+    [
+     "miliónů → milionů",
+     8
+    ],
+    [
+     "Sebastián → Sebastian",
+     7
+    ],
+    [
+     "metru → metrů",
+     7
+    ],
+    [
+     "součásti → součástí",
+     6
+    ],
+    [
+     "rady → řady",
+     6
+    ],
+    [
+     "sipáhíové → sipáhiové",
+     6
+    ],
+    [
+     "ni → ní",
+     6
+    ],
+    [
+     "VÚOSO → VUOSO",
+     6
+    ],
+    [
+     "Ján → Jan",
+     6
+    ],
+    [
+     "obrazu → obrazů",
+     5
+    ],
+    [
+     "společnosti → společností",
+     5
+    ],
+    [
+     "stála → stala",
+     5
+    ],
+    [
+     "testu → testů",
+     5
+    ],
+    [
+     "návrhů → návrhu",
+     5
+    ],
+    [
+     "Ted → Teď",
+     5
+    ],
+    [
+     "oblastí → oblasti",
+     5
+    ],
+    [
+     "Šimon → Simon",
+     5
+    ],
+    [
+     "závislostí → závislosti",
+     5
+    ],
+    [
+     "Vaňově → Vanově",
+     5
+    ],
+    [
+     "dál → dal",
+     5
+    ],
+    [
+     "obvyklé → obvykle",
+     5
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Nejvíce – 6700 – jich přišlo v sobotu 4. srpna, kdy Česko slavilo zlato veslařky Miroslavy Knapkové a bronz střelkyně Adély Sýkorové.",
+     "hyp": "Nejvíce – 6700 – jich přišlo v sobotu 4. srpna, kdy Česko slavilo zlato veslařky Miroslavy Knápkové a bronz střelkyně Adély Sýkorové."
+    },
+    {
+     "ref": "Buclovany jsou vesnice na Slovensku v okrese Bardejov.",
+     "hyp": "Buclovány jsou vesnice na Slovensku v okrese Bardejov."
+    },
+    {
+     "ref": "TANAGHO, E., A., MCANINCH, J., W. et al: Smithova Všeobecná urológia.",
+     "hyp": "TANAGHO, E., A., MCANINCH, J., W. et al: Smithová Všeobecná urologia."
+    },
+    {
+     "ref": "První návštěvu, z 26. června 1778, zmiňuje Malá kronika rychnovské farya císař při ní prováděl rekognoskaci terénu pro ženijní oddíly, jež pak vybudovaly několik řad valů, (šancí, na sever od cesty z Rádla do Milířů až téměř k vrcholu kopce nazývaného Špičák (Spitzberge).",
+     "hyp": "První návštěvu, z 26. června 1778, zmiňuje Malá kronika rychnovské farya císař při ní prováděl rekognoskací terénu pro ženijní oddíly, jež pak vybudovaly několik řad valů, (šanci, na sever od cesty z Rádla do Milířů až téměř k vrcholu kopce nazývaného Špičák (Spitzberge)."
+    },
+    {
+     "ref": "Také je mu vedením Colts nabídnut vylepšený kontrakt na 8,2 milionů dolarů ročně.",
+     "hyp": "Také je mu vedením Colts nabídnut vylepšený kontrakt na 8,2 milionu dolarů ročně."
+    },
+    {
+     "ref": "Počátkem 90. let patřil mezi politiky za Maďarské kresťanskodemokratické hnutie.",
+     "hyp": "Počátkem 90. let patřil mezi politiky za Maďarské křesťanskodemokratické hnutie."
+    },
+    {
+     "ref": "Byl pohřben v Bruggách, nástupcem se stal syn Ludvík z Male.",
+     "hyp": "Byl pohřben v Bruggách, nástupcem se stal syn Ludvík z Malé."
+    },
+    {
+     "ref": "Údrčtí z Údrče (v 16. století psáni také Audrcký nebo Audritzký) byli starý český vladycký rod, který se objevil ve 14. století a v 18. století povýšil do stavu říšských svobodných pánů.",
+     "hyp": "Údrčtí z Údrče (v 16. století psaní také Audrcky nebo Audritzký) byli starý český vladycký rod, který se objevil ve 14. století a v 18. století povýšil do stavu říšských svobodných pánů."
+    },
+    {
+     "ref": "Později Súr zasáhlo otevření Suezského průplavu, který zapříčinil ztrátu obchodních styků s Indií.",
+     "hyp": "Později Sur zasáhlo otevření Suezského průplavu, který zapříčinil ztrátu obchodních styků s Indií."
+    },
+    {
+     "ref": "Libreto: Maximilian Singer podle stejnojmenné komedie Holgera Drachmanna.",
+     "hyp": "Libreto: Maximilián Singer podle stejnojmenné komedie Holgera Drachmanna."
+    },
+    {
+     "ref": "Součásti prohlídek může být i 170 m vysoký vodopád Sanje Waterfall, nebo, jako v jediném národním parku Tanzanie, lze zařadit i prohlídky jeskyní sloužících k náboženským obřadům dávných obyvatel.",
+     "hyp": "Součástí prohlídek může být i 170 m vysoký vodopád Sanje Waterfall, nebo, jako v jediném národním parku Tanzanie, lze zařadit i prohlídky jeskyní sloužících k náboženským obřadům dávných obyvatel."
+    },
+    {
+     "ref": "Přídomek „z Choteřiny“ psal za své jméno vzhledem ke své příslušnosti k básnickému kroužku okolo Jana staršího Hodějovského z Hodějova, pocházejícího z tvrzi Chotěřiny (nyní se ves nazývá Kotýřina).",
+     "hyp": "Přídomek „z Choteřiny“ psal za své jméno vzhledem ke své příslušnosti k básnickému kroužku okolo Jana staršího Hodějovského z Hodějova, pocházejícího z tvrzí Chotěřiny (nyní se ves nazývá Kotýřina)."
+    },
+    {
+     "ref": "V roce 1981 založil společnost \"Renzo Piano Building Workshop\", která zaměstnává stovku lidí a působí Paříži, Janově a New Yorku.",
+     "hyp": "V roce 1981 založil společnost \"Renzo Piano Building Workshop\", která zaměstnává stovku lidí a působí Paříži, Janové a New Yorku."
+    },
+    {
+     "ref": "Jsou sekretovány jak buňkami imunitního systému, tak i buňkami dalších tkání organismu.",
+     "hyp": "Jsou sekretovány jak buňkami imunitního systému, tak i buňkami dalších tkání organismů."
+    },
+    {
+     "ref": "Tento žralok většinou dorůstá do délek kolem 3 až 4 metrů, může však měřit i přes 6 metrů.",
+     "hyp": "Tento žralok většinou dorůstá do délek kolem 3 až 4 metru, může však měřit i přes 6 metrů."
+    }
+   ],
+   "wall_s": 127.8,
+   "ms_per_sentence": 6.28
+  },
+  "bilstm/titulky": {
+   "sentences": 20000,
+   "words": 212596,
+   "word_errors": 1758,
+   "word_acc": 0.9917307945586935,
+   "sentence_acc": 0.92525,
+   "char_acc": 0.9971694719773444,
+   "words_needing_diacritics": 91824,
+   "acc_on_words_needing_diacritics": 0.9865067956089911,
+   "baseline_word_acc_without_model": 0.568082184048618,
+   "errors_per_1000_words": 8.269205441306516,
+   "sentences_by_error_count": {
+    "0": 18505,
+    "1": 1303,
+    "2": 146,
+    "3": 31,
+    "4+": 15
+   },
+   "error_kinds": {
+    "špatná varianta": 811,
+    "diakritika navíc": 519,
+    "chybí diakritika": 428
+   },
+   "error_word_type": {
+    "běžné slovo": 1457,
+    "vlastní jméno (velké písmeno uvnitř věty)": 301
+   },
+   "top_errors": [
+    [
+     "jí → ji",
+     56
+    ],
+    [
+     "ji → jí",
+     19
+    ],
+    [
+     "me → mě",
+     13
+    ],
+    [
+     "tamhle → támhle",
+     13
+    ],
+    [
+     "mne → mně",
+     10
+    ],
+    [
+     "dobré → dobře",
+     8
+    ],
+    [
+     "ted → teď",
+     8
+    ],
+    [
+     "neco → něco",
+     7
+    ],
+    [
+     "ní → ni",
+     7
+    ],
+    [
+     "domu → domů",
+     7
+    ],
+    [
+     "Á → A",
+     7
+    ],
+    [
+     "špatné → špatně",
+     7
+    ],
+    [
+     "O → Ó",
+     7
+    ],
+    [
+     "ni → ní",
+     6
+    ],
+    [
+     "náš → nás",
+     6
+    ],
+    [
+     "mně → mne",
+     6
+    ],
+    [
+     "neni → není",
+     6
+    ],
+    [
+     "váš → vás",
+     6
+    ],
+    [
+     "mojí → moji",
+     5
+    ],
+    [
+     "tě → té",
+     5
+    ],
+    [
+     "jměno → jméno",
+     5
+    ],
+    [
+     "dobre → dobře",
+     5
+    ],
+    [
+     "řeknete → řekněte",
+     4
+    ],
+    [
+     "dobře → dobré",
+     4
+    ],
+    [
+     "mela → měla",
+     4
+    ],
+    [
+     "Ted → Teď",
+     4
+    ],
+    [
+     "příjde → přijde",
+     4
+    ],
+    [
+     "Tamhle → Támhle",
+     4
+    ],
+    [
+     "porádku → pořádku",
+     4
+    ],
+    [
+     "mě → mé",
+     4
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Stále nenávidíme tu představu jí. Jen jsme si uvědomily, že nemáme důvod nenávidět skutečnou osobu.",
+     "hyp": "Stále nenávidíme tu představu ji. Jen jsme si uvědomily, že nemáme důvod nenávidět skutečnou osobu."
+    },
+    {
+     "ref": "Jako profesionální trenér... mně trochu znepokujují Vaše tricepsi... nevidím žádný přírustek svalové hmoty. Craig, mas pravdu. Vlastne jsme se o tom uz v noci bavili.",
+     "hyp": "Jako profesionální trenér... mně trochu znepokujuji Vaše tricepsi... nevidím žádný přírůstek svalové hmoty. Craig, máš pravdu. Vlastně jsme se o tom už v noci bavili."
+    },
+    {
+     "ref": "Jsem na odchodu. A moc tady nestrašte, nebo si na ty pytle pod očima šlápnete. Přeji hezký věčer.",
+     "hyp": "Jsem na odchodu. A moc tady nestrašte, nebo si na ty pytle pod očima šlápněte. Přeji hezký večer."
+    },
+    {
+     "ref": "Ten neprišel. Už dlouho se nestavil.",
+     "hyp": "Ten nepřišel. Už dlouho se nestavil."
+    },
+    {
+     "ref": "Tom pro nás hodne znamená.",
+     "hyp": "Tom pro nás hodně znamená."
+    },
+    {
+     "ref": "Na řadu přichází hlavní zápas večera. Boxer v bílých trenýrkách v bližšsím rohu ringu pochází z Patersonu v NewJersey a má za sebou osmnáct vítězství.",
+     "hyp": "Na řadu přichází hlavní zápas večera. Boxer v bílých trenýrkách v bližšším rohu ringu pochází z Patersonu v NewJersey a má za sebou osmnáct vítězství."
+    },
+    {
+     "ref": "Zjistěte jméno jeho ženy, jeho dětí, co mu chutná.",
+     "hyp": "Zjistěte jméno jeho ženy, jeho děti, co mu chutná."
+    },
+    {
+     "ref": "Stal jsem se Jeho Temností, nejmocnějším vládcem obou vesmírů.",
+     "hyp": "Stal jsem se Jeho Temnosti, nejmocnějším vládcem obou vesmírů."
+    },
+    {
+     "ref": "ukázal na mě! Jen ty, tenhle ne. Je to múj kamarád, nemúžete...",
+     "hyp": "ukázal na mě! Jen ty, tenhle ne. Je to můj kamarád, nemůžete..."
+    },
+    {
+     "ref": "Mám Vás, slečno! Vyvrátíš nás! Jít přes údolí stínů smrti, nebudu se.",
+     "hyp": "Mám Vás, slečno! Vyvrátíš nás! Jít přes údolí stínu smrti, nebudu se."
+    },
+    {
+     "ref": "Neřekla bych, že jeho zákrokje bezdůvodný. Co pro vás mohu udělat, paní Leonowensová? Jsou za těmi útoky na Siam Britově?",
+     "hyp": "Neřekla bych, že jeho zákrokje bezdůvodný. Co pro vás mohu udělat, paní Leonowensová? Jsou za těmi útoky na Siam Britové?"
+    },
+    {
+     "ref": "Velmi hezcí a zvlášť ty! Teď po mě opakuj!",
+     "hyp": "Velmi hezčí a zvlášť ty! Teď po mě opakuj!"
+    },
+    {
+     "ref": "Nechcete kávu? Ne, dekuju.",
+     "hyp": "Nechcete kávu? Ne, děkuju."
+    },
+    {
+     "ref": "Jsem tak nabitej flirtovací energií a nevím, jak se jí zbavit. A co ty?",
+     "hyp": "Jsem tak nabitej flirtovací energii a nevím, jak se jí zbavit. A co ty?"
+    },
+    {
+     "ref": "Neumím chodit kolem horké kaše. Mužeme si to ríct rovnou.",
+     "hyp": "Neumím chodit kolem horké kaše. Můžeme si to říct rovnou."
+    }
+   ],
+   "wall_s": 87.8,
+   "ms_per_sentence": 4.33
+  },
+  "bilstm/neformalni": {
+   "sentences": 40,
+   "words": 319,
+   "word_errors": 1,
+   "word_acc": 0.9968652037617555,
+   "sentence_acc": 0.975,
+   "char_acc": 0.9989258861439313,
+   "words_needing_diacritics": 131,
+   "acc_on_words_needing_diacritics": 1.0,
+   "baseline_word_acc_without_model": 0.5893416927899686,
+   "errors_per_1000_words": 3.134796238244514,
+   "sentences_by_error_count": {
+    "0": 39,
+    "1": 1
+   },
+   "error_kinds": {
+    "diakritika navíc": 1
+   },
+   "error_word_type": {
+    "běžné slovo": 1
+   },
+   "top_errors": [
+    [
+     "hezky → hezký",
+     1
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Šel bys v sobotu na výlet? Má být hezky.",
+     "hyp": "Šel bys v sobotu na výlet? Má být hezký."
+    }
+   ],
+   "wall_s": 0.1,
+   "ms_per_sentence": 2.11
+  },
+  "bilstm/zpravy": {
+   "sentences": 40,
+   "words": 419,
+   "word_errors": 1,
+   "word_acc": 0.9976133651551312,
+   "sentence_acc": 0.975,
+   "char_acc": 0.9994511525795828,
+   "words_needing_diacritics": 243,
+   "acc_on_words_needing_diacritics": 1.0,
+   "baseline_word_acc_without_model": 0.4200477326968974,
+   "errors_per_1000_words": 2.386634844868735,
+   "sentences_by_error_count": {
+    "0": 39,
+    "1": 1
+   },
+   "error_kinds": {
+    "diakritika navíc": 1
+   },
+   "error_word_type": {
+    "běžné slovo": 1
+   },
+   "top_errors": [
+    [
+     "sezonu → sezónu",
+     1
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Na Šumavě napadlo přes noc dvacet centimetrů sněhu a lyžařské areály zahajují sezonu.",
+     "hyp": "Na Šumavě napadlo přes noc dvacet centimetrů sněhu a lyžařské areály zahajují sezónu."
+    }
+   ],
+   "wall_s": 0.1,
+   "ms_per_sentence": 3.55
+  },
+  "transformer/wiki": {
+   "sentences": 20000,
+   "words": 311865,
+   "word_errors": 4567,
+   "word_acc": 0.9853558430731246,
+   "sentence_acc": 0.81335,
+   "char_acc": 0.9959134878526871,
+   "words_needing_diacritics": 143742,
+   "acc_on_words_needing_diacritics": 0.9755395082856785,
+   "baseline_word_acc_without_model": 0.5390890289067385,
+   "errors_per_1000_words": 14.64415692687541,
+   "sentences_by_error_count": {
+    "0": 16267,
+    "1": 3096,
+    "2": 504,
+    "3": 90,
+    "4+": 43
+   },
+   "error_kinds": {
+    "špatná varianta": 1908,
+    "chybí diakritika": 1608,
+    "diakritika navíc": 1051
+   },
+   "error_word_type": {
+    "běžné slovo": 3361,
+    "vlastní jméno (velké písmeno uvnitř věty)": 1206
+   },
+   "top_errors": [
+    [
+     "sezoně → sezóně",
+     33
+    ],
+    [
+     "jí → ji",
+     31
+    ],
+    [
+     "jejích → jejich",
+     20
+    ],
+    [
+     "sezony → sezóny",
+     19
+    ],
+    [
+     "prací → práci",
+     11
+    ],
+    [
+     "metru → metrů",
+     10
+    ],
+    [
+     "částí → části",
+     9
+    ],
+    [
+     "milionu → milionů",
+     9
+    ],
+    [
+     "Vaňov → Vanov",
+     9
+    ],
+    [
+     "miliónů → milionů",
+     9
+    ],
+    [
+     "pomoci → pomocí",
+     8
+    ],
+    [
+     "společností → společnosti",
+     8
+    ],
+    [
+     "byť → být",
+     8
+    ],
+    [
+     "Sebastián → Sebastian",
+     7
+    ],
+    [
+     "ji → jí",
+     7
+    ],
+    [
+     "lodí → lodi",
+     7
+    ],
+    [
+     "česky → český",
+     7
+    ],
+    [
+     "Ján → Jan",
+     7
+    ],
+    [
+     "součásti → součástí",
+     6
+    ],
+    [
+     "založená → založena",
+     6
+    ],
+    [
+     "společné → společně",
+     6
+    ],
+    [
+     "stejné → stejně",
+     6
+    ],
+    [
+     "Ted → Teď",
+     6
+    ],
+    [
+     "jíž → již",
+     6
+    ],
+    [
+     "strategií → strategii",
+     6
+    ],
+    [
+     "ní → ni",
+     6
+    ],
+    [
+     "sipáhíové → sipáhiové",
+     6
+    ],
+    [
+     "ni → ní",
+     6
+    ],
+    [
+     "osobností → osobnosti",
+     6
+    ],
+    [
+     "rolí → roli",
+     6
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Nejvíce – 6700 – jich přišlo v sobotu 4. srpna, kdy Česko slavilo zlato veslařky Miroslavy Knapkové a bronz střelkyně Adély Sýkorové.",
+     "hyp": "Nejvíce – 6700 – jich přišlo v sobotu 4. srpna, kdy Česko slavilo zlato veslařky Miroslavy Knápkové a bronz střelkyně Adély Sýkorové."
+    },
+    {
+     "ref": "Buclovany jsou vesnice na Slovensku v okrese Bardejov.",
+     "hyp": "Bučlovány jsou vesnice na Slovensku v okrese Bardejov."
+    },
+    {
+     "ref": "Patrně šlo o falsifikovaná zjevení nymfy Egerio, která by mohla narušit náboženský řád města.",
+     "hyp": "Patrně šlo o falšifikovaná zjevení nymfy Egerio, která by mohla narušit náboženský řád města."
+    },
+    {
+     "ref": "TANAGHO, E., A., MCANINCH, J., W. et al: Smithova Všeobecná urológia.",
+     "hyp": "TANAGHO, E., A., MCANINCH, J., W. et al: Smithová Všeobecná urologia."
+    },
+    {
+     "ref": "Oproti tomu západní pobřeží Kostariky zahrnuje dva významnější zálivy – Nicoya oddělující pevninu od stejnojmenného poloostrova Nicoya a záliv Golfo Dulce (omýlající poloostrov Osa).",
+     "hyp": "Oproti tomu západní pobřeží Kostariky zahrnuje dva významnější zálivy – Nicoya oddělující pevninu od stejnojmenného poloostrova Nicoya a záliv Golfo Dulce (omylající poloostrov Osa)."
+    },
+    {
+     "ref": "Zápasy v judu na LOH v Montrealu probíhaly v Montreal Biodome v období 26. července - 31. července 1976.",
+     "hyp": "Zápasy v judu na LOH v Montrealu probíhaly v Montreal Biodomě v období 26. července - 31. července 1976."
+    },
+    {
+     "ref": "První návštěvu, z 26. června 1778, zmiňuje Malá kronika rychnovské farya císař při ní prováděl rekognoskaci terénu pro ženijní oddíly, jež pak vybudovaly několik řad valů, (šancí, na sever od cesty z Rádla do Milířů až téměř k vrcholu kopce nazývaného Špičák (Spitzberge).",
+     "hyp": "První návštěvu, z 26. června 1778, zmiňuje Malá kronika rychnovské farya císař při ní prováděl rekognoskaci terénu pro ženijní oddíly, jež pak vybudovaly několik řád valu, (šanci, na sever od cesty z Radla do Milířů až téměř k vrcholu kopce nazývaného Špičák (Špitzberge)."
+    },
+    {
+     "ref": "Také je mu vedením Colts nabídnut vylepšený kontrakt na 8,2 milionů dolarů ročně.",
+     "hyp": "Také je mu vedením Colts nabídnut vylepšený kontrakt na 8,2 milionu dolarů ročně."
+    },
+    {
+     "ref": "A-DNA by mohla např. vznikat v TATA oblasti navázáním transkripčního faktoru TBP či u bakterií pomocí tzv. SASP proteinů.",
+     "hyp": "A-DNA by mohla např. vznikat v TATA oblasti navázáním transkripčního faktoru TBP či u bakterií pomocí tzv. SASP proteinu."
+    },
+    {
+     "ref": "Byl pohřben v Bruggách, nástupcem se stal syn Ludvík z Male.",
+     "hyp": "Byl pohřben v Bruggách, nástupcem se stal syn Ludvík z Malé."
+    },
+    {
+     "ref": "Údrčtí z Údrče (v 16. století psáni také Audrcký nebo Audritzký) byli starý český vladycký rod, který se objevil ve 14. století a v 18. století povýšil do stavu říšských svobodných pánů.",
+     "hyp": "Údrčtí z Údrče (v 16. století psaní také Audrcky nebo Audritzký) byli starý český vladycký rod, který se objevil ve 14. století a v 18. století povýšil do stavu říšských svobodných pánů."
+    },
+    {
+     "ref": "Později Súr zasáhlo otevření Suezského průplavu, který zapříčinil ztrátu obchodních styků s Indií.",
+     "hyp": "Později Sur zasáhlo otevření Suezského průplavu, který zapříčinil ztrátu obchodních styků s Indií."
+    },
+    {
+     "ref": "Kanton Montbéliard-Est () je francouzský kanton v departementu Doubs v regionu Franche-Comté.",
+     "hyp": "Kanton Montbeliard-Est () je francouzský kanton v departementu Doubs v regionu Franche-Comté."
+    },
+    {
+     "ref": "Součásti prohlídek může být i 170 m vysoký vodopád Sanje Waterfall, nebo, jako v jediném národním parku Tanzanie, lze zařadit i prohlídky jeskyní sloužících k náboženským obřadům dávných obyvatel.",
+     "hyp": "Součástí prohlídek může být i 170 m vysoký vodopád Sanje Waterfall, nebo, jako v jediném národním parku Tanzanie, lze zařadit i prohlídky jeskyní sloužících k náboženským obřadům dávných obyvatel."
+    },
+    {
+     "ref": "Rychlostní silnice v Česku existovaly do 31. prosince 2015 a spolu s dálnicemi vytvářely síť páteřních, směrově oddělených komunikací.",
+     "hyp": "Rychlostní silnice v Česku existovaly do 31. prosince 2015 a spolu s dálnicemi vytvářely síť páteřních, směrové oddělených komunikací."
+    }
+   ],
+   "wall_s": 158.6,
+   "ms_per_sentence": 7.82
+  },
+  "transformer/titulky": {
+   "sentences": 20000,
+   "words": 212596,
+   "word_errors": 1927,
+   "word_acc": 0.9909358595646203,
+   "sentence_acc": 0.91785,
+   "char_acc": 0.9969211049193806,
+   "words_needing_diacritics": 91824,
+   "acc_on_words_needing_diacritics": 0.9847643317651159,
+   "baseline_word_acc_without_model": 0.568082184048618,
+   "errors_per_1000_words": 9.064140435379782,
+   "sentences_by_error_count": {
+    "0": 18357,
+    "1": 1436,
+    "2": 157,
+    "3": 34,
+    "4+": 16
+   },
+   "error_kinds": {
+    "špatná varianta": 900,
+    "diakritika navíc": 528,
+    "chybí diakritika": 499
+   },
+   "error_word_type": {
+    "běžné slovo": 1620,
+    "vlastní jméno (velké písmeno uvnitř věty)": 307
+   },
+   "top_errors": [
+    [
+     "jí → ji",
+     58
+    ],
+    [
+     "me → mě",
+     14
+    ],
+    [
+     "tamhle → támhle",
+     13
+    ],
+    [
+     "ji → jí",
+     13
+    ],
+    [
+     "mne → mně",
+     11
+    ],
+    [
+     "ní → ni",
+     10
+    ],
+    [
+     "váš → vás",
+     10
+    ],
+    [
+     "ted → teď",
+     9
+    ],
+    [
+     "dobré → dobře",
+     8
+    ],
+    [
+     "domu → domů",
+     8
+    ],
+    [
+     "neco → něco",
+     7
+    ],
+    [
+     "mojí → moji",
+     7
+    ],
+    [
+     "Á → A",
+     7
+    ],
+    [
+     "mé → mě",
+     7
+    ],
+    [
+     "O → Ó",
+     7
+    ],
+    [
+     "mně → mne",
+     6
+    ],
+    [
+     "špatné → špatně",
+     6
+    ],
+    [
+     "byt → být",
+     6
+    ],
+    [
+     "neni → není",
+     6
+    ],
+    [
+     "lidi → lidí",
+     5
+    ],
+    [
+     "dobře → dobré",
+     5
+    ],
+    [
+     "náš → nás",
+     5
+    ],
+    [
+     "Ted → Teď",
+     5
+    ],
+    [
+     "jměno → jméno",
+     5
+    ],
+    [
+     "dobre → dobře",
+     5
+    ],
+    [
+     "hezky → hezký",
+     4
+    ],
+    [
+     "ze → že",
+     4
+    ],
+    [
+     "mela → měla",
+     4
+    ],
+    [
+     "příjde → přijde",
+     4
+    ],
+    [
+     "porádku → pořádku",
+     4
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Stále nenávidíme tu představu jí. Jen jsme si uvědomily, že nemáme důvod nenávidět skutečnou osobu.",
+     "hyp": "Stále nenávidíme tu představu ji. Jen jsme si uvědomily, že nemáme důvod nenávidět skutečnou osobu."
+    },
+    {
+     "ref": "Jako profesionální trenér... mně trochu znepokujují Vaše tricepsi... nevidím žádný přírustek svalové hmoty. Craig, mas pravdu. Vlastne jsme se o tom uz v noci bavili.",
+     "hyp": "Jako profesionální trenér... mně trochu znepokujuji Vaše tricepsi... nevidím žádný přírůstek svalové hmoty. Craig, máš pravdu. Vlastně jsme se o tom už v noci bavili."
+    },
+    {
+     "ref": "Jsem na odchodu. A moc tady nestrašte, nebo si na ty pytle pod očima šlápnete. Přeji hezký věčer.",
+     "hyp": "Jsem na odchodu. A moc tady nestrašte, nebo si na ty pytle pod očima šlápněte. Přeji hezký večer."
+    },
+    {
+     "ref": "Ten neprišel. Už dlouho se nestavil.",
+     "hyp": "Ten nepřišel. Už dlouho se nestavil."
+    },
+    {
+     "ref": "Tom pro nás hodne znamená.",
+     "hyp": "Tom pro nás hodně znamená."
+    },
+    {
+     "ref": "Na řadu přichází hlavní zápas večera. Boxer v bílých trenýrkách v bližšsím rohu ringu pochází z Patersonu v NewJersey a má za sebou osmnáct vítězství.",
+     "hyp": "Na řadu přichází hlavní zápas večera. Boxer v bílých trenýrkách v bližšším rohu ringu pochází z Patersonu v NewJersey a má za sebou osmnáct vítězství."
+    },
+    {
+     "ref": "Zjistěte jméno jeho ženy, jeho dětí, co mu chutná.",
+     "hyp": "Zjistěte jméno jeho ženy, jeho děti, co mu chutná."
+    },
+    {
+     "ref": "Stal jsem se Jeho Temností, nejmocnějším vládcem obou vesmírů.",
+     "hyp": "Stal jsem se Jeho Temnosti, nejmocnějším vládcem obou vesmíru."
+    },
+    {
+     "ref": "ukázal na mě! Jen ty, tenhle ne. Je to múj kamarád, nemúžete...",
+     "hyp": "ukázal na mě! Jen ty, tenhle ne. Je to můj kamarád, nemůžete..."
+    },
+    {
+     "ref": "Mám Vás, slečno! Vyvrátíš nás! Jít přes údolí stínů smrti, nebudu se.",
+     "hyp": "Mám Vás, slečno! Vyvrátíš nás! Jít přes údolí stínu smrti, nebudu se."
+    },
+    {
+     "ref": "Neřekla bych, že jeho zákrokje bezdůvodný. Co pro vás mohu udělat, paní Leonowensová? Jsou za těmi útoky na Siam Britově?",
+     "hyp": "Neřekla bych, že jeho zákrokje bezdůvodný. Co pro vás mohu udělat, paní Leonowensová? Jsou za těmi útoky na Siam Britové?"
+    },
+    {
+     "ref": "Velmi hezcí a zvlášť ty! Teď po mě opakuj!",
+     "hyp": "Velmi hezčí a zvlášť ty! Teď po mě opakuj!"
+    },
+    {
+     "ref": "Nechcete kávu? Ne, dekuju.",
+     "hyp": "Nechcete kávu? Ne, děkuju."
+    },
+    {
+     "ref": "Jsem tak nabitej flirtovací energií a nevím, jak se jí zbavit. A co ty?",
+     "hyp": "Jsem tak nabitej flirtovací energii a nevím, jak se jí zbavit. A co ty?"
+    },
+    {
+     "ref": "Neumím chodit kolem horké kaše. Mužeme si to ríct rovnou.",
+     "hyp": "Neumím chodit kolem horké kaše. Můžeme si to říct rovnou."
+    }
+   ],
+   "wall_s": 107.9,
+   "ms_per_sentence": 5.34
+  },
+  "transformer/neformalni": {
+   "sentences": 40,
+   "words": 319,
+   "word_errors": 1,
+   "word_acc": 0.9968652037617555,
+   "sentence_acc": 0.975,
+   "char_acc": 0.9989258861439313,
+   "words_needing_diacritics": 131,
+   "acc_on_words_needing_diacritics": 1.0,
+   "baseline_word_acc_without_model": 0.5893416927899686,
+   "errors_per_1000_words": 3.134796238244514,
+   "sentences_by_error_count": {
+    "0": 39,
+    "1": 1
+   },
+   "error_kinds": {
+    "diakritika navíc": 1
+   },
+   "error_word_type": {
+    "běžné slovo": 1
+   },
+   "top_errors": [
+    [
+     "hezky → hezký",
+     1
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Šel bys v sobotu na výlet? Má být hezky.",
+     "hyp": "Šel bys v sobotu na výlet? Má být hezký."
+    }
+   ],
+   "wall_s": 0.1,
+   "ms_per_sentence": 1.75
+  },
+  "transformer/zpravy": {
+   "sentences": 40,
+   "words": 419,
+   "word_errors": 2,
+   "word_acc": 0.9952267303102625,
+   "sentence_acc": 0.95,
+   "char_acc": 0.9972557628979144,
+   "words_needing_diacritics": 243,
+   "acc_on_words_needing_diacritics": 0.9958847736625515,
+   "baseline_word_acc_without_model": 0.4200477326968974,
+   "errors_per_1000_words": 4.77326968973747,
+   "sentences_by_error_count": {
+    "0": 38,
+    "1": 2
+   },
+   "error_kinds": {
+    "špatná varianta": 1,
+    "diakritika navíc": 1
+   },
+   "error_word_type": {
+    "běžné slovo": 2
+   },
+   "top_errors": [
+    [
+     "řidiči → řídící",
+     1
+    ],
+    [
+     "sezonu → sezónu",
+     1
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Nejlevnější benzin podle průzkumu tankují řidiči na Vysočině.",
+     "hyp": "Nejlevnější benzin podle průzkumu tankují řídící na Vysočině."
+    },
+    {
+     "ref": "Na Šumavě napadlo přes noc dvacet centimetrů sněhu a lyžařské areály zahajují sezonu.",
+     "hyp": "Na Šumavě napadlo přes noc dvacet centimetrů sněhu a lyžařské areály zahajují sezónu."
+    }
+   ],
+   "wall_s": 0.1,
+   "ms_per_sentence": 3.29
+  },
+  "dictionary/wiki": {
+   "sentences": 20000,
+   "words": 311865,
+   "word_errors": 13016,
+   "word_acc": 0.9582639924326231,
+   "sentence_acc": 0.56925,
+   "char_acc": 0.9875034159272382,
+   "words_needing_diacritics": 143742,
+   "acc_on_words_needing_diacritics": 0.9282951399034381,
+   "baseline_word_acc_without_model": 0.5390890289067385,
+   "errors_per_1000_words": 41.73600756737691,
+   "sentences_by_error_count": {
+    "0": 11385,
+    "1": 5608,
+    "2": 2042,
+    "3": 667,
+    "4+": 298
+   },
+   "error_kinds": {
+    "chybí diakritika": 5939,
+    "špatná varianta": 4368,
+    "diakritika navíc": 2709
+   },
+   "error_word_type": {
+    "běžné slovo": 10583,
+    "vlastní jméno (velké písmeno uvnitř věty)": 2433
+   },
+   "top_errors": [
+    [
+     "ze → že",
+     498
+    ],
+    [
+     "té → tě",
+     110
+    ],
+    [
+     "č → c",
+     89
+    ],
+    [
+     "jí → ji",
+     69
+    ],
+    [
+     "druhy → druhý",
+     57
+    ],
+    [
+     "dal → dál",
+     51
+    ],
+    [
+     "obci → obcí",
+     50
+    ],
+    [
+     "mužů → můžu",
+     49
+    ],
+    [
+     "lodí → lodi",
+     49
+    ],
+    [
+     "řadu → řádu",
+     49
+    ],
+    [
+     "Jedná → Jedna",
+     49
+    ],
+    [
+     "nově → nové",
+     46
+    ],
+    [
+     "řady → rady",
+     44
+    ],
+    [
+     "jedná → jedna",
+     42
+    ],
+    [
+     "tří → tři",
+     41
+    ],
+    [
+     "států → státu",
+     40
+    ],
+    [
+     "důvodů → důvodu",
+     40
+    ],
+    [
+     "stejné → stejně",
+     40
+    ],
+    [
+     "sezoně → sezóně",
+     40
+    ],
+    [
+     "dětí → děti",
+     40
+    ],
+    [
+     "zemí → zemi",
+     39
+    ],
+    [
+     "řada → ráda",
+     38
+    ],
+    [
+     "česky → český",
+     37
+    ],
+    [
+     "částí → části",
+     36
+    ],
+    [
+     "společností → společnosti",
+     32
+    ],
+    [
+     "pomoci → pomocí",
+     32
+    ],
+    [
+     "Ze → Že",
+     31
+    ],
+    [
+     "čele → celé",
+     30
+    ],
+    [
+     "zda → zdá",
+     29
+    ],
+    [
+     "jejích → jejich",
+     29
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Na toto podloží se váže zajímavá vegetace typická pro tento biotop.",
+     "hyp": "Na toto podloží se váze zajímavá vegetace typická pro tento biotop."
+    },
+    {
+     "ref": "Její syn později 1667 prodal Skrýchov jezuitské koleji v Jindřichově Hradci.",
+     "hyp": "Její syn později 1667 prodal Skrýchov jezuitské kolejí v Jindřichově Hradci."
+    },
+    {
+     "ref": "Sestra Rivka se po válce vrátila ze Spojených států amerických, kam uprchla před válkou s bratrem Alexem, do Zichron Ja'akovu, kde v domě své rodiny pomohla vybudovat muzeum Nili (více informací v sekci Památka).",
+     "hyp": "Sestra Rivka se po válce vrátila že Spojených státu amerických, kam uprchla před válkou s bratrem Alexem, do Zichron Já'akovu, kde v domě své rodiny pomohla vybudovat muzeum Nili (více informací v sekci Památka)."
+    },
+    {
+     "ref": "Ve starších zdrojích se lze setkat s tím, že bodec slouží pro rozhrabávání bahna na dně moře, kde šotek pátrá po potravě.",
+     "hyp": "Ve starších zdrojích se lze setkat s tím, že bodec slouží pro rozhrabávání bahna na dne moře, kde šotek patra po potravě."
+    },
+    {
+     "ref": "Nejvíce – 6700 – jich přišlo v sobotu 4. srpna, kdy Česko slavilo zlato veslařky Miroslavy Knapkové a bronz střelkyně Adély Sýkorové.",
+     "hyp": "Nejvíce – 6700 – jich přišlo v sobotu 4. srpna, kdy Česko slavilo zlato veslařky Miroslavy Knapkove a bronz střelkyně Adély Sýkorové."
+    },
+    {
+     "ref": "Stanice nejběžnějšího typu, tj. s kolejemi uprostřed a nástupišti po stranách mají klenutý strop do výšky 5,90 m a maximální šířku 14,14 m. Výška zděných pilířů dosahuje až ke 2 m. Obě nástupiště jsou od sebe vzdáleny 5,33 m mezi kolejištěm.",
+     "hyp": "Stanice nejběžnějšího typu, tj. s kolejemi uprostřed a nástupišti po stranách mají klenutý strop do výšky 5,90 m a maximální šířku 14,14 m. Výška zděných pilířů dosahuje až ke 2 m. Obě nástupiště jsou od sebe vzdálený 5,33 m mezi kolejištěm."
+    },
+    {
+     "ref": "V sedmnácti letech se Bienville přidal ke svému bratru Ibervillovi na výpravu, která měla založit kolonii Louisiana.",
+     "hyp": "V sedmnácti letech se Bienville přidal ke svému bratrů Ibervillovi na výpravu, která měla založit kolonii Louisiana."
+    },
+    {
+     "ref": "Patrně šlo o falsifikovaná zjevení nymfy Egerio, která by mohla narušit náboženský řád města.",
+     "hyp": "Patrně šlo o falsifikovana zjevení nymfy Egerio, která by mohla narušit nábožensky rád města."
+    },
+    {
+     "ref": "TANAGHO, E., A., MCANINCH, J., W. et al: Smithova Všeobecná urológia.",
+     "hyp": "TANAGHO, E., A., MCANINCH, J., W. et al: Smithová Všeobecná urologia."
+    },
+    {
+     "ref": "Celkové skóre dvojzápasu bylo 1-1. Trinidad a Tobago postoupil na Mistrovství Severní, Střední Ameriky a Karibiku díky více vstřeleným brankám na hřišti soupeře.",
+     "hyp": "Celkově skóre dvojzápasu bylo 1-1. Trinidad a Tobago postoupil na Mistrovství Severní, Střední Ameriky a Karibiku díky více vstřeleným brankám na hřišti soupeře."
+    },
+    {
+     "ref": "Oproti tomu západní pobřeží Kostariky zahrnuje dva významnější zálivy – Nicoya oddělující pevninu od stejnojmenného poloostrova Nicoya a záliv Golfo Dulce (omýlající poloostrov Osa).",
+     "hyp": "Oproti tomu západní pobřeží Kostariky zahrnuje dva významnější zálivy – Nicoya oddělující pevninu od stejnojmenného poloostrova Nicoya a záliv Golfo Dulce (omylajici poloostrov Osa)."
+    },
+    {
+     "ref": "Během posledních tří zasedání moderoval každodenní tiskové konference pro novináře akreditované ve Vatikánu.",
+     "hyp": "Během posledních tři zasedání moderoval každodenní tiskové konference pro novináře akreditované ve Vatikánu."
+    },
+    {
+     "ref": "Jeho počátky se datují k roku 1654, kdy obchodník Thomas Pell uzavřel smlouvu o koupi sídla Pelham Manor s Indiány kmene Siwanoy.",
+     "hyp": "Jeho počátky se datují k roku 1654, kdy obchodník Thomas Pell uzavřel smlouvu o koupí sídla Pelham Manor s Indiány kmene Siwanoy."
+    },
+    {
+     "ref": "První návštěvu, z 26. června 1778, zmiňuje Malá kronika rychnovské farya císař při ní prováděl rekognoskaci terénu pro ženijní oddíly, jež pak vybudovaly několik řad valů, (šancí, na sever od cesty z Rádla do Milířů až téměř k vrcholu kopce nazývaného Špičák (Spitzberge).",
+     "hyp": "První návštěvu, z 26. června 1778, zmiňuje Malá kronika rychnovské farya císař při ní prováděl rekognoskaci terénu pro ženijní oddíly, jež pak vybudovaly několik rád valu, (šanci, na sever od cesty z Rádla do Milířů až téměř k vrcholu kopce nazývaného Špičák (Spitzberge)."
+    },
+    {
+     "ref": "Dean Pereira je mladík, pracující pro stěhovací společnost v New Yorku, který nikdy nedokončil střední školu.",
+     "hyp": "Dean Pereira je mladík, pracující pro stěhováci společnost v New Yorku, který nikdy nedokončil střední školu."
+    }
+   ],
+   "wall_s": 1.8,
+   "ms_per_sentence": 0.03
+  },
+  "dictionary/titulky": {
+   "sentences": 20000,
+   "words": 212596,
+   "word_errors": 6634,
+   "word_acc": 0.9687952736646033,
+   "sentence_acc": 0.73835,
+   "char_acc": 0.9887706687068926,
+   "words_needing_diacritics": 91824,
+   "acc_on_words_needing_diacritics": 0.9463212232096184,
+   "baseline_word_acc_without_model": 0.568082184048618,
+   "errors_per_1000_words": 31.204726335396714,
+   "sentences_by_error_count": {
+    "0": 14767,
+    "1": 4131,
+    "2": 884,
+    "3": 167,
+    "4+": 51
+   },
+   "error_kinds": {
+    "špatná varianta": 2570,
+    "chybí diakritika": 2359,
+    "diakritika navíc": 1705
+   },
+   "error_word_type": {
+    "běžné slovo": 5755,
+    "vlastní jméno (velké písmeno uvnitř věty)": 879
+   },
+   "top_errors": [
+    [
+     "jí → ji",
+     215
+    ],
+    [
+     "ze → že",
+     166
+    ],
+    [
+     "lidi → lidí",
+     103
+    ],
+    [
+     "té → tě",
+     101
+    ],
+    [
+     "mé → mě",
+     86
+    ],
+    [
+     "váš → vás",
+     85
+    ],
+    [
+     "náš → nás",
+     63
+    ],
+    [
+     "dobré → dobře",
+     55
+    ],
+    [
+     "muže → může",
+     53
+    ],
+    [
+     "ni → ní",
+     52
+    ],
+    [
+     "dal → dál",
+     52
+    ],
+    [
+     "mne → mně",
+     45
+    ],
+    [
+     "ně → ne",
+     41
+    ],
+    [
+     "vaši → vaší",
+     37
+    ],
+    [
+     "věcí → věci",
+     36
+    ],
+    [
+     "mojí → moji",
+     35
+    ],
+    [
+     "tý → ty",
+     32
+    ],
+    [
+     "pomoci → pomocí",
+     31
+    ],
+    [
+     "naši → naší",
+     29
+    ],
+    [
+     "domu → domů",
+     28
+    ],
+    [
+     "Dal → Dál",
+     27
+    ],
+    [
+     "ted → teď",
+     25
+    ],
+    [
+     "Dobré → Dobře",
+     25
+    ],
+    [
+     "Váš → Vás",
+     24
+    ],
+    [
+     "špatné → špatně",
+     24
+    ],
+    [
+     "mužů → můžu",
+     23
+    ],
+    [
+     "seš → ses",
+     23
+    ],
+    [
+     "tamhle → támhle",
+     22
+    ],
+    [
+     "Běž → Bez",
+     22
+    ],
+    [
+     "me → mě",
+     21
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Jed' pěkně s ní. Já ti zavolám, hned jak přijedeš do nemocnice.",
+     "hyp": "Jeď' pěkně s ní. Já ti zavolám, hned jak přijedeš do nemocnice."
+    },
+    {
+     "ref": "Byla jste unesena. To bude nějaký omyl. Proč to říkáte tak rozhodně?",
+     "hyp": "Byla jste unesena. To bude nějaký omyl. Proč to říkáte tak rozhodne?"
+    },
+    {
+     "ref": "Tak je to. Klanět se vám, čest pro mě veliká.",
+     "hyp": "Tak je to. Klanět se vám, cest pro mě veliká."
+    },
+    {
+     "ref": "Stále nenávidíme tu představu jí. Jen jsme si uvědomily, že nemáme důvod nenávidět skutečnou osobu.",
+     "hyp": "Stále nenávidíme tu představu ji. Jen jsme si uvědomily, že nemáme důvod nenávidět skutečnou osobu."
+    },
+    {
+     "ref": "Má svoje město. A taky má třicetimetrovou tarantuli. Zrovna jsem to chtěl říct.",
+     "hyp": "Má svoje město. A taky má třicetimetrovou tarantulí. Zrovna jsem to chtěl říct."
+    },
+    {
+     "ref": "Uskromním se...a odejdu na Západ. A zůstanu Galadriel.",
+     "hyp": "Uskromnim se...a odejdu na Západ. A zůstanu Galadriel."
+    },
+    {
+     "ref": "Po mně tohle nemáš. Mám po tobě víc věcí, než bych chtěla.",
+     "hyp": "Po mně tohle nemáš. Mám po tobě víc věci, než bych chtěla."
+    },
+    {
+     "ref": "To jsou hodně ostré nůžky.",
+     "hyp": "To jsou hodně ostře nůžky."
+    },
+    {
+     "ref": "Pracuji pro jinou organizaci. Staráme se o to, aby lidé jako Silik nezasahovali do historických událostí.",
+     "hyp": "Pracují pro jinou organizaci. Staráme se o to, aby lidé jako Silik nezasahovali do historických události."
+    },
+    {
+     "ref": "Jako profesionální trenér... mně trochu znepokujují Vaše tricepsi... nevidím žádný přírustek svalové hmoty. Craig, mas pravdu. Vlastne jsme se o tom uz v noci bavili.",
+     "hyp": "Jako profesionální trenér... mně trochu znepokujuji Vaše tricepsi... nevidím žádný přírůstek svalové hmoty. Craig, máš pravdu. Vlastně jsme se o tom už v noci bavili."
+    },
+    {
+     "ref": "Zkusila jsem komunikovat se světem duchů a nebyla jsem na to připravená.",
+     "hyp": "Zkusila jsem komunikovat se světem duchu a nebyla jsem na to připravena."
+    },
+    {
+     "ref": "Jsem na odchodu. A moc tady nestrašte, nebo si na ty pytle pod očima šlápnete. Přeji hezký věčer.",
+     "hyp": "Jsem na odchodu. A moc tady nestrašte, nebo si na ty pytle pod očima šlápněte. Přeji hezký večer."
+    },
+    {
+     "ref": "Ten neprišel. Už dlouho se nestavil.",
+     "hyp": "Ten nepřišel. Už dlouho se nestavil."
+    },
+    {
+     "ref": "Tady nemůžete stát, jasné? Řekněte mu, že když neodejde, nezačneme.",
+     "hyp": "Tady nemůžete stát, jasně? Řekněte mu, že když neodejde, nezačneme."
+    },
+    {
+     "ref": "Tančil bych s vámi tak dlouho, dokud se nebudou krávy vracet domů. No, vlastně bych raději tančil s krávami, než půjdete domů. Kde je můj sekretář?",
+     "hyp": "Tančil bych s vámi tak dlouho, dokud se nebudou krávy vracet domů. No, vlastně bych raději tančil s kravami, než půjdete domů. Kde je můj sekretář?"
+    }
+   ],
+   "wall_s": 1.0,
+   "ms_per_sentence": 0.01
+  },
+  "dictionary/neformalni": {
+   "sentences": 40,
+   "words": 319,
+   "word_errors": 5,
+   "word_acc": 0.9843260188087775,
+   "sentence_acc": 0.875,
+   "char_acc": 0.9935553168635876,
+   "words_needing_diacritics": 131,
+   "acc_on_words_needing_diacritics": 0.9770992366412213,
+   "baseline_word_acc_without_model": 0.5893416927899686,
+   "errors_per_1000_words": 15.67398119122257,
+   "sentences_by_error_count": {
+    "0": 35,
+    "1": 5
+   },
+   "error_kinds": {
+    "špatná varianta": 3,
+    "diakritika navíc": 2
+   },
+   "error_word_type": {
+    "běžné slovo": 5
+   },
+   "top_errors": [
+    [
+     "čtvrt → čtvrť",
+     1
+    ],
+    [
+     "hezky → hezký",
+     1
+    ],
+    [
+     "ze → že",
+     1
+    ],
+    [
+     "Napiš → Nápis",
+     1
+    ],
+    [
+     "týdnu → týdnů",
+     1
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Promiň, ujel mi autobus, budu tam za čtvrt hodiny.",
+     "hyp": "Promiň, ujel mi autobus, budu tam za čtvrť hodiny."
+    },
+    {
+     "ref": "Šel bys v sobotu na výlet? Má být hezky.",
+     "hyp": "Šel bys v sobotu na výlet? Má být hezký."
+    },
+    {
+     "ref": "Pes zase utekl ze zahrady, nevíš, kde by mohl být?",
+     "hyp": "Pes zase utekl že zahrady, nevíš, kde by mohl být?"
+    },
+    {
+     "ref": "Napiš mi, až budeš doma, ať vím, že jsi dojela v pořádku.",
+     "hyp": "Nápis mi, až budeš doma, ať vím, že jsi dojela v pořádku."
+    },
+    {
+     "ref": "Tak příště, ozvu se v týdnu.",
+     "hyp": "Tak příště, ozvu se v týdnů."
+    }
+   ],
+   "wall_s": 0.0,
+   "ms_per_sentence": 0.01
+  },
+  "dictionary/zpravy": {
+   "sentences": 40,
+   "words": 419,
+   "word_errors": 16,
+   "word_acc": 0.9618138424821002,
+   "sentence_acc": 0.65,
+   "char_acc": 0.9895718990120747,
+   "words_needing_diacritics": 243,
+   "acc_on_words_needing_diacritics": 0.9465020576131687,
+   "baseline_word_acc_without_model": 0.4200477326968974,
+   "errors_per_1000_words": 38.18615751789976,
+   "sentences_by_error_count": {
+    "0": 26,
+    "1": 12,
+    "2": 2
+   },
+   "error_kinds": {
+    "chybí diakritika": 8,
+    "špatná varianta": 5,
+    "diakritika navíc": 3
+   },
+   "error_word_type": {
+    "běžné slovo": 16
+   },
+   "top_errors": [
+    [
+     "stě → ste",
+     1
+    ],
+    [
+     "energií → energii",
+     1
+    ],
+    [
+     "objízdnou → objizdnou",
+     1
+    ],
+    [
+     "varují → varuji",
+     1
+    ],
+    [
+     "mladí → mládí",
+     1
+    ],
+    [
+     "dětí → děti",
+     1
+    ],
+    [
+     "benzin → benzín",
+     1
+    ],
+    [
+     "řidiči → řídící",
+     1
+    ],
+    [
+     "zachovalý → zachovaly",
+     1
+    ],
+    [
+     "tratí → trati",
+     1
+    ],
+    [
+     "ze → že",
+     1
+    ],
+    [
+     "zahajují → zahajuji",
+     1
+    ],
+    [
+     "sezonu → sezónu",
+     1
+    ],
+    [
+     "doporučují → doporučuji",
+     1
+    ],
+    [
+     "Zastupitelé → Zastupitele",
+     1
+    ],
+    [
+     "muže → může",
+     1
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Vláda ve středu schválila návrh rozpočtu na příští rok, schodek má činit zhruba dvě stě miliard korun.",
+     "hyp": "Vláda ve středu schválila návrh rozpočtu na příští rok, schodek má činit zhruba dvě ste miliard korun."
+    },
+    {
+     "ref": "Opozice návrh kritizuje a tvrdí, že rozpočet nepočítá s růstem cen energií.",
+     "hyp": "Opozice návrh kritizuje a tvrdí, že rozpočet nepočítá s růstem cen energii."
+    },
+    {
+     "ref": "Policie doporučuje řidičům objízdnou trasu přes Pelhřimov.",
+     "hyp": "Policie doporučuje řidičům objizdnou trasu přes Pelhřimov."
+    },
+    {
+     "ref": "Meteorologové varují před silným větrem, který v horách může dosahovat rychlosti až sto kilometrů za hodinu.",
+     "hyp": "Meteorologové varuji před silným větrem, který v horách může dosahovat rychlosti až sto kilometrů za hodinu."
+    },
+    {
+     "ref": "Trenér řekl, že sestavu doplní mladí hráči z extraligy.",
+     "hyp": "Trenér řekl, že sestavu doplní mládí hráči z extraligy."
+    },
+    {
+     "ref": "Nemocnice v Olomouci otevřela nové oddělení pro léčbu dětí s cukrovkou.",
+     "hyp": "Nemocnice v Olomouci otevřela nové oddělení pro léčbu děti s cukrovkou."
+    },
+    {
+     "ref": "Nejlevnější benzin podle průzkumu tankují řidiči na Vysočině.",
+     "hyp": "Nejlevnější benzín podle průzkumu tankují řídící na Vysočině."
+    },
+    {
+     "ref": "Nález podle nich pochází z devátého století a je mimořádně zachovalý.",
+     "hyp": "Nález podle nich pochází z devátého století a je mimořádně zachovaly."
+    },
+    {
+     "ref": "Starosta města slíbil, že peníze půjdou na opravu tramvajových tratí.",
+     "hyp": "Starosta města slíbil, že peníze půjdou na opravu tramvajových trati."
+    },
+    {
+     "ref": "Vědci z Akademie věd vyvinuli nový materiál, který dokáže zachytit oxid uhličitý ze vzduchu.",
+     "hyp": "Vědci z Akademie věd vyvinuli nový materiál, který dokáže zachytit oxid uhličitý že vzduchu."
+    },
+    {
+     "ref": "Na Šumavě napadlo přes noc dvacet centimetrů sněhu a lyžařské areály zahajují sezonu.",
+     "hyp": "Na Šumavě napadlo přes noc dvacet centimetrů sněhu a lyžařské areály zahajuji sezónu."
+    },
+    {
+     "ref": "Silničáři upozorňují na náledí a doporučují zimní pneumatiky.",
+     "hyp": "Silničáři upozorňují na náledí a doporučuji zimní pneumatiky."
+    },
+    {
+     "ref": "Zastupitelé rozhodli, že škola dostane novou tělocvičnu a jídelnu.",
+     "hyp": "Zastupitele rozhodli, že škola dostane novou tělocvičnu a jídelnu."
+    },
+    {
+     "ref": "Soud poslal muže, který přepadl čerpací stanici, na šest let do vězení.",
+     "hyp": "Soud poslal může, který přepadl čerpací stanici, na šest let do vězení."
+    }
+   ],
+   "wall_s": 0.0,
+   "ms_per_sentence": 0.02
+  }
+ }
+}

@@ -1,0 +1,2 @@
+bilstm_mix3+lm+robeczech {"wiki": 0.9913, "titulky": 0.9917, "neformalni": 1.0, "zpravy": 0.9952}
+→ /Users/jakubmitrega/Documents/czech-diacritics-restoration/diacritics-nn/experiments/results/finetune.json

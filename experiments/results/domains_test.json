@@ -1,0 +1,3217 @@
+{
+ "url": "http://localhost:3000/restore",
+ "n_per_set": 10000,
+ "seed": 2026,
+ "runs": {
+  "bilstm/zpravodajstvi": {
+   "sentences": 10000,
+   "words": 150174,
+   "word_errors": 2145,
+   "word_acc": 0.985716568780215,
+   "sentence_acc": 0.8149,
+   "char_acc": 0.9959037093906579,
+   "words_needing_diacritics": 74347,
+   "acc_on_words_needing_diacritics": 0.9785868965795527,
+   "baseline_word_acc_without_model": 0.5049276172972685,
+   "errors_per_1000_words": 14.283431219785049,
+   "sentences_by_error_count": {
+    "0": 8149,
+    "1": 1607,
+    "2": 209,
+    "3": 23,
+    "4+": 12
+   },
+   "error_kinds": {
+    "špatná varianta": 966,
+    "chybí diakritika": 626,
+    "diakritika navíc": 553
+   },
+   "error_word_type": {
+    "běžné slovo": 1651,
+    "vlastní jméno (velké písmeno uvnitř věty)": 494
+   },
+   "top_errors": [
+    [
+     "jí → ji",
+     36
+    ],
+    [
+     "sezony → sezóny",
+     29
+    ],
+    [
+     "sezoně → sezóně",
+     20
+    ],
+    [
+     "milionu → milionů",
+     14
+    ],
+    [
+     "sezonu → sezónu",
+     14
+    ],
+    [
+     "sezona → sezóna",
+     11
+    ],
+    [
+     "dál → dal",
+     10
+    ],
+    [
+     "míní → mini",
+     10
+    ],
+    [
+     "jejích → jejich",
+     8
+    ],
+    [
+     "ze → že",
+     7
+    ],
+    [
+     "pomoci → pomocí",
+     7
+    ],
+    [
+     "řidiči → řídící",
+     6
+    ],
+    [
+     "ní → ni",
+     6
+    ],
+    [
+     "ji → jí",
+     6
+    ],
+    [
+     "domu → domů",
+     6
+    ],
+    [
+     "ni → ní",
+     5
+    ],
+    [
+     "jím → jim",
+     5
+    ],
+    [
+     "mne → mně",
+     5
+    ],
+    [
+     "SŽ → SZ",
+     5
+    ],
+    [
+     "sezonou → sezónou",
+     4
+    ],
+    [
+     "Macháč → Machač",
+     4
+    ],
+    [
+     "balon → balón",
+     4
+    ],
+    [
+     "obětí → oběti",
+     4
+    ],
+    [
+     "byť → být",
+     4
+    ],
+    [
+     "šancí → šanci",
+     4
+    ],
+    [
+     "obyvatele → obyvatelé",
+     4
+    ],
+    [
+     "metru → metrů",
+     4
+    ],
+    [
+     "šampiona → šampióna",
+     4
+    ],
+    [
+     "zemi → zemí",
+     4
+    ],
+    [
+     "Rafáhu → Rafahu",
+     4
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Letošní Den D berou jako předzvěst Slavností svobody v Plzni v příštím roce.",
+     "hyp": "Letošní Den D berou jako předzvěst Slavnosti svobody v Plzni v příštím roce."
+    },
+    {
+     "ref": "Připojená novela trestního řádu by měla mimo jiné zjednodušit přednes obžaloby i vyhlašování rozsudku, které bývají například u hospodářských trestných činů velmi obsáhlé.",
+     "hyp": "Připojena novela trestního řádu by měla mimo jiné zjednodušit přednes obžaloby i vyhlašování rozsudku, které bývají například u hospodářských trestných činů velmi obsáhlé."
+    },
+    {
+     "ref": "Proto lze klidně mávnout rukou nad nepříjemnou statistikou svědčící o tom, že i dnes obsazuje vrchní příčku v anketách na preferovaného lídra Izraele, maximálně se o ni střídavě dělí s Bennym Ganzem.",
+     "hyp": "Proto lze klidně mávnout rukou nad nepříjemnou statistikou svědčící o tom, že i dnes obsazuje vrchní příčku v anketách na preferovaného lídra Izraele, maximálně se o ní střídavě dělí s Bennym Ganzem."
+    },
+    {
+     "ref": "Při vládou avizovaném masivním rozvoji jaderné energetiky bude muset být nalezen mnohem větší neporušený horninový masiv, než se dosud plánovalo.",
+     "hyp": "Při vládou avizovaném masivním rozvoji jaderné energetiky bude muset být nalezen mnohem větší neporušený horninový masív, než se dosud plánovalo."
+    },
+    {
+     "ref": "Izrael navíc tvrdí, že UNRWA se v Gaze dostala pod vliv Hamásu, a například v jí spravovaných školách jsou žáci vedeni k nenávisti vůči Židům.",
+     "hyp": "Izrael navíc tvrdí, že UNRWA se v Gaze dostala pod vliv Hamásu, a například v ji spravovaných školách jsou žáci vedeni k nenávisti vůči Židům."
+    },
+    {
+     "ref": "Tamní obrana totiž sice kapitulovala hned čtrnáctkrát a ani v kolonce porážek se neskvěla nula, ovšem bilance jedné remízy a jedné prohry stačila týmu k tomu, aby svého soupeře o bod předstihl.",
+     "hyp": "Tamní obrana totiž sice kapitulovala hned čtrnáctkrát a ani v kolonce porážek se neskvělá nula, ovšem bilance jedné remízy a jedné prohry stačila týmu k tomu, aby svého soupeře o bod předstihl."
+    },
+    {
+     "ref": "K tomu si pak i občas rád zahraji videohry nebo deskové hry.",
+     "hyp": "K tomu si pak i občas rád zahrají videohry nebo deskové hry."
+    },
+    {
+     "ref": "Prozaička Simona Bohatá, autorka Klikaře Benyho nebo souboru povídek Zbabělí hrdinové, se zamyslela, jak pomoct hrdinům statečným.",
+     "hyp": "Prozaická Simona Bohatá, autorka Klikaře Benyho nebo souboru povídek Zbabělí hrdinové, se zamýšlela, jak pomoct hrdinům statečným."
+    },
+    {
+     "ref": "Pro mnoho lidí to byl okamžik radostný, pro další spíš rozumová volba a ještě další pak mentální katastrofa div ne bělohorských rozměrů.",
+     "hyp": "Pro mnoho lidí to byl okamžik radostný, pro další spis rozumová volba a ještě další pak mentální katastrofa div ne bělohorských rozměrů."
+    },
+    {
+     "ref": "Důchodci si penzijní spoření bez státních bonusů mohou ponechat i z důvodu možnosti daňových odpočtů nebo příspěvků zaměstnavatele.",
+     "hyp": "Důchodci si penzijní spoření bez státních bonusů mohou ponechat i z důvodu možnosti daňových odpočtů nebo příspěvku zaměstnavatele."
+    },
+    {
+     "ref": "Policie prohledala i domy současného výkonného ředitele Rossoneri Giorgia Furloniho a bývalého šéfa Ivana Gazidise, který ve funkci působil v letech 2018 až 2022. Oba jsou podezřelí, že svazu zatajili důležité informace týkající se prodeje klubu.",
+     "hyp": "Policie prohledala i domy současného výkonného ředitele Rossoneri Giorgia Furloniho a bývalého šéfa Ivana Gazidiše, který ve funkci působil v letech 2018 až 2022. Oba jsou podezřelí, že svazu zatajili důležité informace týkající se prodeje klubu."
+    },
+    {
+     "ref": "Slavia odehrála první duel v novém roce, první po deseti dnech od zahájení přípravy na jarní část sezony.",
+     "hyp": "Slavia odehrála první duel v novém roce, první po deseti dnech od zahájení přípravy na jarní část sezóny."
+    },
+    {
+     "ref": "Energii ke změně potřebujeme čerpat z nového vztahu ke světu, z vědomé a žité spolupráce s veškerým životem, ze spolubytí.",
+     "hyp": "Energii ke změně potřebujeme čerpat z nového vztahu ke světu, z vědomé a žité spolupráce s veškerým životem, že spolubytí."
+    },
+    {
+     "ref": "Rok 2023 byl nejúspěšnější v historii celé skupiny i regionu, za který zodpovídám.",
+     "hyp": "Rok 2023 byl nejúspěšnější v historii celé skupiny i regionů, za který zodpovídám."
+    },
+    {
+     "ref": "Placku potřete ghí, naložte směs z pánve, dozdobte sýrem a hráškovými výhonky.",
+     "hyp": "Placku potřete ghi, naložte směs z pánve, dozdobte sýrem a hráškovými výhonky."
+    }
+   ],
+   "wall_s": 63.2,
+   "ms_per_sentence": 6.22
+  },
+  "bilstm/web": {
+   "sentences": 10000,
+   "words": 148568,
+   "word_errors": 2762,
+   "word_acc": 0.9814091863658392,
+   "sentence_acc": 0.7819,
+   "char_acc": 0.9946549487340448,
+   "words_needing_diacritics": 73453,
+   "acc_on_words_needing_diacritics": 0.973656623963623,
+   "baseline_word_acc_without_model": 0.5055933983091917,
+   "errors_per_1000_words": 18.59081363416079,
+   "sentences_by_error_count": {
+    "0": 7819,
+    "1": 1762,
+    "2": 327,
+    "3": 64,
+    "4+": 28
+   },
+   "error_kinds": {
+    "špatná varianta": 1259,
+    "diakritika navíc": 827,
+    "chybí diakritika": 676
+   },
+   "error_word_type": {
+    "běžné slovo": 2361,
+    "vlastní jméno (velké písmeno uvnitř věty)": 401
+   },
+   "top_errors": [
+    [
+     "nemovitosti → nemovitostí",
+     24
+    ],
+    [
+     "jí → ji",
+     17
+    ],
+    [
+     "Louňová → Lounová",
+     10
+    ],
+    [
+     "naši → naší",
+     10
+    ],
+    [
+     "dobré → dobře",
+     10
+    ],
+    [
+     "pujcka → půjčka",
+     9
+    ],
+    [
+     "cum → čum",
+     8
+    ],
+    [
+     "byt → být",
+     8
+    ],
+    [
+     "náš → nás",
+     8
+    ],
+    [
+     "Světlá → Světla",
+     8
+    ],
+    [
+     "pomoci → pomocí",
+     7
+    ],
+    [
+     "aplikaci → aplikací",
+     6
+    ],
+    [
+     "rychlé → rychle",
+     6
+    ],
+    [
+     "poštovné → poštovně",
+     6
+    ],
+    [
+     "milionu → milionů",
+     6
+    ],
+    [
+     "mé → mě",
+     6
+    ],
+    [
+     "sezony → sezóny",
+     6
+    ],
+    [
+     "rozhodně → rozhodne",
+     6
+    ],
+    [
+     "poradí → pořadí",
+     6
+    ],
+    [
+     "váš → vás",
+     6
+    ],
+    [
+     "svojí → svoji",
+     6
+    ],
+    [
+     "produktu → produktů",
+     6
+    ],
+    [
+     "pujcky → půjčky",
+     6
+    ],
+    [
+     "společností → společnosti",
+     5
+    ],
+    [
+     "balné → bálně",
+     5
+    ],
+    [
+     "firstname → firstnáme",
+     5
+    ],
+    [
+     "Najdete → Najděte",
+     5
+    ],
+    [
+     "Oréal → Oreal",
+     5
+    ],
+    [
+     "vid → viď",
+     5
+    ],
+    [
+     "ní → ni",
+     5
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Pořad Tlouštíci má klasické schéma „reality show“, které má hlavní cíl zaujmout a mít vysokou sledovanost.",
+     "hyp": "Pořád Tlouštíci má klasické schéma „reality show“, které má hlavní cíl zaujmout a mít vysokou sledovanost."
+    },
+    {
+     "ref": "Já měl takový jiný, ze začátku celkem festovný a taky nepropustný, časem ale úplně jemný a savý materiál.",
+     "hyp": "Já měl takový jiný, ze začátku celkem festovny a taky nepropustný, časem ale úplně jemný a savý materiál."
+    },
+    {
+     "ref": "Barvy mohly být odstíny černé, pálené, plavé, bílé, sobolí, oranžové a červené.",
+     "hyp": "Barvy mohly být odstíny černé, pálené, plave, bílé, sobolí, oranžové a červené."
+    },
+    {
+     "ref": "Keš musíte pracně hledat, stejně jako některé prodejny s vizitkami.",
+     "hyp": "Kes musíte pracně hledat, stejně jako některé prodejny s vizitkami."
+    },
+    {
+     "ref": "Objevil se i nový problém – obezita dětí.",
+     "hyp": "Objevil se i nový problém – obezita děti."
+    },
+    {
+     "ref": "Těsný, nebo také Klausový důl, je jedno z nejkrásnějších údolí Krkonoš, a přitom je málo navštěvovaný.",
+     "hyp": "Těsný, nebo také Klausovy důl, je jedno z nejkrásnějších údolí Krkonoš, a přitom je málo navštěvovaný."
+    },
+    {
+     "ref": "Chtěl bych oné ženě poděkovat, že se dokázala veřejně svěřit se svým příběhem.",
+     "hyp": "Chtěl bych one žene poděkovat, že se dokázala veřejně svěřit se svým příběhem."
+    },
+    {
+     "ref": "Nalezněte poptávky a veřejné zakázky ze zahraničí nebo ČR.",
+     "hyp": "Naleznete poptávky a veřejné zakázky ze zahraničí nebo ČR."
+    },
+    {
+     "ref": "Sluchátka disponují 6N měděným kabelem s izolací z čistého elastomeru a pozlaceným konektorem, což zaručuje výbornou vodivost s minimálním šumem kontaktů.",
+     "hyp": "Sluchátka disponují 6N měděným kabelem s izolací z čistého elastomeru a pozlaceným konektorem, což zaručuje výbornou vodivost s minimálním šumem kontaktu."
+    },
+    {
+     "ref": "Podle expertů se schopnosti učitelů a škol pracovat s nadanými dětmi velmi liší.",
+     "hyp": "Podle expertů se schopností učitelů a škol pracovat s nadanými dětmi velmi liší."
+    },
+    {
+     "ref": "Další díly legendární série komiksů MySilentHorror vás zavede do ulic během potemnělé noci, kde pod lampou vyhlíží vnadná prostitutka své potenciální klienty - oběti.",
+     "hyp": "Další díly legendární série komiksů MySilentHorror vás zavede do ulic během potemnělé noci, kde pod lampou vyhlíží vnadná prostitutka své potenciální klienty - obětí."
+    },
+    {
+     "ref": "Otáčíte se kolem dokola, ale její zdroj nikde v dohlednu.",
+     "hyp": "Otáčíte se kolem dokola, ale její zdroj nikde v dohlédnu."
+    },
+    {
+     "ref": "Jde mezi nimi uskutecnit videohovor?",
+     "hyp": "Jde mezi nimi uskutečnit videohovor?"
+    },
+    {
+     "ref": "Účastněte se a v rámci přípravy na vaši návštěvu u nás si stáhněte aplikaci luca do svého smartphonu.",
+     "hyp": "Účastněte se a v rámci přípravy na vaši návštěvu u nás si stáhněte aplikací luca do svého smartphonu."
+    },
+    {
+     "ref": "K porovnání naměřených výsledkú jsem využil spektrálních charakteristik, které jsem získal grafickou metodou ze změřených saturačních charakteristik.",
+     "hyp": "K porovnání naměřených výsledků jsem využil spektrálních charakteristik, které jsem získal grafickou metodou ze změřených saturačních charakteristik."
+    }
+   ],
+   "wall_s": 61.5,
+   "ms_per_sentence": 6.06
+  },
+  "bilstm/parlament": {
+   "sentences": 10000,
+   "words": 188939,
+   "word_errors": 1987,
+   "word_acc": 0.9894833782331863,
+   "sentence_acc": 0.8279,
+   "char_acc": 0.997170471843618,
+   "words_needing_diacritics": 101015,
+   "acc_on_words_needing_diacritics": 0.9851606197099441,
+   "baseline_word_acc_without_model": 0.46535654364636203,
+   "errors_per_1000_words": 10.516621766813628,
+   "sentences_by_error_count": {
+    "0": 8279,
+    "1": 1486,
+    "2": 211,
+    "3": 20,
+    "4+": 4
+   },
+   "error_kinds": {
+    "špatná varianta": 1018,
+    "diakritika navíc": 488,
+    "chybí diakritika": 481
+   },
+   "error_word_type": {
+    "běžné slovo": 1837,
+    "vlastní jméno (velké písmeno uvnitř věty)": 150
+   },
+   "top_errors": [
+    [
+     "krize → kříže",
+     35
+    ],
+    [
+     "podporuji → podporují",
+     34
+    ],
+    [
+     "považuji → považují",
+     28
+    ],
+    [
+     "pomoci → pomocí",
+     26
+    ],
+    [
+     "Podporuji → Podporují",
+     21
+    ],
+    [
+     "jejích → jejich",
+     20
+    ],
+    [
+     "přesvědčena → přesvědčená",
+     19
+    ],
+    [
+     "naši → naší",
+     18
+    ],
+    [
+     "společností → společnosti",
+     16
+    ],
+    [
+     "trhů → trhu",
+     15
+    ],
+    [
+     "podniků → podniku",
+     13
+    ],
+    [
+     "krizi → kříži",
+     12
+    ],
+    [
+     "systémů → systému",
+     12
+    ],
+    [
+     "jí → ji",
+     11
+    ],
+    [
+     "globalizaci → globalizací",
+     10
+    ],
+    [
+     "programů → programu",
+     10
+    ],
+    [
+     "návrhů → návrhu",
+     10
+    ],
+    [
+     "správné → správně",
+     10
+    ],
+    [
+     "problému → problémů",
+     10
+    ],
+    [
+     "Rada → Ráda",
+     10
+    ],
+    [
+     "krizí → kříží",
+     9
+    ],
+    [
+     "Rada → Řada",
+     9
+    ],
+    [
+     "fondů → fondu",
+     9
+    ],
+    [
+     "činností → činnosti",
+     9
+    ],
+    [
+     "víz → viz",
+     9
+    ],
+    [
+     "jíž → již",
+     8
+    ],
+    [
+     "práci → prací",
+     8
+    ],
+    [
+     "příležitostí → příležitosti",
+     8
+    ],
+    [
+     "společné → společně",
+     8
+    ],
+    [
+     "Radu → Řádu",
+     8
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Proto musí strategie zaměstnanosti podporovat také aktivní sociální začlenění s cílem bojovat proti chudobě a proti sociálnímu vyloučení, a to tak, že zabezpečí důstojný příjem a kvalitní služby spolu s aktivní politikou pomoci při hledání zaměstnání a odbornou přípravou.",
+     "hyp": "Proto musí strategie zaměstnanosti podporovat také aktivní sociální začlenění s cílem bojovat proti chudobě a proti sociálnímu vyloučení, a to tak, že zabezpečí důstojný příjem a kvalitní služby spolu s aktivní politikou pomocí při hledání zaměstnání a odbornou přípravou."
+    },
+    {
+     "ref": "Musíme si také uvědomit, že žijeme v nové době plné nesnadných otázek a že je naší povinností je vyřešit.",
+     "hyp": "Musíme si také uvědomit, že žijeme v nové době plně nesnadných otázek a že je naší povinností je vyřešit."
+    },
+    {
+     "ref": "Hlasoval jsem pro přijetí zprávy o směrnici Evropského parlamentu a Rady, pokud jde o závazky některých forem společností v oblasti zveřejňování a překladů, jejímž cílem je omezit nadměrnou administrativní zátěž některých forem společností.",
+     "hyp": "Hlasoval jsem pro přijetí zprávy o směrnici Evropského parlamentu a Rady, pokud jde o závazky některých forem společnosti v oblasti zveřejňování a překladu, jejímž cílem je omezit nadměrnou administrativní zátěž některých forem společnosti."
+    },
+    {
+     "ref": "Vítám baronku Ashtonovou a prohlašuji schůzi za zahájenou.",
+     "hyp": "Vítám baronku Ashtonovou a prohlašují schůzi za zahájenou."
+    },
+    {
+     "ref": "To je důvod, proč jsem hlasoval pro zprávu, neboť velmi podporuji opatření na zjednodušení a modernizaci postupů.",
+     "hyp": "To je důvod, proč jsem hlasoval pro zprávu, neboť velmi podporují opatření na zjednodušení a modernizaci postupu."
+    },
+    {
+     "ref": "Nicméně co se týká spotřebních daní, politický obsah by se neměl zastavit u technických otázek, jak zde již zmínil můj kolega Manuel António dos Santos.",
+     "hyp": "Nicméně co se týká spotřebních daní, politický obsah by se neměl zastavit u technických otázek, jak zde již zmínil můj kolega Manuel Antonio dos Santos."
+    },
+    {
+     "ref": "Za druhé, tento plán musí být plánem evropským, který nerozděluje Evropu na dvě části - a nezabředávejme do dvourychlostní Evropy - a sleduje se stejnou intenzitou dva cíle: rozpočtovou kázeň - nakolik je to nezbytné - a hospodářský růst, který nás má vyvést z krize, ve které se nacházíme.",
+     "hyp": "Za druhé, tento plán musí být plánem evropským, který nerozděluje Evropu na dvě části - a nezabředávejme do dvourychlostní Evropy - a sleduje se stejnou intenzitou dva cíle: rozpočtovou kázeň - nakolik je to nezbytné - a hospodářský růst, který nás má vyvést z kříže, ve které se nacházíme."
+    },
+    {
+     "ref": "Romové a Sintové musí být pomstěni a holocaust uznán jako zločin proti lidskosti, aby se zajistilo, že se již nikdy nebude moci opakovat.",
+     "hyp": "Romové a Sintové musí být pomstění a holocaust uznán jako zločin proti lidskosti, aby se zajistilo, že se již nikdy nebude moci opakovat."
+    },
+    {
+     "ref": "Rozhovory mají také zásadní význam pro obnovení financování země, jíž bylo pozastaveno více než 600 milionů EUR z rozvojové pomoci EU.",
+     "hyp": "Rozhovory mají také zásadní význam pro obnovení financování země, již bylo pozastaveno více než 600 milionů EUR z rozvojové pomoci EU."
+    },
+    {
+     "ref": "Proto je program MEDIA Mundus dobrou platformou pro navazování kontaktů s filmaři a distributory ve třetích zemích a pro výměnu znalostí a informací týkajících se filmu.",
+     "hyp": "Proto je program MEDIA Mundus dobrou platformou pro navazování kontaktů s filmaři a distributory ve třetích zemích a pro výměnu znalostí a informací týkajících se filmů."
+    },
+    {
+     "ref": "Snižování úrovně důchodů pod životní minimum, ke kterému v některých členských státech došlo, je nehumánní a je třeba se mu vyhnout.",
+     "hyp": "Snižování úrovně důchodu pod životní minimum, ke kterému v některých členských státech došlo, je nehumánní a je třeba se mu vyhnout."
+    },
+    {
+     "ref": "Usnesení konstatuje, že se uvedená výstavba potýká se zásadními problémy s dodržením standardů jaderné bezpečnosti a se splněním příslušných povinností v souladu s mezinárodními úmluvami.",
+     "hyp": "Usnesení konstatuje, že se uvedená výstavba potýká se zásadními problémy s dodržením standardu jaderné bezpečnosti a se splněním příslušných povinností v souladu s mezinárodními úmluvami."
+    },
+    {
+     "ref": "Právě jsem chtěla říci, že je těžké dostat informace v litevštině, protože já tu zastupuji Litvu.",
+     "hyp": "Právě jsem chtěla říci, že je těžké dostat informace v litevštině, protože já tu zastupují Litvu."
+    },
+    {
+     "ref": "Hlasovala jsem pro zprávu paní Ferreiraové, protože jsem pevně přesvědčena, že pomůže překonat těžké ekonomické období, jímž Evropa prochází následkem neoliberálních politik posledních 10 let.",
+     "hyp": "Hlasovala jsem pro zprávu paní Ferreiraové, protože jsem pevně přesvědčená, že pomůže překonat těžké ekonomické období, jímž Evropa prochází následkem neoliberálních politik posledních 10 let."
+    },
+    {
+     "ref": "Zřeknutím se úvěrů ve výši 600 milionů eur dostupných k financování projektu ITER na pozadí krize, kdy panuje nedostatek evropských veřejných peněz, projevili Socialisté svou nezodpovědnost a nedůslednost, a ohrožují tak strategický projekt, který přispívá k vytváření pracovních míst.",
+     "hyp": "Zřeknutím se úvěru ve výši 600 milionů eur dostupných k financování projektu ITER na pozadí krize, kdy panuje nedostatek evropských veřejných peněz, projevili Socialisté svou nezodpovědnost a nedůslednost, a ohrožují tak strategický projekt, který přispívá k vytváření pracovních míst."
+    }
+   ],
+   "wall_s": 76.7,
+   "ms_per_sentence": 7.56
+  },
+  "bilstm/pravo": {
+   "sentences": 10000,
+   "words": 190319,
+   "word_errors": 3079,
+   "word_acc": 0.983821899022168,
+   "sentence_acc": 0.7617,
+   "char_acc": 0.9959399585773291,
+   "words_needing_diacritics": 104970,
+   "acc_on_words_needing_diacritics": 0.9764789939982852,
+   "baseline_word_acc_without_model": 0.4484523352896978,
+   "errors_per_1000_words": 16.178100977831956,
+   "sentences_by_error_count": {
+    "0": 7617,
+    "1": 1864,
+    "2": 411,
+    "3": 82,
+    "4+": 26
+   },
+   "error_kinds": {
+    "špatná varianta": 1545,
+    "chybí diakritika": 924,
+    "diakritika navíc": 610
+   },
+   "error_word_type": {
+    "běžné slovo": 2790,
+    "vlastní jméno (velké písmeno uvnitř věty)": 289
+   },
+   "top_errors": [
+    [
+     "Úř → Ur",
+     83
+    ],
+    [
+     "věst → vést",
+     83
+    ],
+    [
+     "bodu → bodů",
+     56
+    ],
+    [
+     "celní → čelní",
+     46
+    ],
+    [
+     "stanovená → stanovena",
+     31
+    ],
+    [
+     "OŠ → OS",
+     25
+    ],
+    [
+     "Komisí → Komisi",
+     24
+    ],
+    [
+     "činností → činnosti",
+     24
+    ],
+    [
+     "postupů → postupu",
+     23
+    ],
+    [
+     "uvedená → uvedena",
+     23
+    ],
+    [
+     "článku → článků",
+     22
+    ],
+    [
+     "podniků → podniku",
+     22
+    ],
+    [
+     "výrobku → výrobků",
+     21
+    ],
+    [
+     "dovozů → dovozu",
+     21
+    ],
+    [
+     "článků → článku",
+     20
+    ],
+    [
+     "Rada → Řada",
+     19
+    ],
+    [
+     "žádostí → žádosti",
+     19
+    ],
+    [
+     "programů → programu",
+     18
+    ],
+    [
+     "jejích → jejich",
+     17
+    ],
+    [
+     "společností → společnosti",
+     16
+    ],
+    [
+     "č → c",
+     16
+    ],
+    [
+     "systémů → systému",
+     15
+    ],
+    [
+     "odpadů → odpadu",
+     15
+    ],
+    [
+     "Komisi → Komisí",
+     14
+    ],
+    [
+     "projektů → projektu",
+     14
+    ],
+    [
+     "pomoci → pomocí",
+     14
+    ],
+    [
+     "směrnicí → směrnici",
+     13
+    ],
+    [
+     "států → státu",
+     12
+    ],
+    [
+     "jí → ji",
+     12
+    ],
+    [
+     "celním → čelním",
+     12
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Společnosti Akzo Nobel Base Chemicals AB, Eka Chemicals AB a Akzo Nobel AB jsou společně a nerozdílně povinny zaplatit pokutu uloženou v písmenu a) prvního odstavce do výše 50,63 miliónu EUR.",
+     "hyp": "Společnosti Akzo Nobel Base Chemicals AB, Eka Chemicals AB a Akzo Nobel AB jsou společně a nerozdílně povinny zaplatit pokutu uloženou v písmenu a) prvního odstavce do výše 50,63 milionů EUR."
+    },
+    {
+     "ref": "Společnost ISAGRO SpA předložila dne 2. září 2005 orgánům Maďarska dokumentaci týkající se účinné látky valifenal s žádostí o její zařazení do přílohy I směrnice 91/414/EHS.",
+     "hyp": "Společnost ISAGRO SpA předložila dne 2. září 2005 orgánům Maďarská dokumentaci týkající se účinné látky valifenál s žádostí o její zařazení do přílohy I směrnice 91/414/EHS."
+    },
+    {
+     "ref": "Pro případ rozdílných vědeckých stanovisek vědeckých orgánů by měly být zavedeny postupy, které umožní sporné otázky vyřešit nebo poskytnout těm, kteří se zabývají řízením rizika, srozumitelnou vědeckou informaci, z níž mohou vycházet.",
+     "hyp": "Pro případ rozdílných vědeckých stanovisek vědeckých orgánů by měly být zavedeny postupy, které umožní sporné otázky vyřešit nebo poskytnout těm, kteří se zabývají řízením rizika, srozumitelnou vědeckou informací, z níž mohou vycházet."
+    },
+    {
+     "ref": "(51) V tomto ohledu výrobní odvětí Společenství uvedlo, že následná úprava je nezbytná pouze pro omezený počet dovážených typů výrobku, tj. produkt z reaktoru ve tvaru kuliček.",
+     "hyp": "(51) V tomto ohledu výrobní odvětí Společenství uvedlo, že následná úprava je nezbytná pouze pro omezený počet dovážených typů výrobků, tj. produkt z reaktoru ve tvaru kuliček."
+    },
+    {
+     "ref": "V případě potkávacího světlometu je svíticí plocha omezena přivrácenou stopou světelného rozhraní na rozptylovém skle.",
+     "hyp": "V případě potkávacího světlometu je svítící plocha omezena přivrácenou stopou světelného rozhraní na rozptylovém skle."
+    },
+    {
+     "ref": "Budou se používat ke kontrole provádění a účinků.",
+     "hyp": "Budou se používat ke kontrole provádění a účinku."
+    },
+    {
+     "ref": "Tyto odhady uvádějí velké rozpětí podílů na trhu.",
+     "hyp": "Tyto odhady uvádějí velké rozpětí podílu na trhu."
+    },
+    {
+     "ref": "Rada na rozdíl od Evropského parlamentu oslabuje požadavek minimální úrovně povinného pojistného krytí odpovědnosti v případě nehod.",
+     "hyp": "Řada na rozdíl od Evropského parlamentu oslabuje požadavek minimální úrovně povinného pojistného krytí odpovědnosti v případě nehod."
+    },
+    {
+     "ref": "Právě naopak, výrobci se neustále snažili přidávat do těstovin více vajíček, až dospěli k množství sedmi vajíček na jeden kilogram krupičky z pšenice tvrdé, což je z hlediska organoleptické rovnováhy optimální poměr, který jim umožňuje pokračovat v tradičním způsobu výroby vaječných těstovin.",
+     "hyp": "Právě naopak, výrobci se neustále snažili přidávat do těstovin více vajíček, až dospělí k množství sedmi vajíček na jeden kilogram krupičky z pšenice tvrdě, což je z hlediska organoleptické rovnováhy optimální poměr, který jim umožňuje pokračovat v tradičním způsobu výroby vaječných těstovin."
+    },
+    {
+     "ref": "Prostředky, které jsou uvolněny a převedeny uvnitř Společenství za účelem úhrady výdajů nebo uznány na základě tohoto článku, nepodléhají dalším omezujícím opatřením podle článku 2.",
+     "hyp": "Prostředky, které jsou uvolněny a převedeny uvnitř Společenství za účelem úhrady výdajů nebo uznaný na základě tohoto článku, nepodléhají dalším omezujícím opatřením podle článku 2."
+    },
+    {
+     "ref": "2.2.1.3 Z hlediska vyvážené a trvale udržitelné Evropy zdůrazňuje EHSV potřebu posílit aktivní a výkonnou síť \"zprostředkujících měst\", definovaných ani ne tak jejich demografickou velikostí jako jejich rolí prostředníka mezi venkovskými a městskými oblastmi v rámci své oblasti vlivu.",
+     "hyp": "2.2.1.3 Z hlediska vyvážené a trvale udržitelné Evropy zdůrazňuje EHSV potřebu posílit aktivní a výkonnou síť \"zprostředkujících měst\", definovaných ani ne tak jejich demografickou velikosti jako jejich roli prostředníka mezi venkovskými a městskými oblastmi v rámci své oblasti vlivu."
+    },
+    {
+     "ref": "Subjekt vydávající licence zašle Komisi faxem kopii osvědčení IMA 1 předloženého s každou žádostí o dovozní licenci, a to v den podání žádosti nejpozději do 18.00 hodin (bruselského času).",
+     "hyp": "Subjekt vydávající licence zašle Komisi faxem kopií osvědčení IMA 1 předloženého s každou žádostí o dovozní licenci, a to v den podání žádosti nejpozději do 18.00 hodin (bruselského času)."
+    },
+    {
+     "ref": "Zpráva výrobce o monitorování v provozu musí být založena na zkouškách motorů nebo vozidel v provozu při použití osvědčených příslušných zkušebních protokolů.",
+     "hyp": "Zpráva výrobce o monitorování v provozu musí být založena na zkouškách motoru nebo vozidel v provozu při použití osvědčených příslušných zkušebních protokolů."
+    },
+    {
+     "ref": "- a zda celková odpovědnost a pravomoci vedení v oblasti vyhovění celého subsystému v případě hlavního dodavatele jsou dostatečně a řádně definovány.",
+     "hyp": "- a zdá celková odpovědnost a pravomoci vedení v oblasti vyhovění celého subsystému v případě hlavního dodavatele jsou dostatečné a řádně definovány."
+    },
+    {
+     "ref": "Nový návrh nařízení vypracovaný Komisí, kterým se zřizuje finanční nástroj pro podporu demokracie a lidských práv, přijala Komise dne 26. června 2006 (KOM(2006)354).",
+     "hyp": "Nový návrh nařízení vypracovaný Komisi, kterým se zřizuje finanční nástroj pro podporu demokracie a lidských práv, přijala Komise dne 26. června 2006 (KOM(2006)354)."
+    }
+   ],
+   "wall_s": 80.5,
+   "ms_per_sentence": 7.92
+  },
+  "bilstm/prednasky": {
+   "sentences": 10000,
+   "words": 130560,
+   "word_errors": 1524,
+   "word_acc": 0.9883272058823529,
+   "sentence_acc": 0.866,
+   "char_acc": 0.9964621588102217,
+   "words_needing_diacritics": 63138,
+   "acc_on_words_needing_diacritics": 0.9815008394310875,
+   "baseline_word_acc_without_model": 0.51640625,
+   "errors_per_1000_words": 11.672794117647058,
+   "sentences_by_error_count": {
+    "0": 8660,
+    "1": 1186,
+    "2": 132,
+    "3": 15,
+    "4+": 7
+   },
+   "error_kinds": {
+    "špatná varianta": 811,
+    "chybí diakritika": 357,
+    "diakritika navíc": 356
+   },
+   "error_word_type": {
+    "běžné slovo": 1425,
+    "vlastní jméno (velké písmeno uvnitř věty)": 99
+   },
+   "top_errors": [
+    [
+     "jí → ji",
+     15
+    ],
+    [
+     "TED → TEĎ",
+     13
+    ],
+    [
+     "věcí → věci",
+     12
+    ],
+    [
+     "miliónů → milionů",
+     10
+    ],
+    [
+     "pomoci → pomocí",
+     10
+    ],
+    [
+     "ji → jí",
+     10
+    ],
+    [
+     "jím → jim",
+     9
+    ],
+    [
+     "mé → mě",
+     8
+    ],
+    [
+     "mne → mně",
+     8
+    ],
+    [
+     "známe → známé",
+     7
+    ],
+    [
+     "dětí → děti",
+     7
+    ],
+    [
+     "energií → energii",
+     7
+    ],
+    [
+     "špatné → špatně",
+     7
+    ],
+    [
+     "pracuji → pracují",
+     6
+    ],
+    [
+     "milionu → milionů",
+     6
+    ],
+    [
+     "dál → dal",
+     6
+    ],
+    [
+     "ni → ní",
+     6
+    ],
+    [
+     "prací → práci",
+     6
+    ],
+    [
+     "stejné → stejně",
+     6
+    ],
+    [
+     "naši → naší",
+     6
+    ],
+    [
+     "váš → vás",
+     5
+    ],
+    [
+     "milióny → miliony",
+     5
+    ],
+    [
+     "lidi → lidí",
+     5
+    ],
+    [
+     "špatně → špatné",
+     5
+    ],
+    [
+     "mysli → myslí",
+     5
+    ],
+    [
+     "věci → věcí",
+     5
+    ],
+    [
+     "náš → nás",
+     5
+    ],
+    [
+     "naší → naši",
+     4
+    ],
+    [
+     "trhů → trhu",
+     4
+    ],
+    [
+     "ze → že",
+     4
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Jak stárnou, hodně si uvědomují, že naše rodinné přesvědčení se týká zodpovědnosti, že jsme v neuvěřitelné situaci jen tím, že žijeme ve Spojených Státech a máme dobré vzdělání a máme povinnost něco vrátit tomuto světu.",
+     "hyp": "Jak stárnou, hodně si uvědomuji, že naše rodinné přesvědčení se týká zodpovědnosti, že jsme v neuvěřitelné situaci jen tím, že žijeme ve Spojených Státech a máme dobré vzdělání a máme povinnost něco vrátit tomuto světu."
+    },
+    {
+     "ref": "Ptala jsem experta na mozkovou smrt, Stephanie Mann, která byla natolik pošetilá, že odpověděla na mé emaily.",
+     "hyp": "Ptala jsem experta na mozkovou smrt, Stephanie Mann, která byla natolik pošetilá, že odpověděla na mě emaily."
+    },
+    {
+     "ref": "A ta nejvyhledávanější jsou ta jen sotva setřená.",
+     "hyp": "A ta nejvyhledávanější jsou ta jen sotva šetřena."
+    },
+    {
+     "ref": "Nemožné je pokoušet se propojit v tomhle světě, snažit se držet ostatních, když věci kolem vás vybuchují, vědět, že když mluvíte, nečekají jenom, než na ně přijde řada, ale opravdu vás slyší.",
+     "hyp": "Nemožné je pokoušet se propojit v tomhle světě, snažit se držet ostatních, když věci kolem vás vybuchují, vědět, že když mluvíte, nečekají jenom, než na ně přijde ráda, ale opravdu vás slyší."
+    },
+    {
+     "ref": "Moderní lékařství začalo v pozdním 19. století dosahovat zásadních úspěchů v boji proti nakažlivým chorobám, jimž podléhalo mnoho lidí.",
+     "hyp": "Moderní lékařství začalo v pozdním 19. století dosahovat zásadních úspěchů v boji proti nakažlivým chorobám, jímž podléhalo mnoho lidí."
+    },
+    {
+     "ref": "Ona ale také viděla rozdíl v potenciálu větrné energie na nedotčené hoře, a té, která byla těžbou snížena o více něž 600 metrů.",
+     "hyp": "Ona ale také viděla rozdíl v potenciálu větrné energie na nedotčené hoře, a té, která byla těžbou snížena o více než 600 metrů."
+    },
+    {
+     "ref": "Přátelé magnáti, myslím, že už nastal čas, abychom se znovu zavázali naší zemi, zavázali se novému druhu kapitalismu, který obsáhne více lidí a je efektivnější.",
+     "hyp": "Přátelé magnáti, myslím, že už nastal čas, abychom se znovu zavázali naši zemi, zavázali se novému druhu kapitalismu, který obsáhne více lidí a je efektivnější."
+    },
+    {
+     "ref": "Vypravěč: Číslo jedna, musí byt jednoduchá.",
+     "hyp": "Vypravěč: Číslo jedna, musí být jednoduchá."
+    },
+    {
+     "ref": "Třeba žralok z „Čelistí\" –- kdyby Spielbergův mechanický žralok Bruce fungoval, nebylo by to ani zdaleka tak děsivé; viděli byste příliš mnoho.",
+     "hyp": "Třeba žralok z „Čelisti\" –- kdyby Spielbergův mechanický žralok Bruce fungoval, nebylo by to ani zdaleka tak děsivé; viděli byste příliš mnoho."
+    },
+    {
+     "ref": "Tu noc spali všichni z její rodiny na gaučích a ona spala společně se svojí matkou, abychom my mohli mít postel.",
+     "hyp": "Tu noc spálí všichni z její rodiny na gaučích a ona spala společně se svojí matkou, abychom my mohli mít postel."
+    },
+    {
+     "ref": "Na příklad, jeden nástroj je SecureDrop, otevřený systém podávaní zpráv informátora, který byl původně vytvořen vynikající osobností Aaronem Swartzem. a teď je vyvíjen v neziskové organizaci, kde pracuji, Svoboda pro Tiskovou nadaci.",
+     "hyp": "Na příklad, jeden nástroj je SecureDrop, otevřený systém podávání zpráv informátora, který byl původně vytvořen vynikající osobnosti Aaronem Swartzem. a teď je vyvíjen v neziskové organizaci, kde pracují, Svoboda pro Tiskovou nadaci."
+    },
+    {
+     "ref": "Teď už víme, že správné nastavení trhů není jenom otázkou cenových motivů, ale také investic do správné infrastruktury a do správných a potřebných institucí, aby se vytvořily podmínky, které by umocnily sílu inovace trhů.",
+     "hyp": "Teď už víme, že správné nastavení trhu není jenom otázkou cenových motivů, ale také investic do správné infrastruktury a do správných a potřebných institucí, aby se vytvořily podmínky, které by umocnily sílu inovace trhu."
+    },
+    {
+     "ref": "V Salvádoru, velmi podobně, 66 procent.",
+     "hyp": "V Salvadoru, velmi podobné, 66 procent."
+    },
+    {
+     "ref": "A jsem rozčilená z toho, že falešné informace, podle mého názoru, způsobily zpoždění; zčásti to byl důvod, proč se dívky nevrátily dříve.",
+     "hyp": "A jsem rozčílená z toho, že falešné informace, podle mého názoru, způsobily zpoždění; zčásti to byl důvod, proč se dívky nevrátily dříve."
+    },
+    {
+     "ref": "(Potlesk) A chci, abychom si v tomto rozuměli, protože hluboce věřím, že kanceláře mají podporovat uvolněný, kavárensky upovídaný druh kontaktu – jako když se lidé sejdou dohromady a vesele si vyměňují myšlenky.",
+     "hyp": "(Potlesk) A chci, abychom si v tomto rozuměli, protože hluboce věřím, že kanceláře mají podporovat uvolněný, kavárenský upovídaný druh kontaktu – jako když se lidé sejdou dohromady a vesele si vyměňují myšlenky."
+    }
+   ],
+   "wall_s": 63.1,
+   "ms_per_sentence": 6.23
+  },
+  "transformer/zpravodajstvi": {
+   "sentences": 10000,
+   "words": 150174,
+   "word_errors": 2577,
+   "word_acc": 0.9828399057093771,
+   "sentence_acc": 0.7851,
+   "char_acc": 0.9950366359571143,
+   "words_needing_diacritics": 74347,
+   "acc_on_words_needing_diacritics": 0.9730856658641236,
+   "baseline_word_acc_without_model": 0.5049276172972685,
+   "errors_per_1000_words": 17.160094290622876,
+   "sentences_by_error_count": {
+    "0": 7851,
+    "1": 1799,
+    "2": 294,
+    "3": 40,
+    "4+": 16
+   },
+   "error_kinds": {
+    "špatná varianta": 1193,
+    "chybí diakritika": 808,
+    "diakritika navíc": 576
+   },
+   "error_word_type": {
+    "běžné slovo": 1997,
+    "vlastní jméno (velké písmeno uvnitř věty)": 580
+   },
+   "top_errors": [
+    [
+     "jí → ji",
+     38
+    ],
+    [
+     "sezony → sezóny",
+     29
+    ],
+    [
+     "milionu → milionů",
+     22
+    ],
+    [
+     "sezoně → sezóně",
+     20
+    ],
+    [
+     "sezonu → sezónu",
+     14
+    ],
+    [
+     "sezona → sezóna",
+     11
+    ],
+    [
+     "jejích → jejich",
+     9
+    ],
+    [
+     "řidiči → řídící",
+     9
+    ],
+    [
+     "ní → ni",
+     8
+    ],
+    [
+     "byť → být",
+     7
+    ],
+    [
+     "naší → naši",
+     7
+    ],
+    [
+     "dál → dal",
+     7
+    ],
+    [
+     "domu → domů",
+     7
+    ],
+    [
+     "Hamás → Hamas",
+     7
+    ],
+    [
+     "ji → jí",
+     7
+    ],
+    [
+     "jím → jim",
+     6
+    ],
+    [
+     "zkrátka → zkratka",
+     6
+    ],
+    [
+     "šancí → šanci",
+     6
+    ],
+    [
+     "zemi → zemí",
+     6
+    ],
+    [
+     "mé → mě",
+     6
+    ],
+    [
+     "náš → nás",
+     5
+    ],
+    [
+     "mne → mně",
+     5
+    ],
+    [
+     "té → tě",
+     5
+    ],
+    [
+     "lidi → lidí",
+     5
+    ],
+    [
+     "domácnosti → domácností",
+     5
+    ],
+    [
+     "dal → dál",
+     5
+    ],
+    [
+     "SŽ → SZ",
+     5
+    ],
+    [
+     "tří → tři",
+     5
+    ],
+    [
+     "dětí → děti",
+     5
+    ],
+    [
+     "míní → mini",
+     5
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Výbor ho sice podržel, mezi částí členů ale zavládla značná nespokojenost.",
+     "hyp": "Výbor ho sice podržel, mezi části členů ale zavládla značná nespokojenost."
+    },
+    {
+     "ref": "Letošní Den D berou jako předzvěst Slavností svobody v Plzni v příštím roce.",
+     "hyp": "Letošní Den D berou jako předzvěst Slavnosti svobody v Plzni v příštím roce."
+    },
+    {
+     "ref": "Připojená novela trestního řádu by měla mimo jiné zjednodušit přednes obžaloby i vyhlašování rozsudku, které bývají například u hospodářských trestných činů velmi obsáhlé.",
+     "hyp": "Připojena novela trestního řádu by měla mimo jiné zjednodušit přednes obžaloby i vyhlašování rozsudku, které bývají například u hospodářských trestných činů velmi obsáhlé."
+    },
+    {
+     "ref": "Od roku 2013 pravidelně přispívá také korejská firma Kos Wire Europe, loni institutu poukázala 1,2 milionu.",
+     "hyp": "Od roku 2013 pravidelně přispívá také korejská firma Kos Wire Europe, loni institutu poukázala 1,2 milionů."
+    },
+    {
+     "ref": "Proto lze klidně mávnout rukou nad nepříjemnou statistikou svědčící o tom, že i dnes obsazuje vrchní příčku v anketách na preferovaného lídra Izraele, maximálně se o ni střídavě dělí s Bennym Ganzem.",
+     "hyp": "Proto lze klidně mávnout rukou nad nepříjemnou statistikou svědčící o tom, že i dnes obsazuje vrchní příčku v anketách na preferovaného lídra Izraele, maximálně se o ní střídavě dělí s Bennym Ganzem."
+    },
+    {
+     "ref": "Při vládou avizovaném masivním rozvoji jaderné energetiky bude muset být nalezen mnohem větší neporušený horninový masiv, než se dosud plánovalo.",
+     "hyp": "Při vládou avizovaném masivním rozvoji jaderné energetiky bude muset být nalezen mnohem větší neporušený horninový masív, než se dosud plánovalo."
+    },
+    {
+     "ref": "Izrael navíc tvrdí, že UNRWA se v Gaze dostala pod vliv Hamásu, a například v jí spravovaných školách jsou žáci vedeni k nenávisti vůči Židům.",
+     "hyp": "Izrael navíc tvrdí, že UNRWA se v Gaze dostala pod vliv Hamásu, a například v ji spravovaných školách jsou žáci vedeni k nenávisti vůči Židům."
+    },
+    {
+     "ref": "Tamní obrana totiž sice kapitulovala hned čtrnáctkrát a ani v kolonce porážek se neskvěla nula, ovšem bilance jedné remízy a jedné prohry stačila týmu k tomu, aby svého soupeře o bod předstihl.",
+     "hyp": "Tamní obrana totiž sice kapitulovala hned čtrnáctkrát a ani v kolonce porážek se neskvělá nula, ovšem bilance jedné remízy a jedné prohry stačila týmu k tomu, aby svého soupeře o bod předstihl."
+    },
+    {
+     "ref": "K tomu si pak i občas rád zahraji videohry nebo deskové hry.",
+     "hyp": "K tomu si pak i občas rád zahrají videohry nebo deskové hry."
+    },
+    {
+     "ref": "Prozaička Simona Bohatá, autorka Klikaře Benyho nebo souboru povídek Zbabělí hrdinové, se zamyslela, jak pomoct hrdinům statečným.",
+     "hyp": "Prozaická Simona Bohatá, autorka Klikaře Benyho nebo souboru povídek Zbabělí hrdinové, se zamýšlela, jak pomoct hrdinům statečným."
+    },
+    {
+     "ref": "Nemáme na to dost peněz, vysvětlují.",
+     "hyp": "Nemáme na to dost peněz, vysvětluji."
+    },
+    {
+     "ref": "Důchodci si penzijní spoření bez státních bonusů mohou ponechat i z důvodu možnosti daňových odpočtů nebo příspěvků zaměstnavatele.",
+     "hyp": "Důchodci si penzijní spoření bez státních bonusů mohou ponechat i z důvodu možnosti daňových odpočtů nebo příspěvku zaměstnavatele."
+    },
+    {
+     "ref": "Čili to zase bude na nás dopadat zprostředkovaně přes ně.",
+     "hyp": "Čili to zase bude na nás dopadat zprostředkovaně přes ne."
+    },
+    {
+     "ref": "Policie prohledala i domy současného výkonného ředitele Rossoneri Giorgia Furloniho a bývalého šéfa Ivana Gazidise, který ve funkci působil v letech 2018 až 2022. Oba jsou podezřelí, že svazu zatajili důležité informace týkající se prodeje klubu.",
+     "hyp": "Policie prohledala i domy současného výkonného ředitele Rossoneri Giorgia Furloniho a bývalého šéfa Ivana Gazidise, který ve funkci působil v letech 2018 až 2022. Oba jsou podezřelí, ze svazu zatajili důležité informace týkající se prodeje klubu."
+    },
+    {
+     "ref": "Slavia odehrála první duel v novém roce, první po deseti dnech od zahájení přípravy na jarní část sezony.",
+     "hyp": "Slavia odehrála první duel v novém roce, první po deseti dnech od zahájení přípravy na jarní část sezóny."
+    }
+   ],
+   "wall_s": 76.1,
+   "ms_per_sentence": 7.51
+  },
+  "transformer/web": {
+   "sentences": 10000,
+   "words": 148568,
+   "word_errors": 3293,
+   "word_acc": 0.9778350654245868,
+   "sentence_acc": 0.7485,
+   "char_acc": 0.9936455325381879,
+   "words_needing_diacritics": 73453,
+   "acc_on_words_needing_diacritics": 0.9669040066437041,
+   "baseline_word_acc_without_model": 0.5055933983091917,
+   "errors_per_1000_words": 22.16493457541328,
+   "sentences_by_error_count": {
+    "0": 7485,
+    "1": 1957,
+    "2": 418,
+    "3": 104,
+    "4+": 36
+   },
+   "error_kinds": {
+    "špatná varianta": 1546,
+    "chybí diakritika": 885,
+    "diakritika navíc": 862
+   },
+   "error_word_type": {
+    "běžné slovo": 2856,
+    "vlastní jméno (velké písmeno uvnitř věty)": 437
+   },
+   "top_errors": [
+    [
+     "jí → ji",
+     18
+    ],
+    [
+     "náš → nás",
+     14
+    ],
+    [
+     "Váš → Vás",
+     12
+    ],
+    [
+     "byt → být",
+     12
+    ],
+    [
+     "váš → vás",
+     12
+    ],
+    [
+     "Louňová → Lounová",
+     10
+    ],
+    [
+     "cam → čám",
+     10
+    ],
+    [
+     "milionu → milionů",
+     9
+    ],
+    [
+     "mé → mě",
+     9
+    ],
+    [
+     "pujcka → půjčka",
+     9
+    ],
+    [
+     "dobré → dobře",
+     9
+    ],
+    [
+     "naši → naší",
+     9
+    ],
+    [
+     "dobře → dobré",
+     8
+    ],
+    [
+     "cum → čum",
+     8
+    ],
+    [
+     "rychlé → rychle",
+     8
+    ],
+    [
+     "Vaší → Vaši",
+     8
+    ],
+    [
+     "firstname → firstnáme",
+     8
+    ],
+    [
+     "skvěle → skvělé",
+     8
+    ],
+    [
+     "Světlá → Světla",
+     8
+    ],
+    [
+     "nově → nové",
+     8
+    ],
+    [
+     "druhem → druhém",
+     8
+    ],
+    [
+     "domu → domů",
+     8
+    ],
+    [
+     "nemovitosti → nemovitostí",
+     8
+    ],
+    [
+     "aplikaci → aplikací",
+     7
+    ],
+    [
+     "příjemně → příjemné",
+     7
+    ],
+    [
+     "poštovné → poštovně",
+     7
+    ],
+    [
+     "krásně → krásné",
+     7
+    ],
+    [
+     "rozhodně → rozhodne",
+     7
+    ],
+    [
+     "zkrátka → zkratka",
+     7
+    ],
+    [
+     "nemovitostí → nemovitosti",
+     7
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Vždy vyžadujte intuitivní a jednoduché ovládání hydromasážního systému, ale i vnitřní kompatibilitu jednotlivých komponent systému – například řešení odvodnění hydromasážního systému po vypuštění vany, aby v přívodních hadičkách nezůstávala voda a časem odsud nebyly vyplavovány usazené nečistoty.",
+     "hyp": "Vždy vyžadujte intuitivní a jednoduché ovládání hydromasážního systému, ale i vnitřní kompatibilitu jednotlivých komponent systému – například řešení odvodnění hydromasážního systému po vypuštění vany, aby v přívodních hadickách nezůstávala voda a časem odsud nebyly vyplavovány usazené nečistoty."
+    },
+    {
+     "ref": "Pořad Tlouštíci má klasické schéma „reality show“, které má hlavní cíl zaujmout a mít vysokou sledovanost.",
+     "hyp": "Pořád Tlouštíci má klasické schéma „reality show“, které má hlavní cíl zaujmout a mít vysokou sledovanost."
+    },
+    {
+     "ref": "Jako snadno ovladatelný kousek se ovšem bude dobře hodit pro pohodové krátké oblouky na upraveném sněhu.",
+     "hyp": "Jako snadno ovladatelný kousek se ovšem bude dobré hodit pro pohodové krátké oblouky na upraveném sněhu."
+    },
+    {
+     "ref": "Následovalo provedení Iluminací, slavného a charakteristického díla Benjamina Brittena.",
+     "hyp": "Následovalo provedení Iluminaci, slavného a charakteristického díla Benjamina Brittena."
+    },
+    {
+     "ref": "Já měl takový jiný, ze začátku celkem festovný a taky nepropustný, časem ale úplně jemný a savý materiál.",
+     "hyp": "Já měl takový jiný, ze začátku celkem festovny a taky nepropustný, časem ale úplně jemný a savý materiál."
+    },
+    {
+     "ref": "Barvy mohly být odstíny černé, pálené, plavé, bílé, sobolí, oranžové a červené.",
+     "hyp": "Barvy mohly být odstíny černé, pálené, plave, bílé, sobolí, oranžové a červené."
+    },
+    {
+     "ref": "Keš musíte pracně hledat, stejně jako některé prodejny s vizitkami.",
+     "hyp": "Kes musíte pracně hledat, stejně jako některé prodejny s vizitkami."
+    },
+    {
+     "ref": "Objevil se i nový problém – obezita dětí.",
+     "hyp": "Objevil se i nový problém – obezita děti."
+    },
+    {
+     "ref": "Těsný, nebo také Klausový důl, je jedno z nejkrásnějších údolí Krkonoš, a přitom je málo navštěvovaný.",
+     "hyp": "Těsný, nebo také Klausovy důl, je jedno z nejkrásnějších údolí Krkonoš, a přitom je málo navštěvovaný."
+    },
+    {
+     "ref": "Chtěl bych oné ženě poděkovat, že se dokázala veřejně svěřit se svým příběhem.",
+     "hyp": "Chtěl bych one ženě poděkovat, že se dokázala veřejně svěřit se svým příběhem."
+    },
+    {
+     "ref": "Nalezněte poptávky a veřejné zakázky ze zahraničí nebo ČR.",
+     "hyp": "Naleznete poptávky a veřejné zakázky ze zahraničí nebo ČR."
+    },
+    {
+     "ref": "Sluchátka disponují 6N měděným kabelem s izolací z čistého elastomeru a pozlaceným konektorem, což zaručuje výbornou vodivost s minimálním šumem kontaktů.",
+     "hyp": "Sluchátka disponují 6N měděným kabelem s izolací z čistého elastomeru a pozlaceným konektorem, což zaručuje výbornou vodivost s minimálním šumem kontaktu."
+    },
+    {
+     "ref": "Podle expertů se schopnosti učitelů a škol pracovat s nadanými dětmi velmi liší.",
+     "hyp": "Podle expertů se schopností učitelů a škol pracovat s nadanými dětmi velmi liší."
+    },
+    {
+     "ref": "Cílem bank při poskytování úvěrů je poskytnout úvěr takovým osobám, které budou včas a řádně svůj závazek splácet.",
+     "hyp": "Cílem bank při poskytování úvěru je poskytnout úvěr takovým osobám, které budou včas a řádně svůj závazek splácet."
+    },
+    {
+     "ref": "Další díly legendární série komiksů MySilentHorror vás zavede do ulic během potemnělé noci, kde pod lampou vyhlíží vnadná prostitutka své potenciální klienty - oběti.",
+     "hyp": "Další díly legendární série komiksu MySilentHorror vás zavede do ulic během potemnělé noci, kde pod lampou vyhlíží vnadná prostitutka své potenciální klienty - oběti."
+    }
+   ],
+   "wall_s": 75.5,
+   "ms_per_sentence": 7.46
+  },
+  "transformer/parlament": {
+   "sentences": 10000,
+   "words": 188939,
+   "word_errors": 2675,
+   "word_acc": 0.9858419913305353,
+   "sentence_acc": 0.7801,
+   "char_acc": 0.9962855372269619,
+   "words_needing_diacritics": 101015,
+   "acc_on_words_needing_diacritics": 0.9788348265109142,
+   "baseline_word_acc_without_model": 0.46535654364636203,
+   "errors_per_1000_words": 14.158008669464747,
+   "sentences_by_error_count": {
+    "0": 7801,
+    "1": 1797,
+    "2": 342,
+    "3": 49,
+    "4+": 11
+   },
+   "error_kinds": {
+    "špatná varianta": 1441,
+    "chybí diakritika": 697,
+    "diakritika navíc": 537
+   },
+   "error_word_type": {
+    "běžné slovo": 2461,
+    "vlastní jméno (velké písmeno uvnitř věty)": 214
+   },
+   "top_errors": [
+    [
+     "podporuji → podporují",
+     33
+    ],
+    [
+     "krize → kříže",
+     32
+    ],
+    [
+     "považuji → považují",
+     28
+    ],
+    [
+     "Rada → Ráda",
+     26
+    ],
+    [
+     "jejích → jejich",
+     24
+    ],
+    [
+     "Podporuji → Podporují",
+     21
+    ],
+    [
+     "přesvědčena → přesvědčená",
+     19
+    ],
+    [
+     "společností → společnosti",
+     18
+    ],
+    [
+     "pomoci → pomocí",
+     18
+    ],
+    [
+     "naši → naší",
+     18
+    ],
+    [
+     "podniků → podniku",
+     17
+    ],
+    [
+     "jasně → jasné",
+     15
+    ],
+    [
+     "jí → ji",
+     14
+    ],
+    [
+     "náš → nás",
+     14
+    ],
+    [
+     "Komisí → Komisi",
+     14
+    ],
+    [
+     "trhů → trhu",
+     14
+    ],
+    [
+     "účinně → účinné",
+     13
+    ],
+    [
+     "činností → činnosti",
+     12
+    ],
+    [
+     "společné → společně",
+     12
+    ],
+    [
+     "příležitostí → příležitosti",
+     12
+    ],
+    [
+     "našim → naším",
+     12
+    ],
+    [
+     "problému → problémů",
+     11
+    ],
+    [
+     "že → ze",
+     11
+    ],
+    [
+     "mne → mně",
+     11
+    ],
+    [
+     "systémů → systému",
+     11
+    ],
+    [
+     "skutečné → skutečně",
+     10
+    ],
+    [
+     "návrhů → návrhu",
+     10
+    ],
+    [
+     "prací → práci",
+     10
+    ],
+    [
+     "skutečně → skutečné",
+     10
+    ],
+    [
+     "energií → energii",
+     10
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Musíme si také uvědomit, že žijeme v nové době plné nesnadných otázek a že je naší povinností je vyřešit.",
+     "hyp": "Musíme si také uvědomit, že žijeme v nové době plně nesnadných otázek a že je naší povinností je vyřešit."
+    },
+    {
+     "ref": "Nyní chápu, že ve skutečnosti nebude dvoustranná dohoda mezi Irskem a Běloruskem uzavřena dříve než v květnu nebo červnu.",
+     "hyp": "Nyní chápu, že ve skutečnosti nebude dvoustranná dohoda mezi Irskem a Běloruskem uzavřená dříve než v květnu nebo červnu."
+    },
+    {
+     "ref": "Hlasoval jsem pro přijetí zprávy o směrnici Evropského parlamentu a Rady, pokud jde o závazky některých forem společností v oblasti zveřejňování a překladů, jejímž cílem je omezit nadměrnou administrativní zátěž některých forem společností.",
+     "hyp": "Hlasoval jsem pro přijetí zprávy o směrnici Evropského parlamentu a Rady, pokud jde o závazky některých forem společností v oblasti zveřejňování a překladu, jejímž cílem je omezit nadměrnou administrativní zátěž některých forem společnosti."
+    },
+    {
+     "ref": "Její význam se může jedině zvýšit a její kroky budou legitimnější a účinnější.",
+     "hyp": "Její význam se může jediné zvýšit a její kroky budou legitimnější a účinnější."
+    },
+    {
+     "ref": "Vítám baronku Ashtonovou a prohlašuji schůzi za zahájenou.",
+     "hyp": "Vítám baronku Ashtonovou a prohlašují schůzi za zahájenou."
+    },
+    {
+     "ref": "V souvislosti s potřebou masivního využití kompostů v zemědělství by bylo vhodné, aby Komise vyvinula tlak na odblokování rámcové směrnice o půdě v Evropské radě.",
+     "hyp": "V souvislosti s potřebou masivního využití kompostu v zemědělství by bylo vhodné, aby Komise vyvinula tlak na odblokování rámcové směrnice o půdě v Evropské radě."
+    },
+    {
+     "ref": "Začala bych tím, že uznávám, že otázka menšin má onu důležitost, kterou jí připisují poslanci.",
+     "hyp": "Začala bych tím, že uznávám, že otázka menšin má onu důležitost, kterou ji připisují poslanci."
+    },
+    {
+     "ref": "To je důvod, proč jsem hlasoval pro zprávu, neboť velmi podporuji opatření na zjednodušení a modernizaci postupů.",
+     "hyp": "To je důvod, proč jsem hlasoval pro zprávu, neboť velmi podporují opatření na zjednodušení a modernizaci postupu."
+    },
+    {
+     "ref": "Nicméně co se týká spotřebních daní, politický obsah by se neměl zastavit u technických otázek, jak zde již zmínil můj kolega Manuel António dos Santos.",
+     "hyp": "Nicméně co se týká spotřebních daní, politický obsah by se neměl zastavit u technických otázek, jak zde již zmínil můj kolega Manuel Antonio dos Santos."
+    },
+    {
+     "ref": "Za druhé, tento plán musí být plánem evropským, který nerozděluje Evropu na dvě části - a nezabředávejme do dvourychlostní Evropy - a sleduje se stejnou intenzitou dva cíle: rozpočtovou kázeň - nakolik je to nezbytné - a hospodářský růst, který nás má vyvést z krize, ve které se nacházíme.",
+     "hyp": "Za druhé, tento plán musí být plánem evropským, který nerozděluje Evropu na dvě části - a nezabredavejme do dvourychlostní Evropy - a sleduje se stejnou intenzitou dva cíle: rozpočtovou kázeň - nakolik je to nezbytné - a hospodářský růst, který nás má vyvést z kříže, ve které se nacházíme."
+    },
+    {
+     "ref": "Zopakuji to v pátek na moskevské schůzce s ruskou delegací.",
+     "hyp": "Zopakuji to v pátek na moskevské schůzce s ruskou delegaci."
+    },
+    {
+     "ref": "Romové a Sintové musí být pomstěni a holocaust uznán jako zločin proti lidskosti, aby se zajistilo, že se již nikdy nebude moci opakovat.",
+     "hyp": "Romové a Sintové musí být pomstění a holocaust uznán jako zločin proti lidskosti, aby se zajistilo, že se již nikdy nebude moci opakovat."
+    },
+    {
+     "ref": "Jen bych poznamenal, že předseda Komise jednoznačně uvedl, že i on se staví za oznámení, které poslala paní komisařka Kroesová a že má tedy schválení Komise jako celku.",
+     "hyp": "Jen bych poznamenal, že předseda Komise jednoznačně uvedl, že i on se staví za oznámení, které poslala paní komisarka Kroesová a že má tedy schválení Komise jako celku."
+    },
+    {
+     "ref": "Rozhovory mají také zásadní význam pro obnovení financování země, jíž bylo pozastaveno více než 600 milionů EUR z rozvojové pomoci EU.",
+     "hyp": "Rozhovory mají také zásadní význam pro obnovení financování země, již bylo pozastaveno více než 600 milionů EUR z rozvojové pomoci EU."
+    },
+    {
+     "ref": "Proto je program MEDIA Mundus dobrou platformou pro navazování kontaktů s filmaři a distributory ve třetích zemích a pro výměnu znalostí a informací týkajících se filmu.",
+     "hyp": "Proto je program MEDIA Mundus dobrou platformou pro navazování kontaktů s filmaři a distributory ve třetích zemích a pro výměnu znalostí a informací týkajících se filmů."
+    }
+   ],
+   "wall_s": 84.7,
+   "ms_per_sentence": 8.35
+  },
+  "transformer/pravo": {
+   "sentences": 10000,
+   "words": 190319,
+   "word_errors": 3759,
+   "word_acc": 0.9802489504463558,
+   "sentence_acc": 0.7153,
+   "char_acc": 0.9950902933192239,
+   "words_needing_diacritics": 104970,
+   "acc_on_words_needing_diacritics": 0.9703343812517862,
+   "baseline_word_acc_without_model": 0.4484523352896978,
+   "errors_per_1000_words": 19.751049553644144,
+   "sentences_by_error_count": {
+    "0": 7153,
+    "1": 2197,
+    "2": 484,
+    "3": 126,
+    "4+": 40
+   },
+   "error_kinds": {
+    "špatná varianta": 1945,
+    "chybí diakritika": 1169,
+    "diakritika navíc": 645
+   },
+   "error_word_type": {
+    "běžné slovo": 3459,
+    "vlastní jméno (velké písmeno uvnitř věty)": 300
+   },
+   "top_errors": [
+    [
+     "věst → vést",
+     83
+    ],
+    [
+     "Úř → Ur",
+     80
+    ],
+    [
+     "bodu → bodů",
+     57
+    ],
+    [
+     "Komisí → Komisi",
+     36
+    ],
+    [
+     "uvedená → uvedena",
+     36
+    ],
+    [
+     "celní → čelní",
+     31
+    ],
+    [
+     "stanovená → stanovena",
+     27
+    ],
+    [
+     "vzorků → vzorku",
+     26
+    ],
+    [
+     "článků → článku",
+     25
+    ],
+    [
+     "činností → činnosti",
+     25
+    ],
+    [
+     "OŠ → OS",
+     25
+    ],
+    [
+     "podniků → podniku",
+     24
+    ],
+    [
+     "Rada → Řada",
+     23
+    ],
+    [
+     "výrobku → výrobků",
+     22
+    ],
+    [
+     "dovozů → dovozu",
+     22
+    ],
+    [
+     "postupů → postupu",
+     21
+    ],
+    [
+     "žádostí → žádosti",
+     21
+    ],
+    [
+     "programů → programu",
+     20
+    ],
+    [
+     "systémů → systému",
+     19
+    ],
+    [
+     "pozměněná → pozměněna",
+     19
+    ],
+    [
+     "jejích → jejich",
+     18
+    ],
+    [
+     "společností → společnosti",
+     18
+    ],
+    [
+     "směrnicí → směrnici",
+     15
+    ],
+    [
+     "produktů → produktu",
+     15
+    ],
+    [
+     "jí → ji",
+     15
+    ],
+    [
+     "projektů → projektu",
+     14
+    ],
+    [
+     "orgánu → orgánů",
+     14
+    ],
+    [
+     "úplné → úplně",
+     13
+    ],
+    [
+     "uvedený → uvedeny",
+     13
+    ],
+    [
+     "nákladů → nákladu",
+     13
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Společnosti Akzo Nobel Base Chemicals AB, Eka Chemicals AB a Akzo Nobel AB jsou společně a nerozdílně povinny zaplatit pokutu uloženou v písmenu a) prvního odstavce do výše 50,63 miliónu EUR.",
+     "hyp": "Společnosti Akzo Nobel Base Chemicals AB, Eka Chemicals AB a Akzo Nobel AB jsou společně a nerozdílně povinný zaplatit pokutu uloženou v písmenu a) prvního odstavce do výše 50,63 milionu EUR."
+    },
+    {
+     "ref": "Společnost ISAGRO SpA předložila dne 2. září 2005 orgánům Maďarska dokumentaci týkající se účinné látky valifenal s žádostí o její zařazení do přílohy I směrnice 91/414/EHS.",
+     "hyp": "Společnost ISAGRO SpA předložila dne 2. září 2005 orgánům Maďarská dokumentaci týkající se účinné látky valifenal s žádostí o její zařazení do přílohy I směrnice 91/414/EHS."
+    },
+    {
+     "ref": "Pro případ rozdílných vědeckých stanovisek vědeckých orgánů by měly být zavedeny postupy, které umožní sporné otázky vyřešit nebo poskytnout těm, kteří se zabývají řízením rizika, srozumitelnou vědeckou informaci, z níž mohou vycházet.",
+     "hyp": "Pro případ rozdílných vědeckých stanovisek vědeckých orgánů by měly být zavedeny postupy, které umožní sporné otázky vyřešit nebo poskytnout těm, kteří se zabývají řízením rizika, srozumitelnou vědeckou informací, z níž mohou vycházet."
+    },
+    {
+     "ref": "(51) V tomto ohledu výrobní odvětí Společenství uvedlo, že následná úprava je nezbytná pouze pro omezený počet dovážených typů výrobku, tj. produkt z reaktoru ve tvaru kuliček.",
+     "hyp": "(51) V tomto ohledu výrobní odvětí Společenství uvedlo, že následná úprava je nezbytná pouze pro omezený počet dovážených typů výrobků, tj. produkt z reaktorů ve tvaru kuliček."
+    },
+    {
+     "ref": "2.7 Směrnice uděluje Komisi prováděcí pravomoci pro technické úpravy směrnice (\"komitologie\").",
+     "hyp": "2.7 Směrnice uděluje Komisi prováděcí pravomocí pro technické úpravy směrnice (\"komitologie\")."
+    },
+    {
+     "ref": "V případě potkávacího světlometu je svíticí plocha omezena přivrácenou stopou světelného rozhraní na rozptylovém skle.",
+     "hyp": "V případě potkávacího světlometu je svítící plocha omezena přivrácenou stopou světelného rozhraní na rozptylovém skle."
+    },
+    {
+     "ref": "Budou se používat ke kontrole provádění a účinků.",
+     "hyp": "Budou se používat ke kontrole provádění a účinku."
+    },
+    {
+     "ref": "Tyto odhady uvádějí velké rozpětí podílů na trhu.",
+     "hyp": "Tyto odhady uvádějí velké rozpětí podílu na trhu."
+    },
+    {
+     "ref": "Rada na rozdíl od Evropského parlamentu oslabuje požadavek minimální úrovně povinného pojistného krytí odpovědnosti v případě nehod.",
+     "hyp": "Řada na rozdíl od Evropského parlamentu oslabuje požadavek minimální úrovně povinného pojistného krytí odpovědnosti v případě nehod."
+    },
+    {
+     "ref": "U systému kompenzačních plateb by členské státy měly být vyzvány k tomu, aby vyvinuly systémy, které diferencují objektivně.",
+     "hyp": "U systémů kompenzačních plateb by členské státy měly být vyzvány k tomu, aby vyvinuly systémy, které diferencují objektivně."
+    },
+    {
+     "ref": "Právě naopak, výrobci se neustále snažili přidávat do těstovin více vajíček, až dospěli k množství sedmi vajíček na jeden kilogram krupičky z pšenice tvrdé, což je z hlediska organoleptické rovnováhy optimální poměr, který jim umožňuje pokračovat v tradičním způsobu výroby vaječných těstovin.",
+     "hyp": "Právě naopak, výrobci se neustále snažili přidávat do těstovin více vajíček, až dospěli k množství sedmi vajíček na jeden kilogram krupičky z pšenice tvrdě, což je z hlediska organoleptické rovnováhy optimální poměr, který jim umožňuje pokračovat v tradičním způsobu výroby vaječných těstovin."
+    },
+    {
+     "ref": "(6) Záznam \"Abdelghani Mzoudi (znám také jako (a) Abdelghani Mazwati, (b) Abdelghani Mazuti).",
+     "hyp": "(6) Záznam \"Abdelgháni Mzoudi (znám také jako (a) Abdelgháni Mazwati, (b) Abdelgháni Mazuti)."
+    },
+    {
+     "ref": "To musí být učiněno nejlepším využíváním možností nabízených stávajícími Smlouvami .",
+     "hyp": "To musí být učiněno nejlepším využíváním možnosti nabízených stávajícími Smlouvami ."
+    },
+    {
+     "ref": "2.2.1.3 Z hlediska vyvážené a trvale udržitelné Evropy zdůrazňuje EHSV potřebu posílit aktivní a výkonnou síť \"zprostředkujících měst\", definovaných ani ne tak jejich demografickou velikostí jako jejich rolí prostředníka mezi venkovskými a městskými oblastmi v rámci své oblasti vlivu.",
+     "hyp": "2.2.1.3 Z hlediska vyvážené a trvale udržitelné Evropy zdůrazňuje EHSV potřebu posílit aktivní a výkonnou síť \"zprostředkujících měst\", definovaných ani ne tak jejich demografickou velikosti jako jejich roli prostředníka mezi venkovskými a městskými oblastmi v rámci své oblasti vlivu."
+    },
+    {
+     "ref": "Subjekt vydávající licence zašle Komisi faxem kopii osvědčení IMA 1 předloženého s každou žádostí o dovozní licenci, a to v den podání žádosti nejpozději do 18.00 hodin (bruselského času).",
+     "hyp": "Subjekt vydávající licence zašle Komisi faxem kopií osvědčení IMA 1 předloženého s každou žádostí o dovozní licenci, a to v den podání žádosti nejpozději do 18.00 hodin (bruselského času)."
+    }
+   ],
+   "wall_s": 84.0,
+   "ms_per_sentence": 8.28
+  },
+  "transformer/prednasky": {
+   "sentences": 10000,
+   "words": 130560,
+   "word_errors": 1900,
+   "word_acc": 0.9854473039215687,
+   "sentence_acc": 0.8358,
+   "char_acc": 0.9955875662436353,
+   "words_needing_diacritics": 63138,
+   "acc_on_words_needing_diacritics": 0.9762900313598784,
+   "baseline_word_acc_without_model": 0.51640625,
+   "errors_per_1000_words": 14.552696078431373,
+   "sentences_by_error_count": {
+    "0": 8358,
+    "1": 1422,
+    "2": 187,
+    "3": 28,
+    "4+": 5
+   },
+   "error_kinds": {
+    "špatná varianta": 1002,
+    "chybí diakritika": 495,
+    "diakritika navíc": 403
+   },
+   "error_word_type": {
+    "běžné slovo": 1800,
+    "vlastní jméno (velké písmeno uvnitř věty)": 100
+   },
+   "top_errors": [
+    [
+     "věcí → věci",
+     23
+    ],
+    [
+     "mé → mě",
+     17
+    ],
+    [
+     "jí → ji",
+     15
+    ],
+    [
+     "dětí → děti",
+     13
+    ],
+    [
+     "miliónů → milionů",
+     12
+    ],
+    [
+     "náš → nás",
+     12
+    ],
+    [
+     "ji → jí",
+     11
+    ],
+    [
+     "milionu → milionů",
+     10
+    ],
+    [
+     "lidí → lidi",
+     10
+    ],
+    [
+     "prací → práci",
+     9
+    ],
+    [
+     "váš → vás",
+     9
+    ],
+    [
+     "stejné → stejně",
+     9
+    ],
+    [
+     "jím → jim",
+     9
+    ],
+    [
+     "mne → mně",
+     9
+    ],
+    [
+     "pomoci → pomocí",
+     8
+    ],
+    [
+     "energií → energii",
+     7
+    ],
+    [
+     "rychlé → rychle",
+     7
+    ],
+    [
+     "odpovědí → odpovědi",
+     7
+    ],
+    [
+     "pracuji → pracují",
+     6
+    ],
+    [
+     "že → ze",
+     6
+    ],
+    [
+     "špatně → špatné",
+     6
+    ],
+    [
+     "ni → ní",
+     6
+    ],
+    [
+     "tvar → tvář",
+     6
+    ],
+    [
+     "lidi → lidí",
+     6
+    ],
+    [
+     "naši → naší",
+     6
+    ],
+    [
+     "naší → naši",
+     5
+    ],
+    [
+     "dobré → dobře",
+     5
+    ],
+    [
+     "ze → že",
+     5
+    ],
+    [
+     "neuvěřitelně → neuvěřitelné",
+     5
+    ],
+    [
+     "milióny → miliony",
+     5
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Takže, když to trochu přibarvíme, aby to bylo přitažlivější, máme tu bílkovinu zvanou kinesin, tady jsou oranžové.",
+     "hyp": "Takže, když to trochu přibarvíme, aby to bylo přitažlivější, máme tu bílkovinu zvanou kinešin, tady jsou oranžové."
+    },
+    {
+     "ref": "Jak stárnou, hodně si uvědomují, že naše rodinné přesvědčení se týká zodpovědnosti, že jsme v neuvěřitelné situaci jen tím, že žijeme ve Spojených Státech a máme dobré vzdělání a máme povinnost něco vrátit tomuto světu.",
+     "hyp": "Jak stárnou, hodně si uvědomuji, že naše rodinné přesvědčení se týká zodpovědnosti, že jsme v neuvěřitelné situaci jen tím, že žijeme ve Spojených Státech a máme dobré vzdělání a máme povinnost něco vrátit tomuto světu."
+    },
+    {
+     "ref": "A obráceně, víme, že 6 milionů štíhlých lidí v USA je rezistentní na inzulín, a mimochodem, zdá se, že jsou dokonce mnohem více ohroženi těmito metabolickými chorobami, které jsem před chvilkou zmínil, než jejich obézní protějšky.",
+     "hyp": "A obráceně, víme, že 6 milionů štíhlých lidí v USA je rezistentní na inzulín, a mimochodem, zdá se, že jsou dokonce mnohem více ohroženi těmito metabolickými chorobami, které jsem před chvilkou zmínil, než jejich oběžní protějšky."
+    },
+    {
+     "ref": "Ptala jsem experta na mozkovou smrt, Stephanie Mann, která byla natolik pošetilá, že odpověděla na mé emaily.",
+     "hyp": "Ptala jsem experta na mozkovou smrt, Stephanie Mann, která byla natolik pošetilá, že odpověděla na mě emaily."
+    },
+    {
+     "ref": "A ta nejvyhledávanější jsou ta jen sotva setřená.",
+     "hyp": "A ta nejvyhledávanější jsou ta jen sotva šetřena."
+    },
+    {
+     "ref": "Ve skutečnosti, Jonáš a jeho nádor se od sebe odlišovali asi jako Vy a člověk sedící vedle Vás.",
+     "hyp": "Ve skutečnosti, Jonas a jeho nádor se od sebe odlišovali asi jako Vy a člověk sedící vedle Vás."
+    },
+    {
+     "ref": "Také jsme chtěli osvobodit vaše uši tak, aby zvuk ve skutečnosti procházel dovnitř skrz, veden přímo do kostí vaší lebky, což je zpočátku trochu zvláštní, ale zvyknete si na to.",
+     "hyp": "Také jsme chtěli osvobodit vaše uši tak, aby zvuk ve skutečnosti procházel dovnitř skrz, veden přímo do kosti vaší lebky, což je zpočátku trochu zvláštní, ale zvyknete si na to."
+    },
+    {
+     "ref": "Pokud má kresba méně, zdá se jednoduchá, ale je snadno pochopitelná.",
+     "hyp": "Pokud má kresba méně, zda se jednoduchá, ale je snadno pochopitelná."
+    },
+    {
+     "ref": "A na některých planetách se kyslík, který byl stvořen první generací hvězd sloučil s vodíkem a vznikla voda, kapalná voda na povrchu.",
+     "hyp": "A na některých planetách se kyslík, který byl stvořen první generaci hvězd sloučil s vodíkem a vznikla voda, kapalná voda na povrchu."
+    },
+    {
+     "ref": "Nemožné je pokoušet se propojit v tomhle světě, snažit se držet ostatních, když věci kolem vás vybuchují, vědět, že když mluvíte, nečekají jenom, než na ně přijde řada, ale opravdu vás slyší.",
+     "hyp": "Nemožné je pokoušet se propojit v tomhle světě, snažit se držet ostatních, když věci kolem vás vybuchují, vědět, že když mluvíte, nečekají jenom, než na ně přijde ráda, ale opravdu vás slyší."
+    },
+    {
+     "ref": "Podivuhodné na tom je, že kdyby ta čísla měla jiné hodnoty, vesmír, jak ho známe, by vůbec neexistoval.",
+     "hyp": "Podivuhodně na tom je, že kdyby ta čísla měla jiné hodnoty, vesmír, jak ho známe, by vůbec neexistoval."
+    },
+    {
+     "ref": "Moderní lékařství začalo v pozdním 19. století dosahovat zásadních úspěchů v boji proti nakažlivým chorobám, jimž podléhalo mnoho lidí.",
+     "hyp": "Moderní lékařství začalo v pozdním 19. století dosahovat zásadních úspěchů v boji proti nakažlivým chorobám, jímž podléhalo mnoho lidí."
+    },
+    {
+     "ref": "Ona ale také viděla rozdíl v potenciálu větrné energie na nedotčené hoře, a té, která byla těžbou snížena o více něž 600 metrů.",
+     "hyp": "Ona ale také viděla rozdíl v potenciálu větrné energie na nedotčené hoře, a té, která byla těžbou snížena o více než 600 metrů."
+    },
+    {
+     "ref": "Přátelé magnáti, myslím, že už nastal čas, abychom se znovu zavázali naší zemi, zavázali se novému druhu kapitalismu, který obsáhne více lidí a je efektivnější.",
+     "hyp": "Přátelé magnáti, myslím, že už nastal čas, abychom se znovu zavázali naši zemi, zavázali se novému druhu kapitalismu, který obsáhne více lidí a je efektivnější."
+    },
+    {
+     "ref": "A mimochodem je to stále největší nevyztužená betonová kopule, která byla kdy postavena.",
+     "hyp": "A mimochodem je to stále největší nevyztužena betonová kopule, která byla kdy postavena."
+    }
+   ],
+   "wall_s": 73.5,
+   "ms_per_sentence": 7.28
+  },
+  "dictionary/zpravodajstvi": {
+   "sentences": 10000,
+   "words": 150174,
+   "word_errors": 6568,
+   "word_acc": 0.9562640670155953,
+   "sentence_acc": 0.5461,
+   "char_acc": 0.9864029416518506,
+   "words_needing_diacritics": 74347,
+   "acc_on_words_needing_diacritics": 0.9289951174896095,
+   "baseline_word_acc_without_model": 0.5049276172972685,
+   "errors_per_1000_words": 43.735932984404755,
+   "sentences_by_error_count": {
+    "0": 5461,
+    "1": 3059,
+    "2": 1074,
+    "3": 300,
+    "4+": 106
+   },
+   "error_kinds": {
+    "chybí diakritika": 2881,
+    "špatná varianta": 2398,
+    "diakritika navíc": 1289
+   },
+   "error_word_type": {
+    "běžné slovo": 5534,
+    "vlastní jméno (velké písmeno uvnitř věty)": 1034
+   },
+   "top_errors": [
+    [
+     "ze → že",
+     230
+    ],
+    [
+     "jí → ji",
+     66
+    ],
+    [
+     "zda → zdá",
+     51
+    ],
+    [
+     "té → tě",
+     44
+    ],
+    [
+     "pomoci → pomocí",
+     34
+    ],
+    [
+     "dětí → děti",
+     34
+    ],
+    [
+     "zemí → zemi",
+     34
+    ],
+    [
+     "muže → může",
+     33
+    ],
+    [
+     "lidi → lidí",
+     33
+    ],
+    [
+     "milionu → milionů",
+     31
+    ],
+    [
+     "sezony → sezóny",
+     29
+    ],
+    [
+     "dobré → dobře",
+     27
+    ],
+    [
+     "domu → domů",
+     27
+    ],
+    [
+     "států → státu",
+     25
+    ],
+    [
+     "ně → ne",
+     23
+    ],
+    [
+     "řadu → řádu",
+     23
+    ],
+    [
+     "jasné → jasně",
+     23
+    ],
+    [
+     "Česka → Česká",
+     23
+    ],
+    [
+     "síti → sítí",
+     23
+    ],
+    [
+     "zápasu → zápasů",
+     23
+    ],
+    [
+     "tří → tři",
+     21
+    ],
+    [
+     "sezoně → sezóně",
+     21
+    ],
+    [
+     "jedná → jedna",
+     21
+    ],
+    [
+     "dal → dál",
+     21
+    ],
+    [
+     "akcí → akci",
+     19
+    ],
+    [
+     "náš → nás",
+     18
+    ],
+    [
+     "naši → naší",
+     18
+    ],
+    [
+     "řada → ráda",
+     17
+    ],
+    [
+     "čele → celé",
+     16
+    ],
+    [
+     "nim → ním",
+     16
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Výbor ho sice podržel, mezi částí členů ale zavládla značná nespokojenost.",
+     "hyp": "Výbor ho sice podržel, mezi části členů ale zavládla značná nespokojenost."
+    },
+    {
+     "ref": "Letošní Den D berou jako předzvěst Slavností svobody v Plzni v příštím roce.",
+     "hyp": "Letošní Den D berou jako předzvěst Slavnosti svobody v Plzni v příštím roce."
+    },
+    {
+     "ref": "\"V tašce bylo nalezeno i střelivo v podobě kuliček a také další krátká airsoftová zbraň - pistole,\" doplnila.",
+     "hyp": "\"V tašce bylo nalezeno i střelivo v podobě kuliček a také další krátká airsoftova zbraň - pistole,\" doplnila."
+    },
+    {
+     "ref": "Připojená novela trestního řádu by měla mimo jiné zjednodušit přednes obžaloby i vyhlašování rozsudku, které bývají například u hospodářských trestných činů velmi obsáhlé.",
+     "hyp": "Připojena novela trestního řádu by měla mimo jiné zjednodušit přednes obžaloby i vyhlašování rozsudku, které bývají například u hospodářských trestných činu velmi obsáhlé."
+    },
+    {
+     "ref": "On je Vodnář, ti mají velké vize, leccos vymyslí, ale nedodělají.",
+     "hyp": "On je Vodnář, ti mají velké vize, leccos vymyslí, ale nedodelaji."
+    },
+    {
+     "ref": "Nejoptimističtějším regionem je Praha, kde je index trhu práce 17 procent.",
+     "hyp": "Nejoptimistictejsim regionem je Praha, kde je index trhu práce 17 procent."
+    },
+    {
+     "ref": "V první řadě se poukazovalo na astronomicky předražené náklady na její vybudování.",
+     "hyp": "V první řadě se poukazovalo na astronomický předražené náklady na její vybudování."
+    },
+    {
+     "ref": "Oblé rohy dodávají interiéru na zajímavosti i eleganci.",
+     "hyp": "Oblé rohy dodávají interiéru na zajímavostí i eleganci."
+    },
+    {
+     "ref": "Od roku 2013 pravidelně přispívá také korejská firma Kos Wire Europe, loni institutu poukázala 1,2 milionu.",
+     "hyp": "Od roku 2013 pravidelně přispívá také korejská firma Koš Wire Europe, loni institutu poukázala 1,2 milionů."
+    },
+    {
+     "ref": "Košilové šaty jsou multifunkční zázrak.",
+     "hyp": "Kosilove šaty jsou multifunkční zázrak."
+    },
+    {
+     "ref": "Proto lze klidně mávnout rukou nad nepříjemnou statistikou svědčící o tom, že i dnes obsazuje vrchní příčku v anketách na preferovaného lídra Izraele, maximálně se o ni střídavě dělí s Bennym Ganzem.",
+     "hyp": "Proto lze klidně mávnout rukou nad nepříjemnou statistikou svědčící o tom, že i dnes obsazuje vrchní příčku v anketách na preferovaného lídra Izraele, maximálně se o ní střídavě dělí s Bennym Ganzem."
+    },
+    {
+     "ref": "Při vládou avizovaném masivním rozvoji jaderné energetiky bude muset být nalezen mnohem větší neporušený horninový masiv, než se dosud plánovalo.",
+     "hyp": "Při vládou avizovanem masivním rozvoji jaderné energetiky bude muset být nalezen mnohem větší neporušený horninový masiv, než se dosud plánovalo."
+    },
+    {
+     "ref": "A tak, jak se uplynulých devět měsíců vyvíjelo, s každou přelomovou epizodou zabíjení, bylo mnoho okamžiků, kdy si člověk říkal: Tohle je určitě už nepřijatelná hranice?",
+     "hyp": "A tak, jak se uplynulých devět měsíců vyvíjelo, s každou přelomovou epizodou zabíjení, bylo mnoho okamžiku, kdy si člověk říkal: Tohle je určitě už nepřijatelná hranice?"
+    },
+    {
+     "ref": "Izrael navíc tvrdí, že UNRWA se v Gaze dostala pod vliv Hamásu, a například v jí spravovaných školách jsou žáci vedeni k nenávisti vůči Židům.",
+     "hyp": "Izrael navíc tvrdí, že UNRWA se v Gaze dostala pod vliv Hamásu, a například v ji spravovaných školách jsou žáci vedení k nenávisti vůči Židům."
+    },
+    {
+     "ref": "Martin Kobza také upozorňuje na to, že pro tzv. systémové banky, tedy ty se zásadním vlivem na celou ekonomiku státu, platí přísnější regulace ze strany ČNB i ECB.",
+     "hyp": "Martin Kobza také upozorňuje na to, že pro tzv. systémové banky, tedy ty se zásadním vlivem na celou ekonomiku státu, platí přísnější regulace že strany ČNB i ECB."
+    }
+   ],
+   "wall_s": 0.9,
+   "ms_per_sentence": 0.03
+  },
+  "dictionary/web": {
+   "sentences": 10000,
+   "words": 148568,
+   "word_errors": 7398,
+   "word_acc": 0.9502046201066179,
+   "sentence_acc": 0.5192,
+   "char_acc": 0.9846076585059635,
+   "words_needing_diacritics": 73453,
+   "acc_on_words_needing_diacritics": 0.9185601677263012,
+   "baseline_word_acc_without_model": 0.5055933983091917,
+   "errors_per_1000_words": 49.795379893382155,
+   "sentences_by_error_count": {
+    "0": 5192,
+    "1": 3058,
+    "2": 1182,
+    "3": 404,
+    "4+": 164
+   },
+   "error_kinds": {
+    "chybí diakritika": 3266,
+    "špatná varianta": 2716,
+    "diakritika navíc": 1416
+   },
+   "error_word_type": {
+    "běžné slovo": 6668,
+    "vlastní jméno (velké písmeno uvnitř věty)": 730
+   },
+   "top_errors": [
+    [
+     "ze → že",
+     173
+    ],
+    [
+     "nemovitosti → nemovitostí",
+     41
+    ],
+    [
+     "dětí → děti",
+     40
+    ],
+    [
+     "jí → ji",
+     40
+    ],
+    [
+     "dobré → dobře",
+     35
+    ],
+    [
+     "zda → zdá",
+     32
+    ],
+    [
+     "naši → naší",
+     29
+    ],
+    [
+     "rozhodně → rozhodne",
+     29
+    ],
+    [
+     "náš → nás",
+     29
+    ],
+    [
+     "domu → domů",
+     28
+    ],
+    [
+     "pomoci → pomocí",
+     25
+    ],
+    [
+     "Váš → Vás",
+     25
+    ],
+    [
+     "váš → vás",
+     25
+    ],
+    [
+     "té → tě",
+     24
+    ],
+    [
+     "lidi → lidí",
+     23
+    ],
+    [
+     "muže → může",
+     23
+    ],
+    [
+     "produktu → produktů",
+     23
+    ],
+    [
+     "jedná → jedna",
+     22
+    ],
+    [
+     "skvěle → skvělé",
+     21
+    ],
+    [
+     "Jedná → Jedna",
+     21
+    ],
+    [
+     "řadu → řádu",
+     20
+    ],
+    [
+     "možností → možnosti",
+     20
+    ],
+    [
+     "nově → nové",
+     20
+    ],
+    [
+     "aplikaci → aplikací",
+     19
+    ],
+    [
+     "řada → ráda",
+     19
+    ],
+    [
+     "dat → dát",
+     18
+    ],
+    [
+     "společností → společnosti",
+     17
+    ],
+    [
+     "zemí → zemi",
+     17
+    ],
+    [
+     "jasné → jasně",
+     17
+    ],
+    [
+     "plné → plně",
+     17
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Vždy vyžadujte intuitivní a jednoduché ovládání hydromasážního systému, ale i vnitřní kompatibilitu jednotlivých komponent systému – například řešení odvodnění hydromasážního systému po vypuštění vany, aby v přívodních hadičkách nezůstávala voda a časem odsud nebyly vyplavovány usazené nečistoty.",
+     "hyp": "Vždy vyzadujte intuitivní a jednoduché ovládání hydromasazniho systému, ale i vnitřní kompatibilitu jednotlivých komponent systému – například řešení odvodnění hydromasazniho systému po vypuštění vany, aby v přívodních hadickach nezůstávala voda a časem odsud nebyly vyplavovány usazené nečistoty."
+    },
+    {
+     "ref": "Obsahuje kousky klikvy a jahod a je máčená v lahodné polevě.",
+     "hyp": "Obsahuje kousky klikvy a jahod a je macena v lahodné polevě."
+    },
+    {
+     "ref": "Pořad Tlouštíci má klasické schéma „reality show“, které má hlavní cíl zaujmout a mít vysokou sledovanost.",
+     "hyp": "Pořád Tlouštíci má klasické schéma „reality show“, které má hlavní cíl zaujmout a mít vysokou sledovanost."
+    },
+    {
+     "ref": "Jednoduše jej totiž uchytíte na paži.",
+     "hyp": "Jednoduše jej totiž uchytite na paži."
+    },
+    {
+     "ref": "Naproti tomu v Králíkách, Žamberku, nebo Vysokém Mýtě zůstala cena stejná, tedy 500 korun na obyvatele a rok.",
+     "hyp": "Naproti tomu v Králíkách, Žamberku, nebo Vysokém Mýtě zůstala cena stejná, tedy 500 korun na obyvatelé a rok."
+    },
+    {
+     "ref": "Musíte si být vědomi toho, že rozhodujícím faktorem při prodeji je především dojem a ne jen cena.",
+     "hyp": "Musíte si být vědomí toho, že rozhodujícím faktorem při prodeji je především dojem a ne jen cena."
+    },
+    {
+     "ref": "Já měl takový jiný, ze začátku celkem festovný a taky nepropustný, časem ale úplně jemný a savý materiál.",
+     "hyp": "Já měl takový jiný, že začátku celkem festovny a taky nepropustný, časem ale úplně jemný a sávy materiál."
+    },
+    {
+     "ref": "Barvy mohly být odstíny černé, pálené, plavé, bílé, sobolí, oranžové a červené.",
+     "hyp": "Barvy mohly být odstíny černé, pálené, plave, bílé, sobolí, oranžové a červené."
+    },
+    {
+     "ref": "Keš musíte pracně hledat, stejně jako některé prodejny s vizitkami.",
+     "hyp": "Kes musíte pracně hledat, stejně jako některé prodejny s vizitkami."
+    },
+    {
+     "ref": "Objevil se i nový problém – obezita dětí.",
+     "hyp": "Objevil se i nový problém – obezita děti."
+    },
+    {
+     "ref": "Získejte nejschvalovanější půjčku do 10 minut 500 až 4500 Kč. Půjčky Plzeň.",
+     "hyp": "Získejte nejschvalovanejsi půjčku do 10 minut 500 až 4500 Kč. Půjčky Plzeň."
+    },
+    {
+     "ref": "Typ vlasů: Šampon je vhodný pro vlasy s citlivou pokožkou hlavy.",
+     "hyp": "Typ vlasů: Šampón je vhodný pro vlasy s citlivou pokožkou hlavy."
+    },
+    {
+     "ref": "Těsný, nebo také Klausový důl, je jedno z nejkrásnějších údolí Krkonoš, a přitom je málo navštěvovaný.",
+     "hyp": "Těsný, nebo také Klausovy důl, je jedno z nejkrásnějších údolí Krkonoš, a přitom je málo navštěvovány."
+    },
+    {
+     "ref": "Chtěl bych oné ženě poděkovat, že se dokázala veřejně svěřit se svým příběhem.",
+     "hyp": "Chtěl bych one ženě poděkovat, že se dokázala veřejné svěřit se svým příběhem."
+    },
+    {
+     "ref": "Nalezněte poptávky a veřejné zakázky ze zahraničí nebo ČR.",
+     "hyp": "Naleznete poptávky a veřejné zakázky že zahraničí nebo ČR."
+    }
+   ],
+   "wall_s": 0.8,
+   "ms_per_sentence": 0.02
+  },
+  "dictionary/parlament": {
+   "sentences": 10000,
+   "words": 188939,
+   "word_errors": 8073,
+   "word_acc": 0.9572719237425836,
+   "sentence_acc": 0.4787,
+   "char_acc": 0.9880244714589731,
+   "words_needing_diacritics": 101015,
+   "acc_on_words_needing_diacritics": 0.9349007573132703,
+   "baseline_word_acc_without_model": 0.46535654364636203,
+   "errors_per_1000_words": 42.72807625741641,
+   "sentences_by_error_count": {
+    "0": 4787,
+    "1": 3224,
+    "2": 1356,
+    "3": 449,
+    "4+": 184
+   },
+   "error_kinds": {
+    "špatná varianta": 3789,
+    "chybí diakritika": 2787,
+    "diakritika navíc": 1497
+   },
+   "error_word_type": {
+    "běžné slovo": 7508,
+    "vlastní jméno (velké písmeno uvnitř věty)": 565
+   },
+   "top_errors": [
+    [
+     "ze → že",
+     237
+    ],
+    [
+     "států → státu",
+     229
+    ],
+    [
+     "zemí → zemi",
+     170
+    ],
+    [
+     "krize → kříže",
+     139
+    ],
+    [
+     "Rada → Ráda",
+     120
+    ],
+    [
+     "zda → zdá",
+     119
+    ],
+    [
+     "pomoci → pomocí",
+     92
+    ],
+    [
+     "naši → naší",
+     79
+    ],
+    [
+     "společné → společně",
+     74
+    ],
+    [
+     "podniků → podniku",
+     65
+    ],
+    [
+     "jasné → jasně",
+     60
+    ],
+    [
+     "dobré → dobře",
+     57
+    ],
+    [
+     "jedná → jedna",
+     54
+    ],
+    [
+     "společností → společnosti",
+     51
+    ],
+    [
+     "problému → problémů",
+     50
+    ],
+    [
+     "lidi → lidí",
+     46
+    ],
+    [
+     "unií → unii",
+     45
+    ],
+    [
+     "návrhů → návrhu",
+     44
+    ],
+    [
+     "správné → správně",
+     43
+    ],
+    [
+     "oblastí → oblasti",
+     42
+    ],
+    [
+     "ně → ne",
+     41
+    ],
+    [
+     "náš → nás",
+     39
+    ],
+    [
+     "Radě → Řadě",
+     38
+    ],
+    [
+     "dětí → děti",
+     37
+    ],
+    [
+     "určité → určitě",
+     37
+    ],
+    [
+     "mé → mě",
+     36
+    ],
+    [
+     "věcí → věci",
+     36
+    ],
+    [
+     "zřejmé → zřejmě",
+     36
+    ],
+    [
+     "podporuji → podporují",
+     35
+    ],
+    [
+     "účinnosti → účinností",
+     35
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Rád bych vám však upřímně řekl, že se neuzavírají žádné skryté dohody a nepřipravují žádné skryté plány.",
+     "hyp": "Rád bych vám však upřímně řekl, že se neuzavírají žádné skryté dohody a nepripravuji žádné skryté plány."
+    },
+    {
+     "ref": "Proto musí strategie zaměstnanosti podporovat také aktivní sociální začlenění s cílem bojovat proti chudobě a proti sociálnímu vyloučení, a to tak, že zabezpečí důstojný příjem a kvalitní služby spolu s aktivní politikou pomoci při hledání zaměstnání a odbornou přípravou.",
+     "hyp": "Proto musí strategie zaměstnanosti podporovat také aktivní sociální začlenění s cílem bojovat proti chudobě a proti sociálnímu vyloučení, a to tak, že zabezpečí důstojný příjem a kvalitní služby spolu s aktivní politikou pomocí při hledání zaměstnání a odbornou přípravou."
+    },
+    {
+     "ref": "Těší mne, že poslanci rozumně uznávají, že konzumaci alkoholických výrobků je možno považovat za součást evropského kulturního dědictví a způsobu života, a že omezené požívání alkoholu (10 g denně) může za jistých okolností pomoci při prevenci některých chorob.",
+     "hyp": "Těší mně, že poslanci rozumné uznávají, že konzumaci alkoholických výrobků je možno považovat za součást evropského kulturního dědictví a způsobu života, a že omezené požívání alkoholu (10 g denně) může za jistých okolností pomocí při prevenci některých chorob."
+    },
+    {
+     "ref": "Musíme si také uvědomit, že žijeme v nové době plné nesnadných otázek a že je naší povinností je vyřešit.",
+     "hyp": "Musíme si také uvědomit, že žijeme v nové době plně nesnadných otázek a že je naší povinnosti je vyřešit."
+    },
+    {
+     "ref": "Doufám, že nebudeme celou záležitost dramatizovat, ale že se na ni podíváme a zhodnotíme ji vědecky a jasně.",
+     "hyp": "Doufám, že nebudeme celou záležitost dramatizovat, ale že se na ní podíváme a zhodnotíme ji vědecký a jasně."
+    },
+    {
+     "ref": "Důležité je také zúčastňovat se výzkumných sítí Společenství mezi těmito nejvzdálenějšími regiony, zámořskými zeměmi a územími a jejich sousedy tak, aby se mohly podílet na programech Společenství.",
+     "hyp": "Důležité je také zúčastňovat se výzkumných sítí Společenství mezi těmito nejvzdalenejsimi regiony, zámořskými zeměmi a územími a jejich sousedy tak, aby se mohly podílet na programech Společenství."
+    },
+    {
+     "ref": "Nyní chápu, že ve skutečnosti nebude dvoustranná dohoda mezi Irskem a Běloruskem uzavřena dříve než v květnu nebo červnu.",
+     "hyp": "Nyní chápu, že ve skutečnosti nebude dvoustranna dohoda mezi Irském a Běloruském uzavřena dříve než v květnu nebo červnu."
+    },
+    {
+     "ref": "Hlasoval jsem pro přijetí zprávy o směrnici Evropského parlamentu a Rady, pokud jde o závazky některých forem společností v oblasti zveřejňování a překladů, jejímž cílem je omezit nadměrnou administrativní zátěž některých forem společností.",
+     "hyp": "Hlasoval jsem pro přijetí zprávy o směrnici Evropského parlamentu a Rady, pokud jde o závazky některých forem společnosti v oblasti zveřejňování a překladu, jejímž cílem je omezit nadměrnou administrativní zátěž některých forem společnosti."
+    },
+    {
+     "ref": "A konečně, je možné podporovat afghánské instituce, ale zároveň i upozorňovat na jejich vážné nedostatky.",
+     "hyp": "A konečně, je možné podporovat afghánské instituce, ale zároveň i upozorňovat na jejich vážně nedostatky."
+    },
+    {
+     "ref": "Její význam se může jedině zvýšit a její kroky budou legitimnější a účinnější.",
+     "hyp": "Její význam se může jediné zvýšit a její kroky budou legitimnejsi a účinnější."
+    },
+    {
+     "ref": "Po nástupu do funkce bylo mým prvním krokem provedení nezávislé externí studie všech postupů v mé instituci.",
+     "hyp": "Po nástupu do funkce bylo mým prvním krokem provedení nezávislé externí studie všech postupu v mě institucí."
+    },
+    {
+     "ref": "Tvrdím, že ten, kdo je obeznámen se směrnicí Basilej II, ví, že pro banku je roční účetní závěrka přinejlepším pěkný bonus, ale nic víc.",
+     "hyp": "Tvrdím, že ten, kdo je obeznámen se směrnici Basilej II, ví, že pro banku je roční účetní závěrka přinejlepším pěkný bonus, ale nic víc."
+    },
+    {
+     "ref": "Dnešní hlasování se setkalo s velkým odporem ze strany Itálie a většiny zástupců skupiny Evropské lidové strany (Křesťanských demokratů), kteří podporovali boj proti společnému návrhu usnesení o kritické situaci v souvislosti s odpady v Kampánii předloženému levicovými skupinami.",
+     "hyp": "Dnešní hlasování se setkalo s velkým odporem že strany Itálie a většiny zástupců skupiny Evropské lidové strany (Křesťanských demokratů), kteří podporovali boj proti společnému návrhu usnesení o kritické situaci v souvislosti s odpady v Kampánii predlozenemu levicovými skupinami."
+    },
+    {
+     "ref": "Proto podporuji tento návrh usnesení.",
+     "hyp": "Proto podporují tento návrh usnesení."
+    },
+    {
+     "ref": "Chtěla bych povzbudit vlády členských států EU, aby posilovaly a podporovaly spotřebitelské organizace.",
+     "hyp": "Chtěla bych povzbudit vlády členských státu EU, aby posilovaly a podporovaly spotřebitelské organizace."
+    }
+   ],
+   "wall_s": 1.0,
+   "ms_per_sentence": 0.03
+  },
+  "dictionary/pravo": {
+   "sentences": 10000,
+   "words": 190319,
+   "word_errors": 10693,
+   "word_acc": 0.9438153836453533,
+   "sentence_acc": 0.3811,
+   "char_acc": 0.985129070468591,
+   "words_needing_diacritics": 104970,
+   "acc_on_words_needing_diacritics": 0.9140325807373535,
+   "baseline_word_acc_without_model": 0.4484523352896978,
+   "errors_per_1000_words": 56.18461635464667,
+   "sentences_by_error_count": {
+    "0": 3811,
+    "1": 3345,
+    "2": 1768,
+    "3": 685,
+    "4+": 391
+   },
+   "error_kinds": {
+    "špatná varianta": 4782,
+    "chybí diakritika": 4242,
+    "diakritika navíc": 1669
+   },
+   "error_word_type": {
+    "běžné slovo": 10161,
+    "vlastní jméno (velké písmeno uvnitř věty)": 532
+   },
+   "top_errors": [
+    [
+     "článku → článků",
+     452
+    ],
+    [
+     "č → c",
+     447
+    ],
+    [
+     "ze → že",
+     391
+    ],
+    [
+     "států → státu",
+     218
+    ],
+    [
+     "bodu → bodů",
+     131
+    ],
+    [
+     "zda → zdá",
+     122
+    ],
+    [
+     "zemí → zemi",
+     113
+    ],
+    [
+     "Rada → Ráda",
+     97
+    ],
+    [
+     "celní → čelní",
+     97
+    ],
+    [
+     "Úř → Ur",
+     83
+    ],
+    [
+     "věst → vést",
+     83
+    ],
+    [
+     "směrnicí → směrnici",
+     78
+    ],
+    [
+     "podniků → podniku",
+     76
+    ],
+    [
+     "uvedená → uvedena",
+     69
+    ],
+    [
+     "postupů → postupu",
+     61
+    ],
+    [
+     "programů → programu",
+     61
+    ],
+    [
+     "orgánu → orgánů",
+     60
+    ],
+    [
+     "Komisí → Komisi",
+     57
+    ],
+    [
+     "pomoci → pomocí",
+     57
+    ],
+    [
+     "výrobku → výrobků",
+     54
+    ],
+    [
+     "systémů → systému",
+     53
+    ],
+    [
+     "činností → činnosti",
+     51
+    ],
+    [
+     "společností → společnosti",
+     51
+    ],
+    [
+     "celkové → celkově",
+     49
+    ],
+    [
+     "stejné → stejně",
+     47
+    ],
+    [
+     "Radě → Řadě",
+     44
+    ],
+    [
+     "vzorku → vzorků",
+     44
+    ],
+    [
+     "určité → určitě",
+     43
+    ],
+    [
+     "dni → dní",
+     43
+    ],
+    [
+     "stanovená → stanovena",
+     41
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "(1) V návaznosti na šetření (dále jen „původní šetření“) uložila Rada, nařízením (ES) č.",
+     "hyp": "(1) V návaznosti na šetření (dále jen „původní šetření“) uložila Ráda, nařízením (ES) c."
+    },
+    {
+     "ref": "Společnosti Akzo Nobel Base Chemicals AB, Eka Chemicals AB a Akzo Nobel AB jsou společně a nerozdílně povinny zaplatit pokutu uloženou v písmenu a) prvního odstavce do výše 50,63 miliónu EUR.",
+     "hyp": "Společnosti Akzo Nobel Base Chemicals AB, Eka Chemicals AB a Akzo Nobel AB jsou společně a nerozdílně povinný zaplatit pokutu uloženou v písmenu a) prvního odstavce do výše 50,63 milionů EUR."
+    },
+    {
+     "ref": "Společnost ISAGRO SpA předložila dne 2. září 2005 orgánům Maďarska dokumentaci týkající se účinné látky valifenal s žádostí o její zařazení do přílohy I směrnice 91/414/EHS.",
+     "hyp": "Společnost ISAGRO SpA předložila dne 2. září 2005 orgánům Maďarska dokumentaci týkající se účinné látky valifenal s žádosti o její zařazení do přílohy I směrnice 91/414/EHS."
+    },
+    {
+     "ref": "Pro případ rozdílných vědeckých stanovisek vědeckých orgánů by měly být zavedeny postupy, které umožní sporné otázky vyřešit nebo poskytnout těm, kteří se zabývají řízením rizika, srozumitelnou vědeckou informaci, z níž mohou vycházet.",
+     "hyp": "Pro případ rozdílných vědeckých stanovisek vědeckých orgánů by měly být zavedeny postupy, které umožní sporné otázky vyřešit nebo poskytnout těm, kteří se zabývají řízením rizika, srozumitelnou vědeckou informací, z níž mohou vycházet."
+    },
+    {
+     "ref": "(51) V tomto ohledu výrobní odvětí Společenství uvedlo, že následná úprava je nezbytná pouze pro omezený počet dovážených typů výrobku, tj. produkt z reaktoru ve tvaru kuliček.",
+     "hyp": "(51) V tomto ohledu výrobní odvětí Společenství uvedlo, že následná úprava je nezbytná pouze pro omezený počet dovážených typu výrobků, tj. produkt z reaktoru ve tvaru kuliček."
+    },
+    {
+     "ref": "V případě potkávacího světlometu je svíticí plocha omezena přivrácenou stopou světelného rozhraní na rozptylovém skle.",
+     "hyp": "V případě potkavaciho světlometů je svítící plocha omezena přivrácenou stopou světelného rozhraní na rozptylovém skle."
+    },
+    {
+     "ref": "Touto směrnicí nejsou dotčeny vnitrostátní právní předpisy odůvodněné ochranou života a zdraví lidí, zvířat nebo rostlin, nebo ochranou průmyslového a obchodního vlastnictví.",
+     "hyp": "Touto směrnici nejsou dotčený vnitrostátní právní předpisy odůvodněné ochranou života a zdraví lidí, zvířat nebo rostlin, nebo ochranou průmyslového a obchodního vlastnictví."
+    },
+    {
+     "ref": "Budou se používat ke kontrole provádění a účinků.",
+     "hyp": "Budou se používat ke kontrole provádění a účinku."
+    },
+    {
+     "ref": "Výpočty byly proto založeny na ověřených informací od tohoto jediného spolupracujícího výrobce v USA, který zaslal úplnou odpověď formou vyplněného dotazníku.",
+     "hyp": "Výpočty byly proto založený na ověřených informací od tohoto jediného spolupracujícího výrobce v USA, který zaslal úplnou odpověď formou vyplněného dotazníků."
+    },
+    {
+     "ref": "- Podstatnou novinkou směrnice, zvláště pro ekonomicky neaktivní osoby, je to, že po pěti letech nepřerušovaného pobytu v hostitelském členském státě získávají občané Unie a jejich rodinní příslušníci právo trvalého pobytu již bez jakýchkoli podmínek.",
+     "hyp": "- Podstatnou novinkou směrnice, zvláště pro ekonomický neaktivní osoby, je to, že po pěti letech nepřerušovaného pobytu v hostitelském členském státě získávají občané Unie a jejich rodinní příslušníci právo trvalého pobytu již bez jakýchkoli podmínek."
+    },
+    {
+     "ref": "Tyto odhady uvádějí velké rozpětí podílů na trhu.",
+     "hyp": "Tyto odhady uvádějí velké rozpětí podílu na trhu."
+    },
+    {
+     "ref": "Výkon určitých činností se v členských státech řídí právními nástroji, mezi něž patří zvláštní povolení pro každou činnost.",
+     "hyp": "Výkon určitých činnosti se v členských státech řídí právními nástroji, mezi než patří zvláštní povolení pro každou činnost."
+    },
+    {
+     "ref": "Rada na rozdíl od Evropského parlamentu oslabuje požadavek minimální úrovně povinného pojistného krytí odpovědnosti v případě nehod.",
+     "hyp": "Ráda na rozdíl od Evropského parlamentu oslabuje požadavek minimální úrovně povinného pojistného krytí odpovědnosti v případě nehod."
+    },
+    {
+     "ref": "Právě naopak, výrobci se neustále snažili přidávat do těstovin více vajíček, až dospěli k množství sedmi vajíček na jeden kilogram krupičky z pšenice tvrdé, což je z hlediska organoleptické rovnováhy optimální poměr, který jim umožňuje pokračovat v tradičním způsobu výroby vaječných těstovin.",
+     "hyp": "Právě naopak, výrobci se neustále snažili přidávat do těstovin více vajíček, až dospělí k množství sedmi vajíček na jeden kilogram krupicky z pšenice tvrdě, což je z hlediska organoleptické rovnováhy optimální poměr, který jim umožňuje pokračovat v tradičním způsobu výroby vaječných těstovin."
+    },
+    {
+     "ref": "Členské státy přijmou a zveřejní právní a správní předpisy nezbytné pro dosažení souladu s touto směrnicí do 15. prosince 2006.",
+     "hyp": "Členské státy přijmou a zveřejní právní a správní předpisy nezbytné pro dosažení souladu s touto směrnici do 15. prosince 2006."
+    }
+   ],
+   "wall_s": 1.1,
+   "ms_per_sentence": 0.03
+  },
+  "dictionary/prednasky": {
+   "sentences": 10000,
+   "words": 130560,
+   "word_errors": 4969,
+   "word_acc": 0.9619408700980392,
+   "sentence_acc": 0.6378,
+   "char_acc": 0.9875832784549003,
+   "words_needing_diacritics": 63138,
+   "acc_on_words_needing_diacritics": 0.9369951534733441,
+   "baseline_word_acc_without_model": 0.51640625,
+   "errors_per_1000_words": 38.05912990196079,
+   "sentences_by_error_count": {
+    "0": 6378,
+    "1": 2631,
+    "2": 719,
+    "3": 210,
+    "4+": 62
+   },
+   "error_kinds": {
+    "špatná varianta": 2189,
+    "chybí diakritika": 1789,
+    "diakritika navíc": 991
+   },
+   "error_word_type": {
+    "běžné slovo": 4773,
+    "vlastní jméno (velké písmeno uvnitř věty)": 196
+   },
+   "top_errors": [
+    [
+     "ze → že",
+     140
+    ],
+    [
+     "lidi → lidí",
+     92
+    ],
+    [
+     "té → tě",
+     87
+    ],
+    [
+     "věcí → věci",
+     80
+    ],
+    [
+     "mé → mě",
+     65
+    ],
+    [
+     "dětí → děti",
+     56
+    ],
+    [
+     "náš → nás",
+     49
+    ],
+    [
+     "naši → naší",
+     41
+    ],
+    [
+     "ně → ne",
+     40
+    ],
+    [
+     "váš → vás",
+     38
+    ],
+    [
+     "jí → ji",
+     32
+    ],
+    [
+     "dobré → dobře",
+     30
+    ],
+    [
+     "stejné → stejně",
+     30
+    ],
+    [
+     "pomoci → pomocí",
+     28
+    ],
+    [
+     "špatné → špatně",
+     27
+    ],
+    [
+     "mysli → myslí",
+     24
+    ],
+    [
+     "zemí → zemi",
+     23
+    ],
+    [
+     "dat → dát",
+     23
+    ],
+    [
+     "muže → může",
+     21
+    ],
+    [
+     "zda → zdá",
+     20
+    ],
+    [
+     "druhy → druhý",
+     19
+    ],
+    [
+     "důvodů → důvodu",
+     18
+    ],
+    [
+     "technologii → technologií",
+     18
+    ],
+    [
+     "ni → ní",
+     18
+    ],
+    [
+     "TED → TEĎ",
+     18
+    ],
+    [
+     "tří → tři",
+     17
+    ],
+    [
+     "správné → správně",
+     17
+    ],
+    [
+     "milionu → milionů",
+     17
+    ],
+    [
+     "mojí → moji",
+     17
+    ],
+    [
+     "mne → mně",
+     17
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Ale každá prodaná taška by poskytla jídlo na celý rok pro jednoho školáka.",
+     "hyp": "Ale každá prodána taška by poskytla jídlo na celý rok pro jednoho školáka."
+    },
+    {
+     "ref": "A jak jsme se drželi a dýchali jako jeden, věděli jsme, že na té cestě nejsme sami.",
+     "hyp": "A jak jsme se drželi a dýchali jako jeden, věděli jsme, že na tě cestě nejsme sami."
+    },
+    {
+     "ref": "A teď vážně - tihle lidé musí být zastaveni.",
+     "hyp": "A teď vážně - tihle lidé musí být zastavení."
+    },
+    {
+     "ref": "V této prezentaci nám biogenerující algoritmy pomáhají porozumět samogeneraci a růstu.",
+     "hyp": "V této prezentaci nám biogenerujici algoritmy pomáhají porozumět samogeneraci a růstu."
+    },
+    {
+     "ref": "Takže, když to trochu přibarvíme, aby to bylo přitažlivější, máme tu bílkovinu zvanou kinesin, tady jsou oranžové.",
+     "hyp": "Takže, když to trochu pribarvime, aby to bylo přitažlivější, máme tu bílkovinu zvanou kinesin, tady jsou oranžové."
+    },
+    {
+     "ref": "Tak jsem se na ten moment vyztužil.",
+     "hyp": "Tak jsem se na ten moment vyztuzil."
+    },
+    {
+     "ref": "Jak stárnou, hodně si uvědomují, že naše rodinné přesvědčení se týká zodpovědnosti, že jsme v neuvěřitelné situaci jen tím, že žijeme ve Spojených Státech a máme dobré vzdělání a máme povinnost něco vrátit tomuto světu.",
+     "hyp": "Jak stárnou, hodně si uvědomuji, že naše rodinné přesvědčení se týká zodpovědnosti, že jsme v neuvěřitelné situaci jen tím, že žijeme ve Spojených Státech a máme dobře vzdělání a máme povinnost něco vrátit tomuto světu."
+    },
+    {
+     "ref": "A obráceně, víme, že 6 milionů štíhlých lidí v USA je rezistentní na inzulín, a mimochodem, zdá se, že jsou dokonce mnohem více ohroženi těmito metabolickými chorobami, které jsem před chvilkou zmínil, než jejich obézní protějšky.",
+     "hyp": "A obráceně, víme, že 6 milionů štíhlých lidí v USA je rezistentní na inzulín, a mimochodem, zdá se, že jsou dokonce mnohem více ohrožení těmito metabolickými chorobami, které jsem před chvilkou zmínil, než jejich obézní protějšky."
+    },
+    {
+     "ref": "Ptala jsem experta na mozkovou smrt, Stephanie Mann, která byla natolik pošetilá, že odpověděla na mé emaily.",
+     "hyp": "Ptala jsem experta na mozkovou smrt, Stephanie Mann, která byla natolik pošetilá, že odpověděla na mě emaily."
+    },
+    {
+     "ref": "A doufám, že to podnítilo Vaši představivost, protože Vám můžu říci, že to není otázkou, zda se tato revoluce uskuteční, ale kdy.",
+     "hyp": "A doufám, že to podnítilo Vaší představivost, protože Vám můžu říci, že to není otázkou, zdá se tato revoluce uskuteční, ale kdy."
+    },
+    {
+     "ref": "Ve skutečnosti, Jonáš a jeho nádor se od sebe odlišovali asi jako Vy a člověk sedící vedle Vás.",
+     "hyp": "Ve skutečnosti, Jonas a jeho nádor se od sebe odlišovali asi jako Vy a člověk sedící vedle Vás."
+    },
+    {
+     "ref": "Také jsme chtěli osvobodit vaše uši tak, aby zvuk ve skutečnosti procházel dovnitř skrz, veden přímo do kostí vaší lebky, což je zpočátku trochu zvláštní, ale zvyknete si na to.",
+     "hyp": "Také jsme chtěli osvobodit vaše uši tak, aby zvuk ve skutečnosti procházel dovnitř skrz, veden přímo do kosti vaší lebky, což je zpočátku trochu zvláštní, ale zvyknete si na to."
+    },
+    {
+     "ref": "A na některých planetách se kyslík, který byl stvořen první generací hvězd sloučil s vodíkem a vznikla voda, kapalná voda na povrchu.",
+     "hyp": "A na některých planetách se kyslík, který byl stvořen první generaci hvězd sloučil s vodíkem a vznikla voda, kapalná voda na povrchu."
+    },
+    {
+     "ref": "Nemožné je pokoušet se propojit v tomhle světě, snažit se držet ostatních, když věci kolem vás vybuchují, vědět, že když mluvíte, nečekají jenom, než na ně přijde řada, ale opravdu vás slyší.",
+     "hyp": "Nemožné je pokoušet se propojit v tomhle světě, snažit se držet ostatních, když věci kolem vás vybuchují, vědět, že když mluvíte, nečekají jenom, než na ne přijde ráda, ale opravdu vás slyší."
+    },
+    {
+     "ref": "Jsou zde překvapivé podobnosti, podle mě jako u internetového boomu.",
+     "hyp": "Jsou zde překvapivě podobnosti, podle mě jako u internetového boomu."
+    }
+   ],
+   "wall_s": 0.6,
+   "ms_per_sentence": 0.02
+  }
+ }
+}

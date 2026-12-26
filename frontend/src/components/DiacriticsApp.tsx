@@ -1,13 +1,13 @@
 "use client";
 
 import { WandSparklesIcon } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import { fetchModels, restore, type ModelId, type ModelInfo, type RestoreResponse } from "@/lib/api";
+import { fetchModels, fetchSuggestion, restore, type ModelId, type ModelInfo, type RestoreResponse } from "@/lib/api";
 import { DEFAULT_TEXT } from "@/lib/examples";
 import { Examples } from "./Examples";
 import { ModelPicker } from "./ModelPicker";
@@ -21,6 +21,11 @@ export function DiacriticsApp() {
   const [model, setModel] = useState<ModelId | null>(null);
   const [live, setLive] = useState(true);
   const [compare, setCompare] = useState(false);
+
+  // Věta nabízená v prázdném poli; vloží se klávesou Tab.
+  const [suggestion, setSuggestion] = useState<string | null>(null);
+  const input = useRef<HTMLTextAreaElement>(null);
+  const offered = text === "" && suggestion !== null;
 
   const [result, setResult] = useState<RestoreResponse | null>(null);
   const [comparison, setComparison] = useState<RestoreResponse[] | null>(null);
@@ -80,6 +85,27 @@ export function DiacriticsApp() {
     return () => clearTimeout(t);
   }, [text, live]);
 
+  // Návrh je jen doplněk: když se nenačte, zůstane obyčejný placeholder.
+  const nextSuggestion = useCallback(() => {
+    fetchSuggestion().then(setSuggestion, () => setSuggestion(null));
+  }, []);
+
+  useEffect(nextSuggestion, [nextSuggestion]);
+
+  function acceptSuggestion() {
+    if (!suggestion) return;
+    pickExample(suggestion);
+    input.current?.focus();
+    nextSuggestion();
+  }
+
+  // Tab vkládá jen do prázdného pole; jinak (a se Shiftem) dál přechází na další prvek stránky.
+  function onKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
+    if (e.key !== "Tab" || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey || !offered) return;
+    e.preventDefault();
+    acceptSuggestion();
+  }
+
   function pickExample(ex: string) {
     setText(ex);
     run(ex);
@@ -95,15 +121,31 @@ export function DiacriticsApp() {
           <ModelPicker models={models} value={model} onChange={setModel} />
         </CardHeader>
         <CardContent className="flex flex-col gap-3.5">
-          <Textarea
-            id="input"
-            rows={5}
-            spellCheck={false}
-            placeholder="Napr. Prilis zlutoucky kun upel dabelske ody."
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            className="min-h-32 resize-y bg-transparent px-3.5 py-3 text-lg! dark:bg-transparent"
-          />
+          <div className="relative">
+            <Textarea
+              id="input"
+              ref={input}
+              rows={5}
+              spellCheck={false}
+              placeholder={suggestion ?? "Napr. Prilis zlutoucky kun upel dabelske ody."}
+              aria-describedby={offered ? "suggestion-hint" : undefined}
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              onKeyDown={onKeyDown}
+              className="min-h-32 resize-y bg-transparent px-3.5 pt-3 pb-10 text-lg! dark:bg-transparent"
+            />
+            {offered && (
+              <button
+                type="button"
+                id="suggestion-hint"
+                onClick={acceptSuggestion}
+                className="absolute bottom-2.5 left-3.5 flex cursor-pointer items-center gap-1.5 text-[0.8rem] text-muted-foreground hover:text-foreground"
+              >
+                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-sans text-[0.75rem]">Tab</kbd>
+                vložit navrženou větu
+              </button>
+            )}
+          </div>
           <Examples onPick={pickExample} />
           <div className="flex flex-wrap items-center gap-5">
             <Button size="lg" className="px-4.5 font-semibold" onClick={() => run(text)}>

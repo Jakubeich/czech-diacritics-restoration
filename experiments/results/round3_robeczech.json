@@ -1,0 +1,3400 @@
+{
+ "url": "přímo (mps)",
+ "n_per_set": 20000,
+ "seed": 2026,
+ "runs": {
+  "bilstm_mix3+robeczech/wiki": {
+   "sentences": 20000,
+   "words": 311865,
+   "word_errors": 2657,
+   "word_acc": 0.9914802879451045,
+   "sentence_acc": 0.8882,
+   "char_acc": 0.9976436992975988,
+   "words_needing_diacritics": 143742,
+   "acc_on_words_needing_diacritics": 0.9858983456470621,
+   "baseline_word_acc_without_model": 0.5390890289067385,
+   "errors_per_1000_words": 8.519712054895548,
+   "tolerant": {
+    "word_acc": 0.9919612652910714,
+    "sentence_acc": 0.894,
+    "excused": {
+     "chyba v referenci": 47,
+     "dublet": 103
+    },
+    "word_errors": 2507
+   },
+   "sentences_by_error_count": {
+    "0": 17764,
+    "1": 1940,
+    "2": 216,
+    "3": 52,
+    "4+": 28
+   },
+   "error_kinds": {
+    "špatná varianta": 1047,
+    "chybí diakritika": 980,
+    "diakritika navíc": 630
+   },
+   "error_word_type": {
+    "běžné slovo": 1774,
+    "vlastní jméno (velké písmeno uvnitř věty)": 883
+   },
+   "top_errors": [
+    [
+     "sezóny → sezony",
+     19
+    ],
+    [
+     "sezóně → sezoně",
+     14
+    ],
+    [
+     "jí → ji",
+     12
+    ],
+    [
+     "sezony → sezóny",
+     8
+    ],
+    [
+     "sezoně → sezóně",
+     8
+    ],
+    [
+     "milionů → milionu",
+     7
+    ],
+    [
+     "miliónů → milionů",
+     7
+    ],
+    [
+     "Sebastián → Sebastian",
+     6
+    ],
+    [
+     "ji → jí",
+     6
+    ],
+    [
+     "ní → ni",
+     6
+    ],
+    [
+     "sipáhíové → sipáhiové",
+     6
+    ],
+    [
+     "Ján → Jan",
+     6
+    ],
+    [
+     "sezón → sezon",
+     5
+    ],
+    [
+     "miliónu → milionu",
+     5
+    ],
+    [
+     "Súr → Sur",
+     4
+    ],
+    [
+     "metrů → metru",
+     4
+    ],
+    [
+     "částí → části",
+     4
+    ],
+    [
+     "Ted → Teď",
+     4
+    ],
+    [
+     "sezónu → sezonu",
+     4
+    ],
+    [
+     "květů → květu",
+     4
+    ],
+    [
+     "oblastí → oblasti",
+     4
+    ],
+    [
+     "Iberie → Ibérie",
+     4
+    ],
+    [
+     "Šimon → Simon",
+     4
+    ],
+    [
+     "Alí → Ali",
+     4
+    ],
+    [
+     "materiálů → materiálu",
+     4
+    ],
+    [
+     "Vaňov → Vanov",
+     4
+    ],
+    [
+     "Brezno → Březno",
+     4
+    ],
+    [
+     "trombón → trombon",
+     4
+    ],
+    [
+     "gol → gól",
+     4
+    ],
+    [
+     "miliónů → milionu",
+     4
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Buclovany jsou vesnice na Slovensku v okrese Bardejov.",
+     "hyp": "Buclovány jsou vesnice na Slovensku v okrese Bardejov."
+    },
+    {
+     "ref": "TANAGHO, E., A., MCANINCH, J., W. et al: Smithova Všeobecná urológia.",
+     "hyp": "TANAGHO, E., A., MCANINCH, J., W. et al: Smithová Všeobecná urologia."
+    },
+    {
+     "ref": "První návštěvu, z 26. června 1778, zmiňuje Malá kronika rychnovské farya císař při ní prováděl rekognoskaci terénu pro ženijní oddíly, jež pak vybudovaly několik řad valů, (šancí, na sever od cesty z Rádla do Milířů až téměř k vrcholu kopce nazývaného Špičák (Spitzberge).",
+     "hyp": "První návštěvu, z 26. června 1778, zmiňuje Malá kronika rychnovské farya císař při ní prováděl rekognoskaci terénu pro ženijní oddíly, jež pak vybudovaly několik řad valů, (šanci, na sever od cesty z Rádla do Milířů až téměř k vrcholu kopce nazývaného Špičák (Spitzberge)."
+    },
+    {
+     "ref": "Také je mu vedením Colts nabídnut vylepšený kontrakt na 8,2 milionů dolarů ročně.",
+     "hyp": "Také je mu vedením Colts nabídnut vylepšený kontrakt na 8,2 milionu dolarů ročně."
+    },
+    {
+     "ref": "A-DNA by mohla např. vznikat v TATA oblasti navázáním transkripčního faktoru TBP či u bakterií pomocí tzv. SASP proteinů.",
+     "hyp": "A-DNA by mohla např. vznikat v TATA oblasti navázáním transkripčního faktoru TBP či u bakterií pomocí tzv. SASP proteinu."
+    },
+    {
+     "ref": "Počátkem 90. let patřil mezi politiky za Maďarské kresťanskodemokratické hnutie.",
+     "hyp": "Počátkem 90. let patřil mezi politiky za Maďarské křesťanskodemokratické hnutie."
+    },
+    {
+     "ref": "Byl pohřben v Bruggách, nástupcem se stal syn Ludvík z Male.",
+     "hyp": "Byl pohřben v Bruggách, nástupcem se stal syn Ludvík z Malé."
+    },
+    {
+     "ref": "Údrčtí z Údrče (v 16. století psáni také Audrcký nebo Audritzký) byli starý český vladycký rod, který se objevil ve 14. století a v 18. století povýšil do stavu říšských svobodných pánů.",
+     "hyp": "Údrčtí z Údrče (v 16. století psaní také Audrcky nebo Audritzký) byli starý český vladycký rod, který se objevil ve 14. století a v 18. století povýšil do stavu říšských svobodných pánů."
+    },
+    {
+     "ref": "Později Súr zasáhlo otevření Suezského průplavu, který zapříčinil ztrátu obchodních styků s Indií.",
+     "hyp": "Později Sur zasáhlo otevření Suezského průplavu, který zapříčinil ztrátu obchodních styků s Indií."
+    },
+    {
+     "ref": "Kanton Montbéliard-Est () je francouzský kanton v departementu Doubs v regionu Franche-Comté.",
+     "hyp": "Kanton Montbeliard-Est () je francouzský kanton v departementu Doubs v regionu Franche-Comté."
+    },
+    {
+     "ref": "Součásti prohlídek může být i 170 m vysoký vodopád Sanje Waterfall, nebo, jako v jediném národním parku Tanzanie, lze zařadit i prohlídky jeskyní sloužících k náboženským obřadům dávných obyvatel.",
+     "hyp": "Součástí prohlídek může být i 170 m vysoký vodopád Sanje Waterfall, nebo, jako v jediném národním parku Tanzanie, lze zařadit i prohlídky jeskyní sloužících k náboženským obřadům dávných obyvatel."
+    },
+    {
+     "ref": "Přídomek „z Choteřiny“ psal za své jméno vzhledem ke své příslušnosti k básnickému kroužku okolo Jana staršího Hodějovského z Hodějova, pocházejícího z tvrzi Chotěřiny (nyní se ves nazývá Kotýřina).",
+     "hyp": "Přídomek „z Chotěřiny“ psal za své jméno vzhledem ke své příslušnosti k básnickému kroužku okolo Jana staršího Hodějovského z Hodějova, pocházejícího z tvrzí Choteřiny (nyní se ves nazývá Kotýřina)."
+    },
+    {
+     "ref": "Roku 1350 se stal Ješek i nejvyšším komorníkem brněnské cúdy.",
+     "hyp": "Roku 1350 se stal Ješek i nejvyšším komorníkem brněnské cudy."
+    },
+    {
+     "ref": "Přechodně hrála divadlo, např. vystupovala v představení Violy o Karlu Svolinském.",
+     "hyp": "Přechodně hrála divadlo, např. vystupovala v představení Violy o Karlu Svolínskem."
+    },
+    {
+     "ref": "Nad Glinesovou přehradou byl tedy uskutečněn experiment, kdy bylo z Millsova jezera vypuštěno 5,5 metrů vody v jednom týdnu, zatímco v dalším týdnu bylo jezero udržováno stabilní.",
+     "hyp": "Nad Glinesovou přehradou byl tedy uskutečněn experiment, kdy bylo z Millsova jezera vypuštěno 5,5 metru vody v jednom týdnu, zatímco v dalším týdnu bylo jezero udržováno stabilní."
+    }
+   ],
+   "excused_sample": [
+    {
+     "why": "dublet",
+     "ref": "sezóny",
+     "hyp": "sezony",
+     "sentence": "V létě 2012 odešel na půlroční hostování do FK Čáslav, pro jarní část sezóny 2012/13 se vrátil zpět do Plzně."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezoně",
+     "hyp": "sezóně",
+     "sentence": "V sezoně 2013/14 se dočkal první trofeje v dresu Arsenalu, když s mužstvem vyhrál FA Cup."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezónu",
+     "hyp": "sezonu",
+     "sentence": "O sezónu později nastoupil i v Lize mistrů, tentokrát v 2. předkole ztroskotal na Rosenborgu Trondheim."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezóně",
+     "hyp": "sezoně",
+     "sentence": "Do NHL naskočil v sezóně 2006–2007. V roce 2008 byl členem americké reprezentace na mistrovství světa."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "sam",
+     "hyp": "sám",
+     "sentence": "A ram sam sam - „Bušit“ o sebe pěstmi v horizontálním směru, nejdříve je pravá pěst nad levou, poté vyměnit."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "mury",
+     "hyp": "můry",
+     "sentence": "Tato oblast trpěla častými bahnotoky (mury)."
+    },
+    {
+     "why": "dublet",
+     "ref": "Sezóna",
+     "hyp": "Sezona",
+     "sentence": "Sezóna 2001/2002 přinesla zlepšení a nového trenéra Héctora Cúpera."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "limonadou",
+     "hyp": "limonádou",
+     "sentence": "Tím, že udělá falešný sen o roce 1999, kde ho herečka z 20. století (Pamela Andersonová) požádá o sýrovou pizzu s limonadou."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezóny",
+     "hyp": "sezony",
+     "sentence": "V St. Louis Blues odehrál čtyři sezóny, playoff si však nezahrál."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezóny",
+     "hyp": "sezony",
+     "sentence": "Od sezóny 2019/20 se začíná v Berouně psát nová etapa hokeje."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezonní",
+     "hyp": "sezónní",
+     "sentence": "Služba je celosvětově dostupná pro automobily, cyklotrasy, pěší trasy; v Česku a na Slovensku také pro veřejnou dopravu a sezonní plánování, které je odlišné v létě a v zimě."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "umoru",
+     "hyp": "úmoru",
+     "sentence": "Nikolova dcera Anna pro svého otce složila populární černohorskou lidovou píseň Kralj Nikola na umoru''."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezoně",
+     "hyp": "sezóně",
+     "sentence": "Nakonec ve své první sezoně v Premier League vstřelil 9 branek, což až do letošní sezony bylo jeho maximum."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezony",
+     "hyp": "sezóny",
+     "sentence": "V létech 1912 až 1931 byla na ostrově Deception (Deception Island) po dobu lovné sezony v provozu velrybářská stanice."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "Náklady na výstavbu celého díla činily 620 miliónů franků (tj. asi 740 miliónů eur v cenách roku 2007)."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezóny",
+     "hyp": "sezony",
+     "sentence": "Byla to jeho sedmá porážka od Patriots na jejich hřišti v řadě a tři získané body jsou nejmíň od otevíracího utkání sezóny 2003."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "pirati",
+     "hyp": "piráti",
+     "sentence": "Piráti z Malajsie (1941, I pirati della Malesia), v hlavní roli Luigi Pavese."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezón",
+     "hyp": "sezon",
+     "sentence": "Stabilní spolupráci navázali o šest sezón později."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezóny",
+     "hyp": "sezony",
+     "sentence": "V týmu strávil tři sezóny (1971/74) a v roce 1974 pomohl k zisku Memorial Cupu a byl zvolen nejužitečnější hráč finálového zápasu."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezon",
+     "hyp": "sezón",
+     "sentence": "Zpráva o objevu ostrovů s množstvím tuleňů se brzy rozšířila, k ostrovům se vydalo půl stovky lodí s lovci a během tří sezon byla stáda tuleňů úplně zdecimována."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezony",
+     "hyp": "sezóny",
+     "sentence": "Na začátku sezony 2009/10 v NHL byl povolán do kádru Avalanche kde setrval celou sezónu."
+    },
+    {
+     "why": "dublet",
+     "ref": "pavilónu",
+     "hyp": "pavilonu",
+     "sentence": "Budova pavilónu má samonosnou ocelovou konstrukci se skleněnými výplněmi na křížovém půdorysu velkých hal."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Korycany",
+     "hyp": "Koryčany",
+     "sentence": "Korycany jsou část města Neratovice v okrese Mělník."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "Známá švédská automobilka Saab se na poslední chvíli zachránila před zánikem, když bylo oznámeno, že ji od koncernu General Motors odkoupí nizozemský výrobce luxusních vozů Spyker za 400 miliónů dolarů."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezóny",
+     "hyp": "sezony",
+     "sentence": "S klubem Capitals se již připravoval do další nové sezóny, ale v přípravném kempu utrpěl vážný otřes mozku."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "gol",
+     "hyp": "gól",
+     "sentence": "Do jezera ústí několik řek (Šišchid gol, Chogorog gol, Šarga gol, Charmaj gol, Arsajn gol)."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "system",
+     "hyp": "systém",
+     "sentence": "Monti metal nebo také Monti metal system je stavebnicová série modelů aut."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezóny",
+     "hyp": "sezony",
+     "sentence": "Wolf totiž navštívil trénink v závěru sezóny 1999 a zjistil, že rhodesův styl je moc pohodlný a měkký, a v klubu začíná panovat příliš pohodlná atmosféra."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "komarovi",
+     "hyp": "komárovi",
+     "sentence": "Porůznu ve Středomoří roste Peganum harmala, v jihovýchodní Evropě Nitraria schoberi, v jižním Rusku Nitraria komarovi a Tetradiclis tenella."
+    },
+    {
+     "why": "dublet",
+     "ref": "Balónový",
+     "hyp": "Balonový",
+     "sentence": "Balónový voláč je typický utvářením těla, které společně s velkým kulovitým voletem a dozadu zvráceným krkem dává celému ptákovi tvar koule."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Preklad",
+     "hyp": "Překlad",
+     "sentence": "Preklad a úprava: Michal Čarný."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Lukes",
+     "hyp": "Lukeš",
+     "sentence": "Lukes, Steven; Carrithers, Michael; Collins, Steven, eds."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónu",
+     "hyp": "milionu",
+     "sentence": "Základnu, jejíž kapacita byla plánována na přibližně 90 000 osob, obývalo v červenci 2011 podle údajů OSN 439 000 uprchlíků s výhledem na půl miliónu Afričanů do konce téhož roku, což z dadaabského kampu učinilo největší uprchlický tábor na světě."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezóny",
+     "hyp": "sezony",
+     "sentence": "V závěru sezóny 2009-10, ve které byl v týmu Colorada dlouhou dobu druhým nejproduktivnějším hokejistou, přestoupil Wolski do Phoenixu."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "Ročně přepraví 20 miliónů cestujících a jejím provozovatelem je pařížský dopravní podnik RATP."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezón",
+     "hyp": "sezon",
+     "sentence": "Během osmnácti sezón s Canadiens získal desetkrát Stanley Cup."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezóně",
+     "hyp": "sezoně",
+     "sentence": "S profesionálním hokejem začínal v rodném městě Novokuzněck, kde debutoval v 3. ruské lize v sezóně 2007/08, v Superlize 2007/08 a v KHL v sezóně 2008/09. Byl draftován v roce 2009 ve 2. kole, celkově 55., týmem Washington Capitals."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezónu",
+     "hyp": "sezonu",
+     "sentence": "Statistici mu napočítají rekordní devátou sezónu s minimálně 4 000 naházenými yardy a šestou sezónu v řadě, ve které Colts pomohl k minimálně dvanácti vítězstvím v základní části."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "vrchni",
+     "hyp": "vrchní",
+     "sentence": "Za svoji službu během války jako vrchni velitel sboru námořní pěchoty byl vyznamenán námořní medailí za vynikající službu."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezóně",
+     "hyp": "sezoně",
+     "sentence": "Peyton Manning je třikrát v sezóně vyhlášen „AFC ofenzivním hráčem týdne“, celkem v kariéře podevatenácté a překonává do té doby vedoucího Dana Marinoa."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezóny",
+     "hyp": "sezony",
+     "sentence": "Po úspěšném zdolání Indianapolis Colts na začátku sezóny 2014 se Manning stal teprve druhým startujícím Quarterbackem historie (spolu s Brettem Favrem), který dokázal porazit všech 32 týmů NFL."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "nasi",
+     "hyp": "naší",
+     "sentence": "Svaly, které rozšiřují nozdry jsou apikální rozšiřovač nozder (m. dilatator apicalis nasi), boční nosní sval (m. lateralis nasi) a špičákový sval (m. caninus)."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "endemicky",
+     "hyp": "endemický",
+     "sentence": "Jednalo se o keř toromiro, který rostl na ostrově endemicky a dnes je již v přírodě vyhynulý."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezóna",
+     "hyp": "sezona",
+     "sentence": "Úřadující šampion (sezóna 2014) je Will Power, zatímco vítěz Indy500 z roku 2014 je Tony Kanaan."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezoně",
+     "hyp": "sezóně",
+     "sentence": "Ve své první sezoně mezi ruskou elitu odehrál v soutěži KHL 38 zápasů, ve kterých nastřádal deset kanadských bodů."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezony",
+     "hyp": "sezóny",
+     "sentence": "Celý tým zmizel z F1 na konci sezóny 2004, kdy jej odkoupil a převzal rakouský výrobce energetických nápojů Red Bull a od sezony 2005 začal používat název Red Bull Racing."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezóny",
+     "hyp": "sezony",
+     "sentence": "Až do sezóny 2003 Packers nikdy neprohráli domácí utkání play-off od jeho ustavení v roce 1933 (z 13 zápasů 11 vyhráli na Lambeau Field a dva v Milwaukee)."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "kvety",
+     "hyp": "květy",
+     "sentence": "Publikoval pod pseudonymem Jelšovský, Podlučinský nebo Roztocký básně ve stylu takzvané dělnické poezie (1906 Slovenské kvety, 1911 Robotnícke piesne)."
+    },
+    {
+     "why": "dublet",
+     "ref": "milióny",
+     "hyp": "miliony",
+     "sentence": "V roce 2004 byla stanice s 12,03 milióny cestujících čtrnáctou nejvytíženější stanicí zdejšího metra."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "vedenim",
+     "hyp": "vedením",
+     "sentence": "Ve věku 23 let se pod vlivem rabína Aharona Kelera rozhodl prohloubit své znalosti o židovství a začal studovat v ješivě v Kfar Chasidim a pak v Merkazu ha-rav v Jeruzalémě, kde získal pod vedenim Cviho Jehudy Kooka rabínskou hodnost."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "Vídeňská opera má kolem 1 000 zaměstnanců a její provozní rozpočet představoval 100 miliónů EUR (v roce 2008), z toho státní dotace činila mírně přes 50 %."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "semiotiku",
+     "hyp": "sémiotiku",
+     "sentence": "Zajímal se především o semiotiku F. de Saussura, povahu a roli symbolu v umělecké tvorbě ( E. Cassirer, S. Langerová ad.), teorii archetypu (C. Levy-Strauss, H. Read), o dílo uměnovědců W. Worringera, H. Hausensteina, H. Sedlmayra."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezoně",
+     "hyp": "sezóně",
+     "sentence": "V sezoně 2002/03 přišel do klubu Brazilec Nelson Dida a vytlačil ho z pozice prvního brankáře."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "generator",
+     "hyp": "generátor",
+     "sentence": "V T2 verzi (jump freighters) získávají skokový pohon, který navíc nevyžaduje standardní cynogenerátor, ale může používat tzv. průmyslový (industrial cynosural field generator), který lze vybavit na jakoukoliv jinou průmyslovou loď říší či na Venture."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezóně",
+     "hyp": "sezoně",
+     "sentence": "Celkem si v sezóně připíše 400 zkompletovaných přihrávek z 583 pro 4 659 yardů, 37 touchdownů a 11 interceptionů."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezóny",
+     "hyp": "sezony",
+     "sentence": "Od sezóny 2022/2023 účastníkem Krajské soutěže mužů Středočeského kraje."
+    },
+    {
+     "why": "dublet",
+     "ref": "milióny",
+     "hyp": "miliony",
+     "sentence": "Utahceratops („rohatá tvář z Utahu“) byl rod býložravého ceratopsidního dinosaura, který žil v období geologického stupně svrchní křídy kampánu asi před 76 až 75 milióny let."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezona",
+     "hyp": "sezóna",
+     "sentence": "Třetí sezona obsahující play-off byla 1985/86 a od té doby se hraje pravidelně."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "vezet",
+     "hyp": "vězet",
+     "sentence": "A dohányzás lassú és fájdalmas halálhoz vezet."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezóně",
+     "hyp": "sezoně",
+     "sentence": "Nejvýznamnější titul kariéry a čtvrtý v sezóně přišel na nejslavnějším turnaji světa ve Wimbledonu, kde z pozice turnajové osmičky ve finále přehrála Rusku Marii Šarapovovou 6–3, 6–4."
+    }
+   ],
+   "wall_s": 153.7,
+   "ms_per_sentence": 7.68
+  },
+  "bilstm_mix3+robeczech/titulky": {
+   "sentences": 20000,
+   "words": 212596,
+   "word_errors": 1652,
+   "word_acc": 0.9922293928389998,
+   "sentence_acc": 0.9296,
+   "char_acc": 0.9973664527474535,
+   "words_needing_diacritics": 91824,
+   "acc_on_words_needing_diacritics": 0.9871711099494686,
+   "baseline_word_acc_without_model": 0.568082184048618,
+   "errors_per_1000_words": 7.770607161000207,
+   "tolerant": {
+    "word_acc": 0.9930901804361324,
+    "sentence_acc": 0.9348,
+    "excused": {
+     "chyba v referenci": 172,
+     "dublet": 11
+    },
+    "word_errors": 1469
+   },
+   "sentences_by_error_count": {
+    "0": 18592,
+    "1": 1236,
+    "2": 124,
+    "3": 34,
+    "4+": 14
+   },
+   "error_kinds": {
+    "špatná varianta": 758,
+    "diakritika navíc": 474,
+    "chybí diakritika": 420
+   },
+   "error_word_type": {
+    "běžné slovo": 1356,
+    "vlastní jméno (velké písmeno uvnitř věty)": 296
+   },
+   "top_errors": [
+    [
+     "jí → ji",
+     42
+    ],
+    [
+     "mně → mne",
+     17
+    ],
+    [
+     "ji → jí",
+     15
+    ],
+    [
+     "me → mě",
+     13
+    ],
+    [
+     "ted → teď",
+     12
+    ],
+    [
+     "ní → ni",
+     12
+    ],
+    [
+     "Ted → Teď",
+     10
+    ],
+    [
+     "Á → A",
+     8
+    ],
+    [
+     "neco → něco",
+     7
+    ],
+    [
+     "mojí → moji",
+     7
+    ],
+    [
+     "dobré → dobře",
+     6
+    ],
+    [
+     "pojd → pojď",
+     6
+    ],
+    [
+     "dobře → dobré",
+     6
+    ],
+    [
+     "domu → domů",
+     6
+    ],
+    [
+     "neni → není",
+     6
+    ],
+    [
+     "O → Ó",
+     6
+    ],
+    [
+     "mne → mně",
+     6
+    ],
+    [
+     "špatné → špatně",
+     5
+    ],
+    [
+     "Támhle → Tamhle",
+     5
+    ],
+    [
+     "jměno → jméno",
+     5
+    ],
+    [
+     "dobre → dobře",
+     5
+    ],
+    [
+     "mela → měla",
+     4
+    ],
+    [
+     "příjde → přijde",
+     4
+    ],
+    [
+     "porádku → pořádku",
+     4
+    ],
+    [
+     "tě → té",
+     4
+    ],
+    [
+     "mý → my",
+     4
+    ],
+    [
+     "muj → můj",
+     4
+    ],
+    [
+     "támhle → tamhle",
+     4
+    ],
+    [
+     "připravení → připraveni",
+     4
+    ],
+    [
+     "naší → naši",
+     4
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Jed' pěkně s ní. Já ti zavolám, hned jak přijedeš do nemocnice.",
+     "hyp": "Jeď' pěkně s ní. Já ti zavolám, hned jak přijedeš do nemocnice."
+    },
+    {
+     "ref": "Jseš zkurvená píča!",
+     "hyp": "Jseš zkurvená piča!"
+    },
+    {
+     "ref": "Jako profesionální trenér... mně trochu znepokujují Vaše tricepsi... nevidím žádný přírustek svalové hmoty. Craig, mas pravdu. Vlastne jsme se o tom uz v noci bavili.",
+     "hyp": "Jako profesionální trenér... mně trochu znepokujuji Vaše tricepsi... nevidím žádný přírůstek svalové hmoty. Craig, máš pravdu. Vlastně jsme se o tom už v noci bavili."
+    },
+    {
+     "ref": "Jsem na odchodu. A moc tady nestrašte, nebo si na ty pytle pod očima šlápnete. Přeji hezký věčer.",
+     "hyp": "Jsem na odchodu. A moc tady nestrašte, nebo si na ty pytle pod očima šlápněte. Přeji hezký večer."
+    },
+    {
+     "ref": "Ten neprišel. Už dlouho se nestavil.",
+     "hyp": "Ten nepřišel. Už dlouho se nestavil."
+    },
+    {
+     "ref": "Tom pro nás hodne znamená.",
+     "hyp": "Tom pro nás hodně znamená."
+    },
+    {
+     "ref": "Na řadu přichází hlavní zápas večera. Boxer v bílých trenýrkách v bližšsím rohu ringu pochází z Patersonu v NewJersey a má za sebou osmnáct vítězství.",
+     "hyp": "Na řadu přichází hlavní zápas večera. Boxer v bílých trenýrkách v bližšším rohu ringu pochází z Patersonu v NewJersey a má za sebou osmnáct vítězství."
+    },
+    {
+     "ref": "Zjistěte jméno jeho ženy, jeho dětí, co mu chutná.",
+     "hyp": "Zjistěte jméno jeho ženy, jeho děti, co mu chutná."
+    },
+    {
+     "ref": "Stal jsem se Jeho Temností, nejmocnějším vládcem obou vesmírů.",
+     "hyp": "Stal jsem se Jeho Temností, nejmocnějším vládcem obou vesmíru."
+    },
+    {
+     "ref": "ukázal na mě! Jen ty, tenhle ne. Je to múj kamarád, nemúžete...",
+     "hyp": "ukázal na mě! Jen ty, tenhle ne. Je to můj kamarád, nemůžete..."
+    },
+    {
+     "ref": "Mám Vás, slečno! Vyvrátíš nás! Jít přes údolí stínů smrti, nebudu se.",
+     "hyp": "Mám Vás, slečno! Vyvrátíš nás! Jít přes údolí stínu smrti, nebudu se."
+    },
+    {
+     "ref": "Neřekla bych, že jeho zákrokje bezdůvodný. Co pro vás mohu udělat, paní Leonowensová? Jsou za těmi útoky na Siam Britově?",
+     "hyp": "Neřekla bych, že jeho zákrokje bezdůvodný. Co pro vás mohu udělat, paní Leonowensová? Jsou za těmi útoky na Siam Britové?"
+    },
+    {
+     "ref": "Nechcete kávu? Ne, dekuju.",
+     "hyp": "Nechcete kávu? Ne, děkuju."
+    },
+    {
+     "ref": "Neumím chodit kolem horké kaše. Mužeme si to ríct rovnou.",
+     "hyp": "Neumím chodit kolem horké kaše. Můžeme si to říct rovnou."
+    },
+    {
+     "ref": "Je studená. Jděte přes oceán na Horseshoe Island. Jdeme na to.",
+     "hyp": "Je studená. Jdete přes oceán na Horseshoe Island. Jdeme na to."
+    }
+   ],
+   "excused_sample": [
+    {
+     "why": "chyba v referenci",
+     "ref": "pojdte",
+     "hyp": "pojďte",
+     "sentence": "Prosím, pojdte se podívat, co se stalo Tomovi. Ta věc ho udeřila a on spadnul. Chtělo mě to taky praštit."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "neco",
+     "hyp": "něco",
+     "sentence": "Musím se tě na něco zeptat, Tede. Vidíš tu neco špatnýho?"
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "reknete",
+     "hyp": "řeknete",
+     "sentence": "Takže chcete zpátky peníze, nebo výměnu? Ani jedno. Jen jsem chtěl vědět, co na Andreje reknete."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "racte",
+     "hyp": "račte",
+     "sentence": "Zde jsem Váš skvelý ostrov Jen racte"
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Takovehle",
+     "hyp": "Takovéhle",
+     "sentence": "Jak to... ? Takovehle medúzy neexistují. Nevím, co to je, ale Buh to nestvoril."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "Měl jsem ten nejšílenější sen, že jsem koupil vázu za $100 miliónů. Pan Brandywine z Historické společnosti je před hlavní branou."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "delat",
+     "hyp": "dělat",
+     "sentence": "Pro tebe delat nebude."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "ted",
+     "hyp": "teď",
+     "sentence": "To stačí. Můj syn... tu ted' sedí... s rukou přilepenou k penisu! Ale to vás vůbec nezajímá, což?"
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "neco",
+     "hyp": "něco",
+     "sentence": "Ríká vám neco Tom Falon? Tommy Falon!"
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "neco",
+     "hyp": "něco",
+     "sentence": "Nemám ponetí o kradených autech. Ale mohl byste, pokud by nekterý z tech cilých mládencu tady s tím mel neco spolecného, nebo snad ne?"
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "ted",
+     "hyp": "teď",
+     "sentence": "A ted' hrajte po mně. Já začnu. A ted' vy."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "samote",
+     "hyp": "samotě",
+     "sentence": "Posaď se. Ty padej, Otero. Chci s Joem mluvit o samote."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Rekl",
+     "hyp": "Řekl",
+     "sentence": "On, Rico... Rekl, že ty a já se musíme rozejít. Pokud bych nedržel s ním, zabil by te."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Povlecete",
+     "hyp": "Povlečete",
+     "sentence": "Je to minulost. Povlecete ji s sebou po zbytek života?"
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Podivejte",
+     "hyp": "Podívejte",
+     "sentence": "Nestačím vám. Podivejte se na mě!"
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "pujdu",
+     "hyp": "půjdu",
+     "sentence": "Já taky brzy pujdu."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Prece",
+     "hyp": "Přece",
+     "sentence": "Prece to nevzniklo z ničeho nic. Máte to z nějaké knihy nebo z počítačového programu."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "pojd",
+     "hyp": "pojď",
+     "sentence": "Davide, pojd'te dál! To je doktor Morgenstern, náš příliš skromný šěf pohotovosti."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "zustat",
+     "hyp": "zůstat",
+     "sentence": "To se tě netýká, Ede. Musí to zustat mezi námi."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "ud",
+     "hyp": "úd",
+     "sentence": "Nechápu, proč mi to ud?"
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "konem",
+     "hyp": "koněm",
+     "sentence": "Troubil na nás, at jdeme pryc. Snažila jsem se ji chytit a dostat ji s konem z cesty."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "neni",
+     "hyp": "není",
+     "sentence": "Tady neni o čem. Dej mu šanci."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "nepujde",
+     "hyp": "nepůjde",
+     "sentence": "Vrať nám naše peníze. To nepujde. Mám stvrzenku."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "zatim",
+     "hyp": "zatím",
+     "sentence": "Mažu, tak zatim. Uvidíme se příští tejden."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "pojdme",
+     "hyp": "pojďme",
+     "sentence": "Dobrá, pojdme."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Vyhral",
+     "hyp": "Vyhrál",
+     "sentence": "Prestaň s tím! Vyhral jsem!"
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "te",
+     "hyp": "tě",
+     "sentence": "Tati, pojď si zatancovat. Už zas na me svítí slunce svit... ptej se me, na co chceš, jen ne kam chci jít. Ty dobre víš, jak moc te chci obejmout... víš dobre, že hledám jen klidný kout."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "moznosti",
+     "hyp": "možnosti",
+     "sentence": "Kapitán mi navrhla, zvážit všechny moznosti i následky. Teď, když procházím životními změnami a nepředvídatelnými okolnostmi, je to tady pro mě nejlepší."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "pojd",
+     "hyp": "pojď",
+     "sentence": "Hlídej si ho. Barry ven, ty zůstaň. Kate, pojd'."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "tech",
+     "hyp": "těch",
+     "sentence": "Nemám ponetí o kradených autech. Ale mohl byste, pokud by nekterý z tech cilých mládencu tady s tím mel neco spolecného, nebo snad ne?"
+    },
+    {
+     "why": "dublet",
+     "ref": "bonbóny",
+     "hyp": "bonbony",
+     "sentence": "Jsou to ty bonbóny, protože jsi jich snědl celý sáček. Doktore, zítra uvidíte úplně jinýho medvěda. Archie, myslím, že si půjdu lehnout."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "neni",
+     "hyp": "není",
+     "sentence": "Náčelníka Hordy. Vanessa neni otrokyně. Neni ani služka."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "vidte",
+     "hyp": "viďte",
+     "sentence": "Ike a Finn jsou mí bratři. Chápete to, vidte? Ano, Billy, chápu."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "ted",
+     "hyp": "teď",
+     "sentence": "Já prostě ted nemůžu z Atlanty odejít. Nemluvím o žádném rychlém výdělku a falešné smlouvě."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Nemyslim",
+     "hyp": "Nemyslím",
+     "sentence": "Nemyslim si, že je možný se vzdát nebo ustupovat kvůli následujícím důvodům. Opakující se obléhání nemocničního komplexu si vyžádá na pět set mrtvol. Nemůžu tu nechat těla mrtvejch chlapů."
+    },
+    {
+     "why": "dublet",
+     "ref": "salónku",
+     "hyp": "salonku",
+     "sentence": "Můžete jít do salónku. Už budeme. Slyšela jsi, že je lesbička?"
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Odhod",
+     "hyp": "Odhoď",
+     "sentence": "Odhod zbraň! Odhod ji!"
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Serie",
+     "hyp": "Série",
+     "sentence": "Serie 1 Epizoda 6: Velká chyba"
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Potrebuju",
+     "hyp": "Potřebuju",
+     "sentence": "Kdo jinej me má zajímat? Potrebuju te, Joe."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Doufam",
+     "hyp": "Doufám",
+     "sentence": "Má pronajatý sklad? Doufam, že je to důležité."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "neco",
+     "hyp": "něco",
+     "sentence": "U vás nahoře. Určite se neco stalo, že? Jednou z mých předností soudního právníka je, že umím rychle odhadnout lidi."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Pred",
+     "hyp": "Před",
+     "sentence": "Pred snídaní ne, drahý. Nech si ty reci."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "bela",
+     "hyp": "bělá",
+     "sentence": "Já byla miláčkem pobřeží \"Sidi bela bez\". Pane LeClerku, prosím hudbu!"
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Vlastne",
+     "hyp": "Vlastně",
+     "sentence": "Jako profesionální trenér... mně trochu znepokujují Vaše tricepsi... nevidím žádný přírustek svalové hmoty. Craig, mas pravdu. Vlastne jsme se o tom uz v noci bavili."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "cmuchal",
+     "hyp": "čmuchal",
+     "sentence": "Koukni, Rico. Tamhle je Flaherty, ten cmuchal."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "potrebuji",
+     "hyp": "potřebuji",
+     "sentence": "Je jich hodně? Na záchranu! Nech mi trochu, potrebuji uklidnit nervy."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "tech",
+     "hyp": "těch",
+     "sentence": "Rád je poznávám a píšu o nich. Ale o tech neduležitých."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "zustanu",
+     "hyp": "zůstanu",
+     "sentence": "Ty jenom mluvíš. Já zustanu, jakej jsem. Willie Beamen plnej páry."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "te",
+     "hyp": "tě",
+     "sentence": "Kdo jinej me má zajímat? Potrebuju te, Joe."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "myslim",
+     "hyp": "myslím",
+     "sentence": "Víš jak to myslim. Máš pravdu, byla jsem blbá."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "ted",
+     "hyp": "teď",
+     "sentence": "Seš jedinej kluk co znám, kterej potřebuje k ptákovi návod. Casa de Stífler. Ty seš tu ted'?"
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "muj",
+     "hyp": "můj",
+     "sentence": "Teda, ne muj šéf, ale šéf mýho šéfa. Já ho neznám, ale vídám ho v kanceláři."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Delej",
+     "hyp": "Dělej",
+     "sentence": "Nemáme casu nazbyt. Delej, Same, vem auto a jedem."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "vevnitr",
+     "hyp": "vevnitř",
+     "sentence": "Jsme vevnitr. Myslíte ven?"
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Takys",
+     "hyp": "Takýs",
+     "sentence": "Ty taky, Mele. Takys to zvoral."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Potrebovala",
+     "hyp": "Potřebovala",
+     "sentence": "Potrebovala jsi to zkusit sama. Jasne, ty víš všechno. Proc ti nemužu nic ríct?"
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "skvele",
+     "hyp": "skvěle",
+     "sentence": "Tak co teď? Vypadáš skvele, šéfe. Jo, ale cejtím se v tom hrozne."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "zak",
+     "hyp": "žák",
+     "sentence": "k obyla přivedla na svět dvě hříbata, v stejný den se královně narodili 2 chlapci, dvojčata. A z k ostí ryby zak opaných na zahradě vyrostly 2 meče. Král a královna byli k onečně šťastni."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Pojd",
+     "hyp": "Pojď",
+     "sentence": "Pojd až sem. Poslyš, kámo, mám po večeřce."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "dobre",
+     "hyp": "dobře",
+     "sentence": "Tati, pojď si zatancovat. Už zas na me svítí slunce svit... ptej se me, na co chceš, jen ne kam chci jít. Ty dobre víš, jak moc te chci obejmout... víš dobre, že hledám jen klidný kout."
+    }
+   ],
+   "wall_s": 72.1,
+   "ms_per_sentence": 3.6
+  },
+  "bilstm_mix3+robeczech/zpravodajstvi": {
+   "sentences": 10000,
+   "words": 150174,
+   "word_errors": 942,
+   "word_acc": 0.993727276359423,
+   "sentence_acc": 0.9141,
+   "char_acc": 0.9981985076235117,
+   "words_needing_diacritics": 74347,
+   "acc_on_words_needing_diacritics": 0.9905308889397016,
+   "baseline_word_acc_without_model": 0.5049276172972685,
+   "errors_per_1000_words": 6.272723640576931,
+   "tolerant": {
+    "word_acc": 0.9940735413586906,
+    "sentence_acc": 0.9181,
+    "excused": {
+     "dublet": 42,
+     "chyba v referenci": 10
+    },
+    "word_errors": 890
+   },
+   "sentences_by_error_count": {
+    "0": 9141,
+    "1": 790,
+    "2": 58,
+    "3": 9,
+    "4+": 2
+   },
+   "error_kinds": {
+    "špatná varianta": 434,
+    "chybí diakritika": 270,
+    "diakritika navíc": 238
+   },
+   "error_word_type": {
+    "běžné slovo": 675,
+    "vlastní jméno (velké písmeno uvnitř věty)": 267
+   },
+   "top_errors": [
+    [
+     "sezony → sezóny",
+     10
+    ],
+    [
+     "jí → ji",
+     7
+    ],
+    [
+     "sezona → sezóna",
+     6
+    ],
+    [
+     "sezoně → sezóně",
+     5
+    ],
+    [
+     "sezonu → sezónu",
+     5
+    ],
+    [
+     "ní → ni",
+     4
+    ],
+    [
+     "jejích → jejich",
+     4
+    ],
+    [
+     "Hamasu → Hamásu",
+     4
+    ],
+    [
+     "benzinu → benzínu",
+     3
+    ],
+    [
+     "týmů → týmu",
+     3
+    ],
+    [
+     "benzin → benzín",
+     3
+    ],
+    [
+     "soudů → soudu",
+     3
+    ],
+    [
+     "vozu → vozů",
+     3
+    ],
+    [
+     "připravení → připraveni",
+     3
+    ],
+    [
+     "spokojení → spokojeni",
+     3
+    ],
+    [
+     "úřadů → úřadu",
+     2
+    ],
+    [
+     "přesvědčená → přesvědčena",
+     2
+    ],
+    [
+     "balon → balón",
+     2
+    ],
+    [
+     "zesnula → zesnulá",
+     2
+    ],
+    [
+     "byť → být",
+     2
+    ],
+    [
+     "Gálvezová → Galvezová",
+     2
+    ],
+    [
+     "požadavku → požadavků",
+     2
+    ],
+    [
+     "sezonách → sezónách",
+     2
+    ],
+    [
+     "nákladu → nákladů",
+     2
+    ],
+    [
+     "sezonou → sezónou",
+     2
+    ],
+    [
+     "zaměřená → zaměřena",
+     2
+    ],
+    [
+     "elektromobilu → elektromobilů",
+     2
+    ],
+    [
+     "sezónu → sezonu",
+     2
+    ],
+    [
+     "Š → S",
+     2
+    ],
+    [
+     "Zabolotný → Zabolotny",
+     2
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Při vládou avizovaném masivním rozvoji jaderné energetiky bude muset být nalezen mnohem větší neporušený horninový masiv, než se dosud plánovalo.",
+     "hyp": "Při vládou avizovaném masivním rozvoji jaderné energetiky bude muset být nalezen mnohem větší neporušený horninový masív, než se dosud plánovalo."
+    },
+    {
+     "ref": "Tamní obrana totiž sice kapitulovala hned čtrnáctkrát a ani v kolonce porážek se neskvěla nula, ovšem bilance jedné remízy a jedné prohry stačila týmu k tomu, aby svého soupeře o bod předstihl.",
+     "hyp": "Tamní obrana totiž sice kapitulovala hned čtrnáctkrát a ani v kolonce porážek se neskvělá nula, ovšem bilance jedné remízy a jedné prohry stačila týmu k tomu, aby svého soupeře o bod předstihl."
+    },
+    {
+     "ref": "K tomu si pak i občas rád zahraji videohry nebo deskové hry.",
+     "hyp": "K tomu si pak i občas rád zahrají videohry nebo deskové hry."
+    },
+    {
+     "ref": "Důchodci si penzijní spoření bez státních bonusů mohou ponechat i z důvodu možnosti daňových odpočtů nebo příspěvků zaměstnavatele.",
+     "hyp": "Důchodci si penzijní spoření bez státních bonusů mohou ponechat i z důvodu možnosti daňových odpočtů nebo příspěvku zaměstnavatele."
+    },
+    {
+     "ref": "Policie prohledala i domy současného výkonného ředitele Rossoneri Giorgia Furloniho a bývalého šéfa Ivana Gazidise, který ve funkci působil v letech 2018 až 2022. Oba jsou podezřelí, že svazu zatajili důležité informace týkající se prodeje klubu.",
+     "hyp": "Policie prohledala i domy současného výkonného ředitele Rossoneri Giorgia Furloniho a bývalého šéfa Ivana Gazidiše, který ve funkci působil v letech 2018 až 2022. Oba jsou podezřelí, že svazu zatajili důležité informace týkající se prodeje klubu."
+    },
+    {
+     "ref": "Slavia odehrála první duel v novém roce, první po deseti dnech od zahájení přípravy na jarní část sezony.",
+     "hyp": "Slavia odehrála první duel v novém roce, první po deseti dnech od zahájení přípravy na jarní část sezóny."
+    },
+    {
+     "ref": "Anglický útočník totiž zezadu a nepozorovaně tělem odstavil Nathana Akého, který kvůli tomu na míč nedosáhl.",
+     "hyp": "Anglický útočník totiž zezadu a nepozorovaně tělem odstavil Nathana Akeho, který kvůli tomu na míč nedosáhl."
+    },
+    {
+     "ref": "Musíme brát, že konkurenční družstva vymýšlí něco lepšího a my je musíme dohnat a předehnat.",
+     "hyp": "Musíme brát, že konkurenční družstva vymyslí něco lepšího a my je musíme dohnat a předehnat."
+    },
+    {
+     "ref": "Nové rozpracované projekty se podle Peterové pohybují v řádu stovek MW.",
+     "hyp": "Nově rozpracované projekty se podle Peterové pohybují v řádu stovek MW."
+    },
+    {
+     "ref": "Práce pokračovali v rýchlom tempe a v priebehu necelého roka bola línia v bojaschopnom stave.",
+     "hyp": "Práce pokračovali v rychlom tempe a v přiebehu necelého roka bola linia v bojaschopnom šťávě."
+    },
+    {
+     "ref": "Ovlivnit vnímání a nastolit pocit \"rauše\" dokáže u dospělého člověka už jeden bonbon.",
+     "hyp": "Ovlivnit vnímání a nastolit pocit \"rause\" dokáže u dospělého člověka už jeden bonbon."
+    },
+    {
+     "ref": "Podtrženo a sečteno - období zvýšené inflace i drahých energií bude dost dlouhé, protože pravá příčina je jen překrývána a maskována.",
+     "hyp": "Podtrženo a sečteno - období zvýšené inflace i drahých energií bude dost dlouhé, protože pravá příčina je jen překrývaná a maskovaná."
+    },
+    {
+     "ref": "Jak se snažíš potlačit část svého já, kterému nedochází, že si prostě dýni, se kterou jsi rozjela svoje kuchařky, neodpářeš.",
+     "hyp": "Jak se snažíš potlačit část svého já, kterému nedochází, že si prostě dýni, se kterou jsi rozjela svoje kuchařky, neodpařeš."
+    },
+    {
+     "ref": "Za řídkým živým plotem začíná zarostlá zahrada a uprostřed ní září bílý prosklený ateliér, spravovaný nadací, nesoucí jméno sochařské dvojice.",
+     "hyp": "Za řídkým živým plotem začíná zarostlá zahrada a uprostřed ní září bílý prosklený ateliér, spravovaný nadaci, nesoucí jméno sochařské dvojice."
+    },
+    {
+     "ref": "Martinek), Machalík, Hrdlička (63.",
+     "hyp": "Martínek), Machalík, Hrdlička (63."
+    }
+   ],
+   "excused_sample": [
+    {
+     "why": "dublet",
+     "ref": "sezoně",
+     "hyp": "sezóně",
+     "sentence": "Pauli nečekaně vyhrálo ve Freiburgu 3:0 a dočkalo se první výhry v sezoně."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "rodine",
+     "hyp": "rodině",
+     "sentence": "\"Musíte ho nechať aj zlyhať,\" povedala rodine."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezony",
+     "hyp": "sezóny",
+     "sentence": "Ještě před měsícem totiž oba oznamovali rozchod, ale před druhým grandslamem sezony opět hlásili návrat, protože poznali, že to prý bez sebe nemohou vydržet."
+    },
+    {
+     "why": "dublet",
+     "ref": "balon",
+     "hyp": "balón",
+     "sentence": "Spíše by to chtělo přesnější finální přihrávku, prostrčený balon."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezonu",
+     "hyp": "sezónu",
+     "sentence": "Například Fuel Fit stojí kolem 70 korun za 100 ml a vystačí na 10 litrů benzinu, což mnohým vystačí na celou zahradní sezonu."
+    },
+    {
+     "why": "dublet",
+     "ref": "milión",
+     "hyp": "milion",
+     "sentence": "B. V. Sokolov oceňuje ztráty Číny na 3,8 miliónu mrtvých s tím, že v důsledku přímé bojové činnosti zahynul milión čínských civilistů."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónu",
+     "hyp": "milionu",
+     "sentence": "B. V. Sokolov oceňuje ztráty Číny na 3,8 miliónu mrtvých s tím, že v důsledku přímé bojové činnosti zahynul milión čínských civilistů."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezona",
+     "hyp": "sezóna",
+     "sentence": "Státy už nemohou sdílet stroje v takové míře jako v dobách, kdy se střídala sezona požárů na severu a jihu."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezon",
+     "hyp": "sezón",
+     "sentence": "Neděsily vás trochu statistiky z předchozích dvou sezon, v nichž hrál Horácký klub pokaždé baráž o udržení ve druhé lize?"
+    },
+    {
+     "why": "dublet",
+     "ref": "sezona",
+     "hyp": "sezóna",
+     "sentence": "Ono to je asi přirozené protože olympijská sezona byla hodně náročná a cesta zpátky trvá déle."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezony",
+     "hyp": "sezóny",
+     "sentence": "Jenže Nizozemcova touha osamostatnit se v historických tabulkách zatím převládá nad racionálním plánováním sezony."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezona",
+     "hyp": "sezóna",
+     "sentence": "V tomto ohledu je to skutečně výjimečná sezona."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezonu",
+     "hyp": "sezónu",
+     "sentence": "Základ mužstva na zlatém pražském šampionátu tvořili hráči, kteří měli zažitý systém - ten Radim Rulík se štábem razil celou sezonu."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezonních",
+     "hyp": "sezónních",
+     "sentence": "Kromě vývoje projektu pro přestavbu železniční stanice na místo paměti, jako vzdělávací a komunikační centrum, připravuje autorský tým Památníku ticha již několik let desítky sezonních akcí."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezoně",
+     "hyp": "sezóně",
+     "sentence": "Ale od města jsme měli před sezonou garantované, že po této sezoně mantinely budou."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezonu",
+     "hyp": "sezónu",
+     "sentence": "Také on je schopný tvořivé hry, a tomu odpovídají i jeho příjmy přes osm milionů dolarů za sezonu."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezony",
+     "hyp": "sezóny",
+     "sentence": "Tahoun mistrovského Leverkusenu a nejlepší hráč uplynulé sezony bundesligy se stal ve věku 21 let a 42 dnů nejmladším německým střelcem na Euru."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezoně",
+     "hyp": "sezóně",
+     "sentence": "Kotle vyrobené před rokem 2000 ještě žádnou určenou emisní třídu neměly, proto se v nich již v příští topné sezoně nebude smět topit."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "mir",
+     "hyp": "mír",
+     "sentence": "Tohle jsou obránci, kterým je svěřena ochrana obyvatel ruského světa?\" reagoval ultranacionalistický kanál Voenkor za použití pojmu \"ruskij mir\"."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezony",
+     "hyp": "sezóny",
+     "sentence": "Dominoval sérii Can-Am během sezony 1973."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezonách",
+     "hyp": "sezónách",
+     "sentence": "O kompetence se budeme tak jako v minulých sezonách dělit s dalšími zkušenými kluky."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezony",
+     "hyp": "sezóny",
+     "sentence": "Varaďův nečekaný vyhazov z Pardubic v průběhu dobře rozjeté sezony byl jedním z největších šoků ligy."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezonu",
+     "hyp": "sezónu",
+     "sentence": "Přestože radní chtějí vše stihnout co nejrychleji, předpokládají, že nový fotopoint nezačnou lidé využívat dříve než příští turistickou sezonu."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezony",
+     "hyp": "sezóny",
+     "sentence": "Vše chceme připravit do začátku další turistické sezony,\" doplnil Kabát."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "petek",
+     "hyp": "pětek",
+     "sentence": "Každý sem přiveze 106 krychlových metrů petek a 60 kubíků plechovek."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezoně",
+     "hyp": "sezóně",
+     "sentence": "Alergiky trápí v pylové sezoně především problémy s očima a dýcháním."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezóně",
+     "hyp": "sezoně",
+     "sentence": "V hlavní sezóně ale musíte počítat s tím, že bude opravdu rušné a plné lidí."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "kalendar",
+     "hyp": "kalendář",
+     "sentence": "\"Za jakékoliv informace budeme rádi a můžete je zasílat na kalendar@pcr.cz."
+    },
+    {
+     "why": "dublet",
+     "ref": "vagonu",
+     "hyp": "vagónu",
+     "sentence": "Z vyvýšené plošiny zásobníku nakládku zajišťuje jediný pracovník, který pákou uvolní výpust a kámen se začne sypat do vagonu."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezonním",
+     "hyp": "sezónním",
+     "sentence": "V tuzemsku se sezonním ceníkem pracují například lyžařské resorty."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezony",
+     "hyp": "sezóny",
+     "sentence": "Každoroční boj o místo na závěrečném turnaji sezony míří do velkého finále, tentokrát bude hlavní trenér Radim Rulík se svými kolegy moct vybírat z bohatého výčtu 37 povolaných reprezentantů."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "patrilo",
+     "hyp": "patřilo",
+     "sentence": "Síce občas vystrašení, občas sklamaní, ale to k tomu patrilo."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezony",
+     "hyp": "sezóny",
+     "sentence": "\"Vrchol sezony, osvěžující, netradiční program, s intenzitou a rozmachem zahraný."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "vode",
+     "hyp": "vodě",
+     "sentence": "Následuje pramen železité vody, objevený roku 1856 (slovinsky zvaný Izvir kisle vode)."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezónu",
+     "hyp": "sezonu",
+     "sentence": "Hradecké Lvice hlásí pro novou sezónu i další velké změny."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezonu",
+     "hyp": "sezónu",
+     "sentence": "V prohlášení zaslaném médiím oznámil, že smlouvu s Tridentem, za který jezdil od roku 2022 nejprve ve formuli 3 a nyní s ním absolvuje druhou sezonu o úroveň výš, ukončil kvůli malé konkurenceschopnosti smlouvu."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "To, že Francie, která má téměř 70 miliónů obyvatel, žádnou funkci ve vedení EU nemá, zatímco Estonsko s jedním milionem a Malta s půl milionem obyvatel, mají dva ze čtyř těchto vysokých postů, není výrazem demokracie či uznávání malých zemí."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezoně",
+     "hyp": "sezóně",
+     "sentence": "Pravděpodobnější ale údajně je Říčkův přesun z Dynama do Komety po sezoně."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Pred",
+     "hyp": "Před",
+     "sentence": "Pred desiatimi rokmi si Peter všimol, že jeho šesťročný sused Janko vyzeral často nahnevane."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezona",
+     "hyp": "sezóna",
+     "sentence": "New Jersey brzy skončí sezona."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezony",
+     "hyp": "sezóny",
+     "sentence": "Slavia odehrála první duel v novém roce, první po deseti dnech od zahájení přípravy na jarní část sezony."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezonou",
+     "hyp": "sezónou",
+     "sentence": "Brentford před jeho čtvrtou sezonou v Premier League posílil portugalský talent Fábio Carvalho z Liverpoolu."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Burska",
+     "hyp": "Burská",
+     "sentence": "Burska s Tkadlecovou do dnešního programu vstoupily skvěle a po první jízdě jim patřilo druhé místo."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "signature",
+     "hyp": "signatuře",
+     "sentence": "Milovníci míchaných nápojů si ale také přijdou na své díky signature koktejlu Oringer, který propojuje Becherovku Orange & Ginger se zázvorovou limonádou a pomerančem."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "nahnevane",
+     "hyp": "nahněvané",
+     "sentence": "Pred desiatimi rokmi si Peter všimol, že jeho šesťročný sused Janko vyzeral často nahnevane."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezonách",
+     "hyp": "sezónách",
+     "sentence": "Jeho původního nástupce Maca Jonese poslali po neuspokojivých třech sezonách do Jacksonville a teď si vybrali na trojce dalšího v pořadí."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezonou",
+     "hyp": "sezónou",
+     "sentence": "Ale od města jsme měli před sezonou garantované, že po této sezoně mantinely budou."
+    },
+    {
+     "why": "dublet",
+     "ref": "balon",
+     "hyp": "balón",
+     "sentence": "Hrajeme ve vysoké intenzitě, vytváříme tlak na balon."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezona",
+     "hyp": "sezóna",
+     "sentence": "\"Z individuálního hlediska pro mě sezona byla extrémně nad očekávání."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezony",
+     "hyp": "sezóny",
+     "sentence": "Od sezony 2010/2011 byl deset let sólistou Vídeňské opery."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezónu",
+     "hyp": "sezonu",
+     "sentence": "Já teď vím, že mám sezónu a v dubnu volno, a pak se uvidí."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezona",
+     "hyp": "sezóna",
+     "sentence": "Od 1. června začne sezona ve Velkých Losinách na Šumpersku."
+    }
+   ],
+   "wall_s": 65.7,
+   "ms_per_sentence": 6.57
+  },
+  "bilstm_mix3+robeczech/web": {
+   "sentences": 10000,
+   "words": 148568,
+   "word_errors": 1580,
+   "word_acc": 0.9893651391955199,
+   "sentence_acc": 0.8722,
+   "char_acc": 0.9969432935760619,
+   "words_needing_diacritics": 73453,
+   "acc_on_words_needing_diacritics": 0.9852286496126775,
+   "baseline_word_acc_without_model": 0.5055933983091917,
+   "errors_per_1000_words": 10.634860804480104,
+   "tolerant": {
+    "word_acc": 0.9903545851058101,
+    "sentence_acc": 0.8795,
+    "excused": {
+     "chyba v referenci": 118,
+     "dublet": 29
+    },
+    "word_errors": 1433
+   },
+   "sentences_by_error_count": {
+    "0": 8722,
+    "1": 1088,
+    "2": 142,
+    "3": 25,
+    "4+": 23
+   },
+   "error_kinds": {
+    "špatná varianta": 664,
+    "diakritika navíc": 495,
+    "chybí diakritika": 421
+   },
+   "error_word_type": {
+    "běžné slovo": 1282,
+    "vlastní jméno (velké písmeno uvnitř věty)": 298
+   },
+   "top_errors": [
+    [
+     "Louňová → Lounová",
+     10
+    ],
+    [
+     "pujcka → půjčka",
+     9
+    ],
+    [
+     "jí → ji",
+     8
+    ],
+    [
+     "Světlá → Světla",
+     7
+    ],
+    [
+     "sezony → sezóny",
+     5
+    ],
+    [
+     "programů → programu",
+     5
+    ],
+    [
+     "ji → jí",
+     5
+    ],
+    [
+     "pujcky → půjčky",
+     5
+    ],
+    [
+     "ní → ni",
+     4
+    ],
+    [
+     "milionů → milionu",
+     4
+    ],
+    [
+     "duli → důlí",
+     4
+    ],
+    [
+     "Ctiměřice → Ctimeřice",
+     4
+    ],
+    [
+     "stádiu → stadiu",
+     3
+    ],
+    [
+     "Vaší → Vaši",
+     3
+    ],
+    [
+     "odpadů → odpadu",
+     3
+    ],
+    [
+     "spokojení → spokojeni",
+     3
+    ],
+    [
+     "filmů → filmu",
+     3
+    ],
+    [
+     "svojí → svoji",
+     3
+    ],
+    [
+     "produktů → produktu",
+     3
+    ],
+    [
+     "kc → kč",
+     3
+    ],
+    [
+     "sezóny → sezony",
+     3
+    ],
+    [
+     "řídící → řídicí",
+     3
+    ],
+    [
+     "přesné → přesně",
+     3
+    ],
+    [
+     "domů → domu",
+     3
+    ],
+    [
+     "produktu → produktů",
+     3
+    ],
+    [
+     "sezónu → sezonu",
+     3
+    ],
+    [
+     "dobré → dobře",
+     3
+    ],
+    [
+     "problému → problémů",
+     3
+    ],
+    [
+     "zaměřená → zaměřena",
+     2
+    ],
+    [
+     "Agilé → Agile",
+     2
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Obsahuje kousky klikvy a jahod a je máčená v lahodné polevě.",
+     "hyp": "Obsahuje kousky klikvy a jahod a je máčena v lahodné polevě."
+    },
+    {
+     "ref": "Já měl takový jiný, ze začátku celkem festovný a taky nepropustný, časem ale úplně jemný a savý materiál.",
+     "hyp": "Já měl takový jiný, ze začátku celkem festovny a taky nepropustný, časem ale úplně jemný a savý materiál."
+    },
+    {
+     "ref": "Keš musíte pracně hledat, stejně jako některé prodejny s vizitkami.",
+     "hyp": "Kes musíte pracně hledat, stejně jako některé prodejny s vizitkami."
+    },
+    {
+     "ref": "Těsný, nebo také Klausový důl, je jedno z nejkrásnějších údolí Krkonoš, a přitom je málo navštěvovaný.",
+     "hyp": "Těsný, nebo také Klausovy důl, je jedno z nejkrásnějších údolí Krkonoš, a přitom je málo navštěvovaný."
+    },
+    {
+     "ref": "Nalezněte poptávky a veřejné zakázky ze zahraničí nebo ČR.",
+     "hyp": "Naleznete poptávky a veřejné zakázky ze zahraničí nebo ČR."
+    },
+    {
+     "ref": "Jde mezi nimi uskutecnit videohovor?",
+     "hyp": "Jde mezi nimi uskutečnit videohovor?"
+    },
+    {
+     "ref": "K porovnání naměřených výsledkú jsem využil spektrálních charakteristik, které jsem získal grafickou metodou ze změřených saturačních charakteristik.",
+     "hyp": "K porovnání naměřených výsledků jsem využil spektrálních charakteristik, které jsem získal grafickou metodou ze změřených saturačních charakteristik."
+    },
+    {
+     "ref": "Celodenní plavba na kánoích nebo raftech (pro 4 nebo 6 osob) ze Zlaté Koruny do Boršova nad Vltavou, romantickým kaňonem Vltavy, který patří k nejkrásnějším a při tom nejklidnějším úsekům řeky.",
+     "hyp": "Celodenní plavba na kanoích nebo raftech (pro 4 nebo 6 osob) ze Zlaté Koruny do Boršova nad Vltavou, romantickým kaňonem Vltavy, který patří k nejkrásnějším a při tom nejklidnějším úsekům řeky."
+    },
+    {
+     "ref": "Zajímavé je, že to vzniklo po nějaké době částečné výměny chemické kosmetiky za přírodní (olejové odličovací sérum, hyaluronové sérum, maska na akne Tarika – nic jiného jsem v posledních letech neměnila).",
+     "hyp": "Zajímavé je, že to vzniklo po nějaké době částečné výměny chemické kosmetiky za přírodní (olejové odličovací sérum, hyaluronové sérum, maska na akné Tarika – nic jiného jsem v posledních letech neměnila)."
+    },
+    {
+     "ref": "Doporučujeme i rozhovor se specialistou na pasivní domy Stanislavem Karáskem ze společnosti KARON popř. reportáže přímo z návštěv pasivních domů postavených z NOVATOPu “Ptají se nás, proč nemáme komín” nebo “Pasivní dům máme pod přísnou kontrolou”.",
+     "hyp": "Doporučujeme i rozhovor se specialistou na pasivní domy Stanislavem Karáskem ze společnosti KARON popř. reportáže přímo z návštěv pasivních domů postavených z NOVÁTOPu “Ptají se nás, proč nemáme komín” nebo “Pasivní dům máme pod přísnou kontrolou”."
+    },
+    {
+     "ref": "Dámské tričko bez rukávu ve vysoké gramáži 190 g/m2.",
+     "hyp": "Dámské tričko bez rukávů ve vysoké gramáži 190 g/m2."
+    },
+    {
+     "ref": "Agata Hanychova Nude Pics Videos, Sex...",
+     "hyp": "Agáta Hanychová Nude Pics Videos, Sex..."
+    },
+    {
+     "ref": "Dokáže uhasit žízeň suchých nebo krepatých vlasů a vrátit je zpět do stavu zdraví.",
+     "hyp": "Dokáže uhasit žízeň suchých nebo křepatých vlasů a vrátit je zpět do stavu zdraví."
+    },
+    {
+     "ref": "Řešení: valeriána a escholtzia.",
+     "hyp": "Řešení: valeriana a escholtzia."
+    },
+    {
+     "ref": "Tato řada je zaměřená na anti-aging péči a najdete v ní Denní krém Agilé Jour K, Noční krém Agilé Nuit K, Rozjasňující sérum s vitamínem C a Omlazující sérum Retinol Like.",
+     "hyp": "Tato řada je zaměřena na anti-aging péči a najdete v ní Denní krém Agile Jour K, Noční krém Agile Nuit K, Rozjasňující sérum s vitaminem C a Omlazující sérum Retinol Like."
+    }
+   ],
+   "excused_sample": [
+    {
+     "why": "chyba v referenci",
+     "ref": "vyjimka",
+     "hyp": "výjimka",
+     "sentence": "Jediným a důležitým pravidlem je že každý dostane přezdívku zvířátka aniž by si ji sám vybral jediná vyjimka je pokud už takovou přezdívku má."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "pujcka",
+     "hyp": "půjčka",
+     "sentence": "Online Nejrychlejsi pujcka dnes Online Pujcka Ihned esk Kamenice - Global Contract. y online pujcka zlaté horyu Potřebujete co nejrychleji nebankovní půjčku bez náhledu do registru či poplatků předem a zbytečného papírování?"
+    },
+    {
+     "why": "dublet",
+     "ref": "sezony",
+     "hyp": "sezóny",
+     "sentence": "Název avizuje cyklistický závod, který bude jedním z vrcholů letní cyklistické sezony na českých silnicích."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "nevenujeme",
+     "hyp": "nevěnujeme",
+     "sentence": "Nejčastěji nevenujeme pozornost nouzovým světelným zdrojům."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezoně",
+     "hyp": "sezóně",
+     "sentence": "Vůbec poprvé v této sezoně."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "pred",
+     "hyp": "před",
+     "sentence": "Stupen krytí IP65 ciní svítidlo prokazatelne prachotesným a chrání ho pred proudy vody, takže odolá i venkovním povetrnostním podmínkám."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "temat",
+     "hyp": "témat",
+     "sentence": "Zobacz temat - nk3d."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "gelove",
+     "hyp": "gelové",
+     "sentence": "Nehty a gelové nehty jsou v České republice velmi oblíbené, gelove nehty razitka a kde koupit mavala lak na nehty zajímá stále více lidí a proto vám přinášíme tyto důležité informace i o lak na nehty catrice a zapékací laky na nehty."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Stupen",
+     "hyp": "Stupeň",
+     "sentence": "Stupen krytí IP65 ciní svítidlo prokazatelne prachotesným a chrání ho pred proudy vody, takže odolá i venkovním povetrnostním podmínkám."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "hnet",
+     "hyp": "hnět",
+     "sentence": "Nová SMS půjčka.hnet na ruku brno."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "veci",
+     "hyp": "věci",
+     "sentence": "Vezmite veci do svojich rúk."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezóny",
+     "hyp": "sezony",
+     "sentence": "Včerejší podvečer na piazzettě Janáčkova divadla se nesl ve znamení koncertu k zahájení sezóny 2019/2020 Národního divadla Brno (NdB)."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "pujcka",
+     "hyp": "půjčka",
+     "sentence": "Opis Domaci film \"Mala nocna muzika\" iz 2002 godine je vyplatou pujcka 10000kc na delsi dobu nebankovni pujcka hotovost ihned brno rychlá Výše půjčky od 500 Kč - 170 000 Kč. Doba splatnosti 1 den - 84 měsíců."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "vyzen",
+     "hyp": "vyžeň",
+     "sentence": "V IB se objeví předschválená nabídka (která narozdíl od jiných bank opravdu platí) a je to na Referendum na Slovensku v roku 2015 - Wikipédia. nebankovní půjčka nový jičín o2 Pujcka na smenkurychla pujcka breclavFinstar servis-vyzen pjky ihned Podnikatel nabz pjku."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "radio",
+     "hyp": "rádio",
+     "sentence": "Teď řeším to same resp. když to shrnu co jsem zjistil: origo anténa obsahuje zesilovač napájeny po koaxu bud z origo radia nebo je potřeba mit mezi radiem a anténou vloženy takový ten napájecí modul za cca. 100,- a pak lze použit i neorigo radio."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Nebankovni",
+     "hyp": "Nebankovní",
+     "sentence": "Nebankovni půjčky ihned kroměříž - Rychlé online půjčky do 24 hodin."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezón",
+     "hyp": "sezon",
+     "sentence": "Alespoň, že v polovině devadesátých let tahle píseň zněla během několika sezón NBA při zápasech New York Knicks v Madison Square Garden, v roce 2005 našla uplatnění v traileru k filmu Hitch: Lék pro moderního muže s Willem Smithem v hlavní roli a loni byla použita do televizní reklamy na džíny Lee."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "dohonte",
+     "hyp": "dohoňte",
+     "sentence": "Pokud se tedy setkáte s takovým zodpovědným člověkem na své životní cestě, na chvíli neváhejte, dohonte ho a hned se proveďte!"
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "mavala",
+     "hyp": "mávala",
+     "sentence": "Nehty a gelové nehty jsou v České republice velmi oblíbené, gelove nehty razitka a kde koupit mavala lak na nehty zajímá stále více lidí a proto vám přinášíme tyto důležité informace i o lak na nehty catrice a zapékací laky na nehty."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Spolecnost",
+     "hyp": "Společnost",
+     "sentence": "Spolecnost Potrebujete penize pred vyplatou?"
+    },
+    {
+     "why": "dublet",
+     "ref": "salonech",
+     "hyp": "salónech",
+     "sentence": "Nemusíte utrácet peníze v drahých kadeřnických salonech a čekat dny a měsíce, abyste si dali dobrý účes."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "nechape",
+     "hyp": "nechápe",
+     "sentence": "Jeste nekdo to nechape???"
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "pujcky",
+     "hyp": "půjčky",
+     "sentence": "Půjčka 2000 Kč online pujcky bez registru velká bystřice pod hostýnem na účet je bleskova pujcka 500 koruny variantou v situaci, kdy potřebujete peníze opravdu rychle a najisto."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "pujcka",
+     "hyp": "půjčka",
+     "sentence": "Online Nejrychlejsi pujcka dnes Online Pujcka Ihned esk Kamenice - Global Contract. y online pujcka zlaté horyu Potřebujete co nejrychleji nebankovní půjčku bez náhledu do registru či poplatků předem a zbytečného papírování?"
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "pujcky",
+     "hyp": "půjčky",
+     "sentence": "Online pujcky ihned Strakonice pujcky online Štětí pujcky k vam sko půjčky výpočet Pujcky Pred Výplatou Červenýpujcky do 4000kc pujcky bez registru online Hrádek půjčka wikipedia online pujcka ihned na úcet Litvínov pujčka znojmo ihned."
+    },
+    {
+     "why": "dublet",
+     "ref": "salónech",
+     "hyp": "salonech",
+     "sentence": "S kosmetikou Dr.ENTNER se můžete setkat nejen u kosmetiček, ve vybraných salónech, ale též ve zdravotnickém resortu na prestižních klinikách, které jsou odběratelem mnoha výrobků."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "posilily",
+     "hyp": "posílily",
+     "sentence": "Starší žákyně posilily družstvo dorostenek a tak si dnes pouze některé vyzkoušely pár disciplín."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "pujcka",
+     "hyp": "půjčka",
+     "sentence": "V IB se objeví předschválená nabídka (která narozdíl od jiných bank opravdu platí) a je to na Referendum na Slovensku v roku 2015 - Wikipédia. nebankovní půjčka nový jičín o2 Pujcka na smenkurychla pujcka breclavFinstar servis-vyzen pjky ihned Podnikatel nabz pjku."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "baleriny",
+     "hyp": "baleríny",
+     "sentence": "Boty Gabor - vycházkové dámské kožené baleriny šíře F s koženou stélkou mají klínek vysoký 2,5 cm."
+    },
+    {
+     "why": "dublet",
+     "ref": "salónu",
+     "hyp": "salonu",
+     "sentence": "Jednotlivé produkty jsou skutečným pohlazením, díky kterému si můžete dopřát zážitek jako v salónu i v pohodlí domova."
+    },
+    {
+     "why": "dublet",
+     "ref": "kupón",
+     "hyp": "kupon",
+     "sentence": "FeaturedNákupNovinkyRC ToysSlevyDrony, RC auta a další se slevou 10%Dnes nám ve schránce přistál slevový kupón, který je platný pro kompletní nabídku eshopu ."
+    },
+    {
+     "why": "dublet",
+     "ref": "celosezónní",
+     "hyp": "celosezonní",
+     "sentence": "Poměrně vysoká nadmořská výška Passo Rolle a zároveň téměř 100% pokrytí umělým zasněžování zajistí celosezónní lyžování."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "razitka",
+     "hyp": "razítka",
+     "sentence": "Nehty a gelové nehty jsou v České republice velmi oblíbené, gelove nehty razitka a kde koupit mavala lak na nehty zajímá stále více lidí a proto vám přinášíme tyto důležité informace i o lak na nehty catrice a zapékací laky na nehty."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "pujcky",
+     "hyp": "půjčky",
+     "sentence": "Online nebankovní rychlé pujcky ihned Chotěboř Půjčky ."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "penize",
+     "hyp": "peníze",
+     "sentence": "Spolecnost Potrebujete penize pred vyplatou?"
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "Dětské muzeum v prostorách Březinova statku, jehož náročná proměna stála zhruba 19 miliónů korun, se tak zařadilo mezi nejnavštěvovanější muzea v regionu."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "cum",
+     "hyp": "čum",
+     "sentence": "Shemale porno prostitutky anální prostitutky zobrazit kočička tantra masáž heerenveen cum plný zadek twitter děvka."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "premieru",
+     "hyp": "premiéru",
+     "sentence": "Varianta 1 již měla svou premieru v České republice v posledních 50 letech."
+    },
+    {
+     "why": "dublet",
+     "ref": "citronem",
+     "hyp": "citrónem",
+     "sentence": "Bezová marmeláda s citronem a hřebíčkem: 20 čerstvých bezových květů /otrhat od stopek/ zalít 750 ml převařené vody a nechat v chladu 3 dny."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "delsi",
+     "hyp": "delší",
+     "sentence": "Opis Domaci film \"Mala nocna muzika\" iz 2002 godine je vyplatou pujcka 10000kc na delsi dobu nebankovni pujcka hotovost ihned brno rychlá Výše půjčky od 500 Kč - 170 000 Kč. Doba splatnosti 1 den - 84 měsíců."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Jeste",
+     "hyp": "Ještě",
+     "sentence": "Jeste nekdo to nechape???"
+    },
+    {
+     "why": "dublet",
+     "ref": "sezony",
+     "hyp": "sezóny",
+     "sentence": "Kuala Lumpur (Malajsie) - Litvínovský triatlonista Jakub Langhammer se chystá na svůj poslední závod sezony."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Autoradio",
+     "hyp": "Autorádio",
+     "sentence": "Měla jsem možnost spolupracovat v mnoha zajímavých projektech na předních rozhlasových stanicích jako „Lux FM“, Kiss FM“, či „Autoradio“."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "akne",
+     "hyp": "akné",
+     "sentence": "Zajímavé je, že to vzniklo po nějaké době částečné výměny chemické kosmetiky za přírodní (olejové odličovací sérum, hyaluronové sérum, maska na akne Tarika – nic jiného jsem v posledních letech neměnila)."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "vyzyvatelku",
+     "hyp": "vyzývatelku",
+     "sentence": "Byla jednou z největších favoritek na startovce UFC 275 a brazilskou vyzyvatelku Tailu Santos měla šampionka Valentina Shevchenko bez mrknutí oka přejet."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "leta",
+     "hyp": "léta",
+     "sentence": "A to i tehdy, když leta letoucí kupujete jeden stejný výrobek."
+    },
+    {
+     "why": "dublet",
+     "ref": "citrónovou",
+     "hyp": "citronovou",
+     "sentence": "Do lahve nebo hrnce dáme ustřižené květy, na kolečka nakrájený oloupaný citrón, kyselinu citrónovou a vše zalijeme převařenou a zchlazenou vodou."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "pujcka",
+     "hyp": "půjčka",
+     "sentence": "Online pujcky ihned Strakonice pujcky online Štětí pujcky k vam sko půjčky výpočet Pujcky Pred Výplatou Červenýpujcky do 4000kc pujcky bez registru online Hrádek půjčka wikipedia online pujcka ihned na úcet Litvínov pujčka znojmo ihned."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónu",
+     "hyp": "milionu",
+     "sentence": "Atlético je nejvážnějším zájemcem o služby reprezentačního špílmachra a původně nabídlo Borussii za českého fotbalistu 9,5 miliónu eur."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "musim",
+     "hyp": "musím",
+     "sentence": "Dokonce jsem ani nebyla nervózní při přípravách, za což musim poděkovat hlavně svojí macešce, svědkyňce a výborným kadeřnicím."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "uskutecnit",
+     "hyp": "uskutečnit",
+     "sentence": "Jde mezi nimi uskutecnit videohovor?"
+    },
+    {
+     "why": "dublet",
+     "ref": "sezóny",
+     "hyp": "sezony",
+     "sentence": "- Zejména pak by si měl dát pozor ten, kdo plánuje Korfu navštívit v první polovině letní sezóny nebo na jejím konci na konci září."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "mediciny",
+     "hyp": "medicíny",
+     "sentence": "Několikrát týdně jezdí na mikroproudy a magnet do Prahy, do centra pohybove mediciny Profesora Koláře."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "slovniku",
+     "hyp": "slovníku",
+     "sentence": "Tento překlad je i v online slovniku na Seznamu (twirl)."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "vyplatou",
+     "hyp": "výplatou",
+     "sentence": "Opis Domaci film \"Mala nocna muzika\" iz 2002 godine je vyplatou pujcka 10000kc na delsi dobu nebankovni pujcka hotovost ihned brno rychlá Výše půjčky od 500 Kč - 170 000 Kč. Doba splatnosti 1 den - 84 měsíců."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "drazby",
+     "hyp": "dražby",
+     "sentence": "Internetová aukce se uskuteční dne 03.12.2020 od 10:00 na stránkách s-drazby.cz."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Nemuze",
+     "hyp": "Nemůže",
+     "sentence": "Nemuze prezit....je to brana do pekel."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "nekdo",
+     "hyp": "někdo",
+     "sentence": "Jeste nekdo to nechape???"
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "vikendu",
+     "hyp": "víkendu",
+     "sentence": "Tak jsem si dnes dělala ten testík ,některé si mě možná již pamatujete no a zase mi nevyšel,je to ale asi hlavně díky tomu ,že jsem nedočkavec:-/ menses mám mít teď o vikendu 6-7.10 tak si jej udělám v pondělí nebo v uterý znova pokud menses nedorazí!což bych byla nejrači!!"
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "mit",
+     "hyp": "mít",
+     "sentence": "Teď řeším to same resp. když to shrnu co jsem zjistil: origo anténa obsahuje zesilovač napájeny po koaxu bud z origo radia nebo je potřeba mit mezi radiem a anténou vloženy takový ten napájecí modul za cca. 100,- a pak lze použit i neorigo radio."
+    }
+   ],
+   "wall_s": 89.0,
+   "ms_per_sentence": 8.9
+  },
+  "bilstm_mix3+robeczech/parlament": {
+   "sentences": 10000,
+   "words": 188939,
+   "word_errors": 685,
+   "word_acc": 0.9963744912379128,
+   "sentence_acc": 0.9376,
+   "char_acc": 0.9990811261295801,
+   "words_needing_diacritics": 101015,
+   "acc_on_words_needing_diacritics": 0.9943968717517201,
+   "baseline_word_acc_without_model": 0.46535654364636203,
+   "errors_per_1000_words": 3.6255087620872346,
+   "tolerant": {
+    "word_acc": 0.9964274183731258,
+    "sentence_acc": 0.9385,
+    "excused": {
+     "dublet": 8,
+     "chyba v referenci": 2
+    },
+    "word_errors": 675
+   },
+   "sentences_by_error_count": {
+    "0": 9376,
+    "1": 567,
+    "2": 55,
+    "3": 1,
+    "4+": 1
+   },
+   "error_kinds": {
+    "špatná varianta": 382,
+    "chybí diakritika": 184,
+    "diakritika navíc": 119
+   },
+   "error_word_type": {
+    "běžné slovo": 640,
+    "vlastní jméno (velké písmeno uvnitř věty)": 45
+   },
+   "top_errors": [
+    [
+     "společností → společnosti",
+     13
+    ],
+    [
+     "trhů → trhu",
+     13
+    ],
+    [
+     "jejích → jejich",
+     12
+    ],
+    [
+     "činností → činnosti",
+     9
+    ],
+    [
+     "dopadu → dopadů",
+     8
+    ],
+    [
+     "systémů → systému",
+     8
+    ],
+    [
+     "programů → programu",
+     7
+    ],
+    [
+     "problému → problémů",
+     7
+    ],
+    [
+     "podporuji → podporují",
+     6
+    ],
+    [
+     "návrhů → návrhu",
+     6
+    ],
+    [
+     "jíž → již",
+     5
+    ],
+    [
+     "považuji → považují",
+     5
+    ],
+    [
+     "odpadu → odpadů",
+     5
+    ],
+    [
+     "schopná → schopna",
+     4
+    ],
+    [
+     "miliónů → milionů",
+     4
+    ],
+    [
+     "jista → jistá",
+     4
+    ],
+    [
+     "usury → úsury",
+     4
+    ],
+    [
+     "přesvědčení → přesvědčeni",
+     4
+    ],
+    [
+     "příjmu → příjmů",
+     4
+    ],
+    [
+     "rozhodné → rozhodně",
+     3
+    ],
+    [
+     "možností → možnosti",
+     3
+    ],
+    [
+     "jistí → jisti",
+     3
+    ],
+    [
+     "odpadů → odpadu",
+     3
+    ],
+    [
+     "společné → společně",
+     3
+    ],
+    [
+     "fondů → fondu",
+     3
+    ],
+    [
+     "postupů → postupu",
+     3
+    ],
+    [
+     "seznamů → seznamu",
+     3
+    ],
+    [
+     "dopadů → dopadu",
+     3
+    ],
+    [
+     "schopní → schopni",
+     3
+    ],
+    [
+     "CS → ČS",
+     3
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "To je důvod, proč jsem hlasoval pro zprávu, neboť velmi podporuji opatření na zjednodušení a modernizaci postupů.",
+     "hyp": "To je důvod, proč jsem hlasoval pro zprávu, neboť velmi podporují opatření na zjednodušení a modernizaci postupů."
+    },
+    {
+     "ref": "Nicméně co se týká spotřebních daní, politický obsah by se neměl zastavit u technických otázek, jak zde již zmínil můj kolega Manuel António dos Santos.",
+     "hyp": "Nicméně co se týká spotřebních daní, politický obsah by se neměl zastavit u technických otázek, jak zde již zmínil můj kolega Manuel Antonio dos Santos."
+    },
+    {
+     "ref": "Rozhovory mají také zásadní význam pro obnovení financování země, jíž bylo pozastaveno více než 600 milionů EUR z rozvojové pomoci EU.",
+     "hyp": "Rozhovory mají také zásadní význam pro obnovení financování země, již bylo pozastaveno více než 600 milionů EUR z rozvojové pomoci EU."
+    },
+    {
+     "ref": "Netajím se tím, že podle mého názoru bychom se měli zamyslet nad tím, zda přijmout americký model nezávislé agentury, která bude založena mimo Komisi a bude provádět posouzení dopadu právních předpisů podle normalizovaného postupu, a to nejen pro Komisi, ale i pro všechny ostatní orgány.",
+     "hyp": "Netajím se tím, že podle mého názoru bychom se měli zamyslet nad tím, zda přijmout americký model nezávislé agentury, která bude založena mimo Komisi a bude provádět posouzení dopadů právních předpisů podle normalizovaného postupu, a to nejen pro Komisi, ale i pro všechny ostatní orgány."
+    },
+    {
+     "ref": "Zřeknutím se úvěrů ve výši 600 milionů eur dostupných k financování projektu ITER na pozadí krize, kdy panuje nedostatek evropských veřejných peněz, projevili Socialisté svou nezodpovědnost a nedůslednost, a ohrožují tak strategický projekt, který přispívá k vytváření pracovních míst.",
+     "hyp": "Zřeknutím se úvěru ve výši 600 milionů eur dostupných k financování projektu ITER na pozadí krize, kdy panuje nedostatek evropských veřejných peněz, projevili Socialisté svou nezodpovědnost a nedůslednost, a ohrožují tak strategický projekt, který přispívá k vytváření pracovních míst."
+    },
+    {
+     "ref": "V Izraeli provádělo vyšetřování cílů a taktiky používané během operace Lité olovo armádní veleníči vojenská policie, což vážně ohrožuje nezávislost výsledků; na straně Hamásu přetrvává neschopnost řešit přiměřené odpalování raket do jižního Izraele.",
+     "hyp": "V Izraeli provádělo vyšetřování cílů a taktiky používané během operace Lité olovo armádní veleníci vojenská policie, což vážně ohrožuje nezávislost výsledků; na straně Hamásu přetrvává neschopnost řešit přiměřené odpalování raket do jižního Izraele."
+    },
+    {
+     "ref": "Rozsáhlejší využívání transevropských sítí pro komunikaci mezi obchodníky a orgány souvisejícími se spotřební daní a mezi orgány samotnými zkrátí čas potřebný pro zhostění se daňových závazků souvisejících se zbožím podléhajícím spotřební dani.",
+     "hyp": "Rozsáhlejší využívání transevropských sítí pro komunikaci mezi obchodníky a orgány souvisejícími se spotřební daní a mezi orgány samotnými zkrátí čas potřebný pro zhoštění se daňových závazků souvisejících se zbožím podléhajícím spotřební dani."
+    },
+    {
+     "ref": "Snažíme se přesvědčit čínskou vládu a dalajlamu, aby navázali tento konstruktivní a zásadní dialog - dialogů už bylo mnoho, ale žádný zásadní - za účelem dosažení udržitelného řešení, které bude přijatelné pro všechny a bude plně respektovat tibetskou kulturu, náboženství a identitu.",
+     "hyp": "Snažíme se přesvědčit čínskou vládu a dalajlámu, aby navázali tento konstruktivní a zásadní dialog - dialogu už bylo mnoho, ale žádný zásadní - za účelem dosažení udržitelného řešení, které bude přijatelné pro všechny a bude plně respektovat tibetskou kulturu, náboženství a identitu."
+    },
+    {
+     "ref": "Dokument hovoří o změnách k lepšímu vyplývajícím z přijetí nového statutu, ale i činností EIB.",
+     "hyp": "Dokument hovoří o změnách k lepšímu vyplývajícím z přijetí nového statutu, ale i činnosti EIB."
+    },
+    {
+     "ref": "Domnívám se, že Komise musí byt také ostražitá, protože je očividné, že některé členské státy se v této oblasti nacházejí mnohem dál než jiné.",
+     "hyp": "Domnívám se, že Komise musí být také ostražitá, protože je očividné, že některé členské státy se v této oblasti nacházejí mnohem dál než jiné."
+    },
+    {
+     "ref": "Ačkoli fundamentalistický režim ajatoláhů prohlásil, že jeho úmysly jsou dobré a že vyrábí jadernou energii pro mírové účely, mezinárodní společenství o tom není přesvědčeno a oprávněně vnímá Írán jako sílící hrozbu.",
+     "hyp": "Ačkoli fundamentalistický režim ajatoláhu prohlásil, že jeho úmysly jsou dobré a že vyrábí jadernou energii pro mírové účely, mezinárodní společenství o tom není přesvědčeno a oprávněně vnímá Írán jako sílící hrozbu."
+    },
+    {
+     "ref": "Navíc Komise EU, která třináct let nebyla schopná nechat schválit vlastní finanční výkazy, nemůže být považována za organizaci s jakoukoli odborností v oblasti financí nebo za orgán způsobilý předkládat právní úpravu pro kontrolu finančního systému.",
+     "hyp": "Navíc Komise EU, která třináct let nebyla schopna nechat schválit vlastní finanční výkazy, nemůže být považována za organizaci s jakoukoli odborností v oblasti financí nebo za orgán způsobilý předkládat právní úpravu pro kontrolu finančního systému."
+    },
+    {
+     "ref": "Podle našeho názoru - a jsem si jistý, že se v tomto shoduji s místopředsedou Komise, neboť jsme o tom nedávno diskutovali a on s námi souhlasí - je a musí být průmysl nenahraditelnou hnací silou růstu a obnovy evropského hospodářství.",
+     "hyp": "Podle našeho názoru - a jsem si jistý, že se v tomto shodují s místopředsedou Komise, neboť jsme o tom nedávno diskutovali a on s námi souhlasí - je a musí být průmysl nenahraditelnou hnací silou růstu a obnovy evropského hospodářství."
+    },
+    {
+     "ref": "Zapojení Moldávie do programů EU je důležitým krokem na této cestě.",
+     "hyp": "Zapojení Moldávie do programu EU je důležitým krokem na této cestě."
+    },
+    {
+     "ref": "Spolu s otevřením odvětví železniční nákladní přepravy hospodářské soutěži a stanovením požadavku na oddělení aktivit správců infrastruktury a železničních podniků byl zaveden přísný regulační rámec, který zahrnoval bezpečnost na železnici a interoperabilitu.",
+     "hyp": "Spolu s otevřením odvětví železniční nákladní přepravy hospodářské soutěži a stanovením požadavků na oddělení aktivit správců infrastruktury a železničních podniků byl zaveden přísný regulační rámec, který zahrnoval bezpečnost na železnici a interoperabilitu."
+    }
+   ],
+   "excused_sample": [
+    {
+     "why": "dublet",
+     "ref": "vagony",
+     "hyp": "vagóny",
+     "sentence": "Dnes se snažíme o totéž i pro vagony."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "Navýšení o 30 miliónů EUR směřovalo do provozního rozpočtu Frontexu, aby došlo k posílení jeho misí v oblastech, jež jsou nejhůře postiženy přílivem přistěhovalců."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "A co víc, každý rok se odlesňování zvýší o 13 miliónů hektarů a způsobuje odhadem 20 % celosvětových emisí CO2."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "Neměli bychom zapomínat ani na to, že pro stovky miliónů lidí po celém světě jde o humanitární krizi."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "kriteria",
+     "hyp": "kritéria",
+     "sentence": "Pokud jde o kriteria členství, dosud se ukázalo jako nemožné takováto kritéria vypracovat."
+    },
+    {
+     "why": "dublet",
+     "ref": "milióny",
+     "hyp": "miliony",
+     "sentence": "Účelnost obchodování s povolenkami je rovněž pochybná, přičemž jsou na toto vynakládány milióny, zatímco skutečné alternativy jako například obnovitelné zdroje energie jsou odbývány drobnými."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezónní",
+     "hyp": "sezonní",
+     "sentence": "Vznikla situace, kdy jsou vyloučeni všichni vyslaní pracovníci, pracovníci převedení v rámci společností, sezónní pracovníci a ano, dokonce poživatelé mezinárodní ochrany."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "Evropská unie se tehdy zavázala, že poskytne 190 miliónů EUR na podporu zemím AKT, aby jim pomohla vypořádat se s touto novou konkurencí."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Radi",
+     "hyp": "Rádi",
+     "sentence": "Radi bychom z Burundi učinili vzor rozvoje země, a abychom to dosáhli, chceme podpořit orgány této malé země finančními zdroji a podporou nutnou k občanské, politické a ekonomické obnově."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezon",
+     "hyp": "sezón",
+     "sentence": "V rámci plánu obnovy východního tuňáka obecného z roku 2006 a na základě hodnocení jeho provádění během rybolovných sezon v letech 2006, 2007 a 2008 a s ohledem na nová vědecká doporučení se ICCAT rozhodla přijmout nový plán obnovy."
+    }
+   ],
+   "wall_s": 71.4,
+   "ms_per_sentence": 7.14
+  },
+  "bilstm_mix3+robeczech/pravo": {
+   "sentences": 10000,
+   "words": 190319,
+   "word_errors": 895,
+   "word_acc": 0.9952973691538942,
+   "sentence_acc": 0.9225,
+   "char_acc": 0.9988536073235663,
+   "words_needing_diacritics": 104970,
+   "acc_on_words_needing_diacritics": 0.9931218443364771,
+   "baseline_word_acc_without_model": 0.4484523352896978,
+   "errors_per_1000_words": 4.702630846105749,
+   "tolerant": {
+    "word_acc": 0.9954024558767123,
+    "sentence_acc": 0.9235,
+    "excused": {
+     "dublet": 10,
+     "chyba v referenci": 10
+    },
+    "word_errors": 875
+   },
+   "sentences_by_error_count": {
+    "0": 9225,
+    "1": 696,
+    "2": 62,
+    "3": 10,
+    "4+": 7
+   },
+   "error_kinds": {
+    "špatná varianta": 451,
+    "chybí diakritika": 271,
+    "diakritika navíc": 173
+   },
+   "error_word_type": {
+    "běžné slovo": 856,
+    "vlastní jméno (velké písmeno uvnitř věty)": 39
+   },
+   "top_errors": [
+    [
+     "dovozů → dovozu",
+     12
+    ],
+    [
+     "činností → činnosti",
+     12
+    ],
+    [
+     "výrobku → výrobků",
+     10
+    ],
+    [
+     "článků → článku",
+     9
+    ],
+    [
+     "programů → programu",
+     9
+    ],
+    [
+     "systémů → systému",
+     8
+    ],
+    [
+     "produktu → produktů",
+     7
+    ],
+    [
+     "trhů → trhu",
+     7
+    ],
+    [
+     "případu → případů",
+     7
+    ],
+    [
+     "projektů → projektu",
+     5
+    ],
+    [
+     "příjmu → příjmů",
+     5
+    ],
+    [
+     "vzorku → vzorků",
+     5
+    ],
+    [
+     "jejích → jejich",
+     5
+    ],
+    [
+     "OŠ → OS",
+     5
+    ],
+    [
+     "příspěvků → příspěvku",
+     5
+    ],
+    [
+     "dopadů → dopadu",
+     5
+    ],
+    [
+     "postupů → postupu",
+     5
+    ],
+    [
+     "milionů → milionu",
+     5
+    ],
+    [
+     "vývozů → vývozu",
+     5
+    ],
+    [
+     "bodů → bodu",
+     5
+    ],
+    [
+     "žádostí → žádosti",
+     5
+    ],
+    [
+     "lodi → lodí",
+     4
+    ],
+    [
+     "dovozu → dovozů",
+     4
+    ],
+    [
+     "částí → části",
+     4
+    ],
+    [
+     "stádiu → stadiu",
+     4
+    ],
+    [
+     "dopadu → dopadů",
+     4
+    ],
+    [
+     "závazku → závazků",
+     4
+    ],
+    [
+     "návrhů → návrhu",
+     3
+    ],
+    [
+     "společností → společnosti",
+     3
+    ],
+    [
+     "objemů → objemu",
+     3
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "Společnosti Akzo Nobel Base Chemicals AB, Eka Chemicals AB a Akzo Nobel AB jsou společně a nerozdílně povinny zaplatit pokutu uloženou v písmenu a) prvního odstavce do výše 50,63 miliónu EUR.",
+     "hyp": "Společnosti Akzo Nobel Base Chemicals AB, Eka Chemicals AB a Akzo Nobel AB jsou společné a nerozdílné povinny zaplatit pokutu uloženou v písmenu a) prvního odstavce do výše 50,63 milionu EUR."
+    },
+    {
+     "ref": "(51) V tomto ohledu výrobní odvětí Společenství uvedlo, že následná úprava je nezbytná pouze pro omezený počet dovážených typů výrobku, tj. produkt z reaktoru ve tvaru kuliček.",
+     "hyp": "(51) V tomto ohledu výrobní odvětí Společenství uvedlo, že následná úprava je nezbytná pouze pro omezený počet dovážených typů výrobků, tj. produkt z reaktoru ve tvaru kuliček."
+    },
+    {
+     "ref": "V případě potkávacího světlometu je svíticí plocha omezena přivrácenou stopou světelného rozhraní na rozptylovém skle.",
+     "hyp": "V případě potkávacího světlometu je svítící plocha omezena přivrácenou stopou světelného rozhraní na rozptylovém skle."
+    },
+    {
+     "ref": "Tyto odhady uvádějí velké rozpětí podílů na trhu.",
+     "hyp": "Tyto odhady uvádějí velké rozpětí podílu na trhu."
+    },
+    {
+     "ref": "2.2.1.3 Z hlediska vyvážené a trvale udržitelné Evropy zdůrazňuje EHSV potřebu posílit aktivní a výkonnou síť \"zprostředkujících měst\", definovaných ani ne tak jejich demografickou velikostí jako jejich rolí prostředníka mezi venkovskými a městskými oblastmi v rámci své oblasti vlivu.",
+     "hyp": "2.2.1.3 Z hlediska vyvážené a trvale udržitelné Evropy zdůrazňuje EHSV potřebu posílit aktivní a výkonnou síť \"zprostředkujících měst\", definovaných ani ne tak jejich demografickou velikostí jako jejich roli prostředníka mezi venkovskými a městskými oblastmi v rámci své oblasti vlivu."
+    },
+    {
+     "ref": "Zpráva výrobce o monitorování v provozu musí být založena na zkouškách motorů nebo vozidel v provozu při použití osvědčených příslušných zkušebních protokolů.",
+     "hyp": "Zpráva výrobce o monitorování v provozu musí být založena na zkouškách motoru nebo vozidel v provozu při použití osvědčených příslušných zkušebních protokolů."
+    },
+    {
+     "ref": "Protože nebyly předloženy žádné připomínky, potvrzuje se tímto výpočet cen dovozů a cenových podbízení, jak je uveden v bodech odůvodnění 69 až 71 prozatímního nařízení.",
+     "hyp": "Protože nebyly předloženy žádné připomínky, potvrzuje se tímto výpočet cen dovozu a cenových podbízení, jak je uveden v bodech odůvodnění 69 až 71 prozatímního nařízení."
+    },
+    {
+     "ref": "ZEMĚŽiví mlžiPart II: CertificationII.",
+     "hyp": "ZEMEŽiví mlziPart II: CertificationII."
+    },
+    {
+     "ref": "Součástí tohoto nového přístupu je, že Komise v první polovině každého roku předloží své záměry týkající se návrhů celkových přípustných odlovů (TAC – total allowable catch) a kvót pro následující rok v podobě ročního prohlášení o politice.",
+     "hyp": "Součástí tohoto nového přístupu je, že Komise v první polovině každého roku předloží své záměry týkající se návrhu celkových přípustných odlovů (TAC – total allowable catch) a kvót pro následující rok v podobě ročního prohlášení o politice."
+    },
+    {
+     "ref": "6.17.1 V mnoha evropských státech roste výroba inteligentních a/nebo technických tkanin, včetně tkanin navržených s pomocí nano-prachů, s ročním nárůstem okolo 30 %.",
+     "hyp": "6.17.1 V mnoha evropských státech roste výroba inteligentních a/nebo technických tkanin, včetně tkanin navržených s pomocí nano-prachu, s ročním nárůstem okolo 30 %."
+    },
+    {
+     "ref": "Příčně rozdělte suchá či nabobtnalá zrna.",
+     "hyp": "Příčně rozdělte suchá či nabobtnala zrna."
+    },
+    {
+     "ref": "Nebyla provedena cvičení týkající se bezpečnosti lodi.",
+     "hyp": "Nebyla provedena cvičení týkající se bezpečnosti lodí."
+    },
+    {
+     "ref": "V případě potřeby se instalují chladírenské místnosti pro kontrolu zboží nebo chladící boxy pro vystavení zboží.",
+     "hyp": "V případě potřeby se instalují chladírenské místnosti pro kontrolu zboží nebo chladicí boxy pro vystavení zboží."
+    },
+    {
+     "ref": "Jedná se úrok při opožděném zaplacení příspěvků členských států nebo při opožděné úhradě příkazů k zpětnému získání prostředků.",
+     "hyp": "Jedná se úrok při opožděném zaplacení příspěvků členských států nebo při opožděné úhradě příkazu k zpětnému získání prostředků."
+    },
+    {
+     "ref": ", kde Re je zaručená nejmenší hodnota smluvní meze kluzu při 0,2 % v N/mm2.",
+     "hyp": ", kde Re je zaručena nejmenší hodnota smluvní meze kluzu při 0,2 % v N/mm2."
+    }
+   ],
+   "excused_sample": [
+    {
+     "why": "chyba v referenci",
+     "ref": "soja",
+     "hyp": "sója",
+     "sentence": "1 části D se za slova \"soja luštinatá\" vkládá slovo \"bavlník\"."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "terminal",
+     "hyp": "terminál",
+     "sentence": "IFB exploiteert twee inlandterminals die zich niet in de haven van Antwerpen bevinden, namelijk de terminal van Muizen (in de buurt van Mechelen, terminal weg-spoor) en de terminal van Rénory (in de buurt van Luik, verkeer weg-spoor-binnenschip)."
+    },
+    {
+     "why": "dublet",
+     "ref": "citrónové",
+     "hyp": "citronové",
+     "sentence": "Substrát a chromogen: 0,2 g orthophenylendiaminu (OPD) rozpuštěného v tlumivém roztoku složeném z 2,553 g kyseliny citrónové a 4,574 g středního fosforečnanu sodného."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "mikrofloru",
+     "hyp": "mikroflóru",
+     "sentence": "U některých doplňkových látek, například antibakteriálních, může být vhodnější určit ADI na základě účinků na lidskou střevní mikrofloru."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Uvoz",
+     "hyp": "Úvoz",
+     "sentence": "— ve slovinštině : Uvoz po dajatvi 98 EUR na tono surovega sladkorja standardne kakovosti v skladu s členom 3(1) Uredbe (ES) št."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "Avšak vzhledem k posilování eura, které je v odvětví obilovin zodpovědné za 68 miliónů EUR, není možné plně uplatnit pozitivní dopad vývoje na trhu."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "Podle čínských statistik činil objem MKP vyvezených na světový trh v roce 1999 kolem 662 miliónů kusů, přičemž tento objem klesl během OŠ na 523 miliónů kusů."
+    },
+    {
+     "why": "dublet",
+     "ref": "vagon",
+     "hyp": "vagón",
+     "sentence": "Předmět: Nákladní vagon, jímž se přepravují nebezpečné věci jako expresní zásilka nemusí být označen nálepkami."
+    },
+    {
+     "why": "dublet",
+     "ref": "milión",
+     "hyp": "milion",
+     "sentence": "Každý členský stát vybere z tohoto seznamu přístavy, kterými prochází více než jeden milión tun zboží nebo které zaznamenávají více než 200000 přepravovaných cestujících ročně."
+    },
+    {
+     "why": "dublet",
+     "ref": "milión",
+     "hyp": "milion",
+     "sentence": "2007, což znamená, že až 1 milión osob se nebude moci zúčastnit \"normálního\" postupu zanášení údajů se zřejmými následky pro žádost o vízum a při hraničních kontrolách."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "opravi",
+     "hyp": "opraví",
+     "sentence": "Iz tega razloga je za presojo ukrepa, ki jo opravi Komisija, bistvenega pomena zgoraj navedena zaveza slovenskih organov, da bodo zagotovili, da vsi upravičenci upoštevajo najnižje ravni obdavčitve med celotnim potekom programa, v smislu Direktive o obdavčitvi energije in zlasti člena 17."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "kriterium",
+     "hyp": "kritérium",
+     "sentence": "Toto kriterium je kontrolováno v případě úplného složení zkušebního vlaku (viz kapitola R 1.2)."
+    },
+    {
+     "why": "dublet",
+     "ref": "vagóny",
+     "hyp": "vagony",
+     "sentence": "Předmět: Uvolnění omezení pro dopravu společných nákladů výbušnin, výbušnin a ostatních nebezpečných věcí vagóny, vozidly a kontejnery (N4/5/6)."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "da",
+     "hyp": "dá",
+     "sentence": "Iz tega razloga je za presojo ukrepa, ki jo opravi Komisija, bistvenega pomena zgoraj navedena zaveza slovenskih organov, da bodo zagotovili, da vsi upravičenci upoštevajo najnižje ravni obdavčitve med celotnim potekom programa, v smislu Direktive o obdavčitvi energije in zlasti člena 17."
+    },
+    {
+     "why": "dublet",
+     "ref": "citróny",
+     "hyp": "citrony",
+     "sentence": "(7) Rajčata, pomeranče, citróny, a jablka tříd jakosti Extra, I a II stanovených na základě společných norem jakosti mohou být v současné době vyváženy v hospodářsky významném množství."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónu",
+     "hyp": "milionu",
+     "sentence": "Společnosti Akzo Nobel Base Chemicals AB, Eka Chemicals AB a Akzo Nobel AB jsou společně a nerozdílně povinny zaplatit pokutu uloženou v písmenu a) prvního odstavce do výše 50,63 miliónu EUR."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "hodnote",
+     "hyp": "hodnotě",
+     "sentence": "(3) Úverové spoločenstvá sú povinné mať finančné prostriedky v hodnote minimálne 35 miliónov českých korún."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "standardne",
+     "hyp": "standardně",
+     "sentence": "— ve slovinštině : Uvoz po dajatvi 98 EUR na tono surovega sladkorja standardne kakovosti v skladu s členom 3(1) Uredbe (ES) št."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "Podle čínských statistik činil objem MKP vyvezených na světový trh v roce 1999 kolem 662 miliónů kusů, přičemž tento objem klesl během OŠ na 523 miliónů kusů."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "da",
+     "hyp": "dá",
+     "sentence": "Iz tega razloga je za presojo ukrepa, ki jo opravi Komisija, bistvenega pomena zgoraj navedena zaveza slovenskih organov, da bodo zagotovili, da vsi upravičenci upoštevajo najnižje ravni obdavčitve med celotnim potekom programa, v smislu Direktive o obdavčitvi energije in zlasti člena 17."
+    }
+   ],
+   "wall_s": 74.4,
+   "ms_per_sentence": 7.44
+  },
+  "bilstm_mix3+robeczech/prednasky": {
+   "sentences": 10000,
+   "words": 130560,
+   "word_errors": 870,
+   "word_acc": 0.9933363970588235,
+   "sentence_acc": 0.9209,
+   "char_acc": 0.9979558216495937,
+   "words_needing_diacritics": 63138,
+   "acc_on_words_needing_diacritics": 0.9891824257974595,
+   "baseline_word_acc_without_model": 0.51640625,
+   "errors_per_1000_words": 6.663602941176471,
+   "tolerant": {
+    "word_acc": 0.9936504289215686,
+    "sentence_acc": 0.9246,
+    "excused": {
+     "chyba v referenci": 16,
+     "dublet": 25
+    },
+    "word_errors": 829
+   },
+   "sentences_by_error_count": {
+    "0": 9209,
+    "1": 727,
+    "2": 51,
+    "3": 12,
+    "4+": 1
+   },
+   "error_kinds": {
+    "špatná varianta": 464,
+    "chybí diakritika": 219,
+    "diakritika navíc": 187
+   },
+   "error_word_type": {
+    "běžné slovo": 796,
+    "vlastní jméno (velké písmeno uvnitř věty)": 74
+   },
+   "top_errors": [
+    [
+     "miliónů → milionů",
+     10
+    ],
+    [
+     "špatně → špatné",
+     6
+    ],
+    [
+     "milióny → miliony",
+     5
+    ],
+    [
+     "stejné → stejně",
+     5
+    ],
+    [
+     "jím → jim",
+     5
+    ],
+    [
+     "trhů → trhu",
+     4
+    ],
+    [
+     "milionu → milionů",
+     4
+    ],
+    [
+     "jí → ji",
+     4
+    ],
+    [
+     "prací → práci",
+     4
+    ],
+    [
+     "mně → mne",
+     4
+    ],
+    [
+     "nano → náno",
+     4
+    ],
+    [
+     "známe → známé",
+     3
+    ],
+    [
+     "škrabe → škrábe",
+     3
+    ],
+    [
+     "tří → tři",
+     3
+    ],
+    [
+     "překvapení → překvapeni",
+     3
+    ],
+    [
+     "ni → ní",
+     3
+    ],
+    [
+     "Vezměme → Vezmeme",
+     3
+    ],
+    [
+     "TED → TEĎ",
+     3
+    ],
+    [
+     "naší → naši",
+     3
+    ],
+    [
+     "svojí → svoji",
+     3
+    ],
+    [
+     "lidi → lidí",
+     3
+    ],
+    [
+     "začněme → začneme",
+     3
+    ],
+    [
+     "věci → věcí",
+     3
+    ],
+    [
+     "miliónu → milionu",
+     3
+    ],
+    [
+     "HNŠ → HNS",
+     3
+    ],
+    [
+     "dobré → dobře",
+     3
+    ],
+    [
+     "připravená → připravena",
+     3
+    ],
+    [
+     "něž → než",
+     2
+    ],
+    [
+     "milionů → milionu",
+     2
+    ],
+    [
+     "dobře → dobré",
+     2
+    ]
+   ],
+   "examples": [
+    {
+     "ref": "A obráceně, víme, že 6 milionů štíhlých lidí v USA je rezistentní na inzulín, a mimochodem, zdá se, že jsou dokonce mnohem více ohroženi těmito metabolickými chorobami, které jsem před chvilkou zmínil, než jejich obézní protějšky.",
+     "hyp": "A obráceně, víme, že 6 milionů štíhlých lidí v USA je rezistentní na inzulin, a mimochodem, zdá se, že jsou dokonce mnohem více ohroženi těmito metabolickými chorobami, které jsem před chvilkou zmínil, než jejich obézní protějšky."
+    },
+    {
+     "ref": "A ta nejvyhledávanější jsou ta jen sotva setřená.",
+     "hyp": "A ta nejvyhledávanější jsou ta jen sotva šetřena."
+    },
+    {
+     "ref": "Ona ale také viděla rozdíl v potenciálu větrné energie na nedotčené hoře, a té, která byla těžbou snížena o více něž 600 metrů.",
+     "hyp": "Ona ale také viděla rozdíl v potenciálu větrné energie na nedotčené hoře, a té, která byla těžbou snížena o více než 600 metrů."
+    },
+    {
+     "ref": "Vypravěč: Číslo jedna, musí byt jednoduchá.",
+     "hyp": "Vypravěč: Číslo jedna, musí být jednoduchá."
+    },
+    {
+     "ref": "Třeba žralok z „Čelistí\" –- kdyby Spielbergův mechanický žralok Bruce fungoval, nebylo by to ani zdaleka tak děsivé; viděli byste příliš mnoho.",
+     "hyp": "Třeba žralok z „Čelisti\" –- kdyby Spielbergův mechanický žralok Bruce fungoval, nebylo by to ani zdaleka tak děsivé; viděli byste příliš mnoho."
+    },
+    {
+     "ref": "Na příklad, jeden nástroj je SecureDrop, otevřený systém podávaní zpráv informátora, který byl původně vytvořen vynikající osobností Aaronem Swartzem. a teď je vyvíjen v neziskové organizaci, kde pracuji, Svoboda pro Tiskovou nadaci.",
+     "hyp": "Na příklad, jeden nástroj je SecureDrop, otevřený systém podávání zpráv informátora, který byl původně vytvořen vynikající osobností Aaronem Swartzem. a teď je vyvíjen v neziskové organizaci, kde pracuji, Svoboda pro Tiskovou nadaci."
+    },
+    {
+     "ref": "Teď už víme, že správné nastavení trhů není jenom otázkou cenových motivů, ale také investic do správné infrastruktury a do správných a potřebných institucí, aby se vytvořily podmínky, které by umocnily sílu inovace trhů.",
+     "hyp": "Teď už víme, že správné nastavení trhu není jenom otázkou cenových motivů, ale také investic do správné infrastruktury a do správných a potřebných institucí, aby se vytvořily podmínky, které by umocnily sílu inovace trhu."
+    },
+    {
+     "ref": "(Potlesk) A chci, abychom si v tomto rozuměli, protože hluboce věřím, že kanceláře mají podporovat uvolněný, kavárensky upovídaný druh kontaktu – jako když se lidé sejdou dohromady a vesele si vyměňují myšlenky.",
+     "hyp": "(Potlesk) A chci, abychom si v tomto rozuměli, protože hluboce věřím, že kanceláře mají podporovat uvolněný, kavárenský upovídaný druh kontaktu – jako když se lidé sejdou dohromady a vesele si vyměňují myšlenky."
+    },
+    {
+     "ref": "Během dvouhodinového závodu každé auto odešle 750 milionu čísel.",
+     "hyp": "Během dvouhodinového závodu každé auto odešle 750 milionů čísel."
+    },
+    {
+     "ref": "Jelikož přisla jedna paní -- vidíte na konci videa -- že se objevila.",
+     "hyp": "Jelikož přišla jedna paní -- vidíte na konci videa -- že se objevila."
+    },
+    {
+     "ref": "Nejmenší samec, pokud má správné přátele, které udržuje šťastné, nebo má podporu samic, může být alfa samcem.",
+     "hyp": "Nejmenší samec, pokud má správné přátele, které udržuje šťastně, nebo má podporu samic, může být alfa samcem."
+    },
+    {
+     "ref": "V součtu dosud hráči Warcraftu strávili 5,93 milionů let řešením virtuálních problémů Azerothu.",
+     "hyp": "V součtu dosud hráči Warcraftu strávili 5,93 milionu let řešením virtuálních problémů Azerothu."
+    },
+    {
+     "ref": "Sandrine Thuret (ST): To je dobře.",
+     "hyp": "Sandrine Thuret (ST): To je dobré."
+    },
+    {
+     "ref": "Miliardy dolarů jsou utráceny každým rokem, všude po světě, na tyhle šarlatány.",
+     "hyp": "Miliardy dolarů jsou utraceny každým rokem, všude po světě, na tyhle šarlatány."
+    },
+    {
+     "ref": "A věřím, že stejným zpusobem, jakým potřebujeme druhovou rozmanitost, aby mohla naše planeta pokračovat, potřebujeme tuto rozmanitost lásky a rozmanitost rodiny, aby se posílila ekosféra laskavosti.",
+     "hyp": "A věřím, že stejným způsobem, jakým potřebujeme druhovou rozmanitost, aby mohla naše planeta pokračovat, potřebujeme tuto rozmanitost lásky a rozmanitost rodiny, aby se posílila ekosféra laskavosti."
+    }
+   ],
+   "excused_sample": [
+    {
+     "why": "chyba v referenci",
+     "ref": "timto",
+     "hyp": "tímto",
+     "sentence": "Kraft timto nezvyklým způsobem projevuje věrnost koruně."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezóny",
+     "hyp": "sezony",
+     "sentence": "A proto jsme vzali mladého chlapce, který se neměl dožít další basebalové sezóny, na pátou hru Světové série."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "take",
+     "hyp": "také",
+     "sentence": "Minulý rok Mark Zuckerberg se svou novou ženou koupili nejen svůj dům, ale take všechny čtyři přilehlé domy v Palo Alto za celkových 30 miliónů dolarů, aby si zajistili zónu soukromí, jež zabrání jiným lidem ve sledování toho, co dělají ve svém soukromém životě."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "Vyšlo už více než 43 miliónů věcí, licencovaných pod creative commons."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "Potřebuje pomoci sehnat 10 miliónů dolarů."
+    },
+    {
+     "why": "dublet",
+     "ref": "milión",
+     "hyp": "milion",
+     "sentence": "Bohužel je pravda, že malárie, jak víme, zabíjí zhruba 1 milión lidí ročně."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "V Americe rozhodně hlad je, 49 milionů obyvatel a téměř 16,7 miliónů dětí."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "100 miliónů dětí, které do školy chodí, ale neumí číst, 125 miliónu dětí, které nezvládají základní matematiku."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "objevi",
+     "hyp": "objeví",
+     "sentence": "Iluze se znovu objevi."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "vzpomente",
+     "hyp": "vzpomeňte",
+     "sentence": "Pustím Vám jedno video a určitě si na to hned vzpomente."
+    },
+    {
+     "why": "dublet",
+     "ref": "milióny",
+     "hyp": "miliony",
+     "sentence": "Tím jsme byli schopni ušetřit čtyři milióny dolarů a díky tomu je teď onen les ve výstavbě."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "V roce 2002 jste jich za jeden dolar dostali 10 miliónů."
+    },
+    {
+     "why": "dublet",
+     "ref": "milióny",
+     "hyp": "miliony",
+     "sentence": "Sledujme, jak putují milióny zátek dopřávajích si mořské sólo."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "Více než 10 miliónů lidí, snad až 20 miliónů, převážně dobrovolníci, jenž pracovali více než 20 let v tom, čemu dnes říkáme největší mezinárodně koordinovaná mírová operace."
+    },
+    {
+     "why": "dublet",
+     "ref": "milióny",
+     "hyp": "miliony",
+     "sentence": "Produkují výtrusy, milióny výtrusů na těle motýla, které vypadají jako malé skvrny mezi křídly motýla."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "nesnesitelne",
+     "hyp": "nesnesitelné",
+     "sentence": "W.H. Auden to nazval \"nesnesitelne svědění v nervech\" a to je přesně to, o co se jedná."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónu",
+     "hyp": "milionu",
+     "sentence": "Zhruba dalšího čtvrt miliónu putuje k dalším dětem. a zhruba další čtvrt milion notebooků je v tuto chvíli objednán."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "Minulý rok Mark Zuckerberg se svou novou ženou koupili nejen svůj dům, ale take všechny čtyři přilehlé domy v Palo Alto za celkových 30 miliónů dolarů, aby si zajistili zónu soukromí, jež zabrání jiným lidem ve sledování toho, co dělají ve svém soukromém životě."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "Nature",
+     "hyp": "Nátuře",
+     "sentence": "Totéž tvrdí článek, který vyšel před pár lety v \"Nature\"."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónech",
+     "hyp": "milionech",
+     "sentence": "Když přijde na mou stránku, já vlastně už dopředu vím, co bude dělat, protože jsem ho už viděl na miliónech jiných stránek."
+    },
+    {
+     "why": "dublet",
+     "ref": "milióny",
+     "hyp": "miliony",
+     "sentence": "V Létě lásky, v roce 1967, zemřely na neštovice dva milióny lidí, dětí."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "etos",
+     "hyp": "étos",
+     "sentence": "Ve 20. století, byl komerční etos tak silný, že každý designér, který se od něj odchýlil, riskoval pověst podivína nebo excentrika."
+    },
+    {
+     "why": "dublet",
+     "ref": "milióntina",
+     "hyp": "miliontina",
+     "sentence": "Jedna milióntina, miliardtina -- oboje jsou téměř nikdy."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "ktera",
+     "hyp": "která",
+     "sentence": "Tím nechci říct, že zlaté pravidlo máme zapsané v genech, ale i v lovecko-sběračské společnosti, ktera nepřišla do kontaktu s žádným světovým náboženstvím, nezná etickou filozofii."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "cerealie",
+     "hyp": "cereálie",
+     "sentence": "Můj malý bratranec odpověděl svému otci, že by raději organické Toasted O's cerealie, protože Birke říkal, že by neměl jíst ty komerční cereálie."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "maji",
+     "hyp": "mají",
+     "sentence": "Plasty maji přesahující hustotu na velmi malém rozmezí."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónu",
+     "hyp": "milionu",
+     "sentence": "Rozkládala se na ploše zhruba jednoho miliónu čtverečních kilometrů na území dnešního Pákistánu, severozápadní Indie a částí Afghánistánu a Íránu."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "libila",
+     "hyp": "líbila",
+     "sentence": "Mělo jednu vlastnost, která se nám libila."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliony",
+     "hyp": "milióny",
+     "sentence": "Tedy, dnes jeden člověk, který hovoří, může být sledován miliony, což vrhá jasné světlo na mocné myšlenky, a vytváří silnou touhu se učit a odpovídat - a v jeho případě, silnou touhu se smát."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "smite",
+     "hyp": "smíte",
+     "sentence": "Mojí oblíbenou metaforou je slovo \"smitten\", což je příčestí minulé od slova \"smite\"."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "Mykorhiza už tu existuje 450 miliónů let a pomohla moderním rostlinným druhům diverzifikovat se."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónu",
+     "hyp": "milionu",
+     "sentence": "A půl miliónu lidí se shromáždilo k oslavě, můžete je sami vidět tady na staveništi při položení základního kamene."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "Doba vývoje - kolem 10 let a 700 miliónů dolarů."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "analyzu",
+     "hyp": "analýzu",
+     "sentence": "Aplikuje analyzu masivní sbírky dat ke studiu lidské kultury."
+    },
+    {
+     "why": "dublet",
+     "ref": "balónu",
+     "hyp": "balonu",
+     "sentence": "Při úplně prvním vypuštění obrovského balónu přes Atlantik z hory Sugarloaf (v Brazílii), byl vršek balónu nasát tryskovým prouděním o rychlosti několika set kilometrů za hodinu, kabina dole, ve které jsme byli my, se pohybovala možná 3 km/hod a balón prostě vzlétl."
+    },
+    {
+     "why": "dublet",
+     "ref": "sezóny",
+     "hyp": "sezony",
+     "sentence": "Konečně, na konci sezóny, mu soudce zrušil většinu obvinění a Chuck mohl jít domů pouze s několika stovkami dolarů, které musel na poplatcích soudu zaplatit."
+    },
+    {
+     "why": "dublet",
+     "ref": "miliónů",
+     "hyp": "milionů",
+     "sentence": "Více než 10 miliónů lidí, snad až 20 miliónů, převážně dobrovolníci, jenž pracovali více než 20 let v tom, čemu dnes říkáme největší mezinárodně koordinovaná mírová operace."
+    },
+    {
+     "why": "dublet",
+     "ref": "milióny",
+     "hyp": "miliony",
+     "sentence": "Položím otázku: před třemi nebo čtyřmi týdny jsme v novinách zahlédli milióny mrtvých ryb v Norsku."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "vypada",
+     "hyp": "vypadá",
+     "sentence": "Přibližně před šesti měsíci by situace v této oblasti vypada asi takto - šli byste za tímto psychologem s úžasným účesem a řekli: \"Steve, ty jsi expert na nepravidelná slovesa."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "vyrobky",
+     "hyp": "výrobky",
+     "sentence": "Co nám neřekli, je že některé sacharidy jsou lepší než jiné a že rostliny a celozrnné vyrobky by měly nahrazovat nekvalitní stravování."
+    },
+    {
+     "why": "chyba v referenci",
+     "ref": "zpusobem",
+     "hyp": "způsobem",
+     "sentence": "A věřím, že stejným zpusobem, jakým potřebujeme druhovou rozmanitost, aby mohla naše planeta pokračovat, potřebujeme tuto rozmanitost lásky a rozmanitost rodiny, aby se posílila ekosféra laskavosti."
+    }
+   ],
+   "wall_s": 60.2,
+   "ms_per_sentence": 6.02
+  }
+ }
+}

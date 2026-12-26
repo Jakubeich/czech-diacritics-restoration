@@ -12,3 +12,9 @@ data/mixed2/*.txt
 .env*
 .claude/
 data/lm/*.txt
+data/domains/raw/
+experiments/results/hyps/
+data/mixed3/*.txt
+data/domains/train/
+data/domains/val/
+checkpoints/robeczech/

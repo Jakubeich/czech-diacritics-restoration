@@ -1,0 +1,20 @@
+{
+  "train": {
+    "wiki": 180799,
+    "subtitles": 300000,
+    "zpravodajstvi": 200000,
+    "web": 200000,
+    "parlament": 150000,
+    "pravo": 150000,
+    "prednasky": 120000,
+    "total": 1300799
+  },
+  "val": 3000,
+  "wiki": 180799,
+  "wiki_offset": 900000,
+  "subs": 300000,
+  "subs_offset": 900000,
+  "out": "data/mixed3",
+  "domains": "zpravodajstvi=200000,web=200000,parlament=150000,pravo=150000,prednasky=120000",
+  "seed": 42
+}

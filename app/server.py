@@ -6,6 +6,8 @@
 Uživatelské rozhraní je samostatná Next.js aplikace ve složce frontend/,
 která sem volání přeposílá (viz frontend/next.config.ts).
 
+GET /api/suggest → {"text": "náhodná věta bez diakritiky"} (návrh do prázdného pole)
+
 POST /restore  {"text": "Prilis zlutoucky kun", "model": "transformer"}
 → {"text": "Příliš žluťoučký kůň", "model": "transformer", "ms": 3.1, "changed": [0, 2, ...]}
 """
@@ -13,9 +15,12 @@ from __future__ import annotations
 
 import json
 import os
+import random
+import re
 import sys
 import time
 from functools import lru_cache
+from importlib.util import find_spec
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,10 +31,13 @@ from fastapi.responses import RedirectResponse  # noqa: E402
 from pydantic import BaseModel, Field  # noqa: E402
 
 from src.data.strip import strip_diacritics  # noqa: E402
+from src.judge import JUDGE_DIR  # noqa: E402
 from src.predict import load_model  # noqa: E402
 
-MODELS = ["transformer", "bilstm", "dictionary"]
-LABELS = {"transformer": "Transformer", "bilstm": "BiLSTM", "dictionary": "Slovník (baseline)"}
+# „robeczech“ = BiLSTM + jazykový model + RobeCzech jako rozhodčí u nejistých slov (src/judge.py);
+# nabízí se, jen když je stažený (python -m src.judge --download) a je nainstalovaná knihovna transformers
+MODELS = ["robeczech", "bilstm", "transformer", "dictionary"]
+LABELS = {"robeczech": "BiLSTM + RobeCzech", "transformer": "Transformer", "bilstm": "BiLSTM", "dictionary": "Slovník (baseline)"}
 # Aplikace používá modely dotrénované na Wikipedii + titulcích (…_mix), sítě navíc
 # s omezeným dekódováním na známé tvary slov. Když dotrénované modely chybí,
 # použijí se původní (jen Wikipedie).
@@ -40,7 +48,7 @@ CKPT = ROOT / "checkpoints"
 app = FastAPI(title="Doplňování diakritiky", version="1.2")
 
 
-LM_WEIGHT = 0.6  # stejná váha jako v experiments/finetune_eval.py
+LM_WEIGHT = 0.8  # vyladěno na validačních sadách 7 typů textu (experiments/tune_lm.py)
 
 
 def decoding(m: str) -> str:
@@ -52,9 +60,14 @@ def decoding(m: str) -> str:
 
 def checkpoint(m: str) -> tuple[str, str] | None:
     """(název checkpointu, způsob dekódování) pro model m, nebo None, pokud chybí."""
+    if m == "robeczech":
+        ck = checkpoint("bilstm")
+        ready = (JUDGE_DIR / "model.safetensors").exists() and find_spec("transformers") is not None
+        return (ck[0], "lm+robeczech") if ready and ck and ck[1] == "lm" else None
     ext = ".json.gz" if m == "dictionary" else ".pt"
-    # nejnovější kolo dotrénování má přednost (mix2 = delší trénink, mix = 1. kolo)
-    for name in (f"{m}_mix2", f"{m}_mix", m):
+    # nejnovější kolo dotrénování má přednost (mix3 = + zprávy, web, parlament, právo,
+    # přednášky; mix2 = delší trénink na Wikipedii + titulcích; mix = 1. kolo)
+    for name in (f"{m}_mix3", f"{m}_mix2", f"{m}_mix", m):
         if (CKPT / f"{name}{ext}").exists():
             return name, decoding(m)
     return None
@@ -91,7 +104,8 @@ def best_model() -> str:
 @lru_cache(maxsize=None)
 def get_model(name: str):
     ck, mode = checkpoint(name)
-    return load_model(ck, DEVICE, lexicon=bool(mode), lm=mode == "lm", lm_weight=LM_WEIGHT)
+    return load_model(ck, DEVICE, lexicon=bool(mode), lm=mode.startswith("lm"), lm_weight=LM_WEIGHT,
+                      judge=mode.endswith("robeczech"))
 
 
 class RestoreRequest(BaseModel):
@@ -105,6 +119,43 @@ def models():
     return {"default": best_model(),
             "models": [{"id": m, "label": LABELS[m], "word_acc": acc.get(m),
                         "checkpoint": checkpoint(m)[0]} for m in available()]}
+
+
+# Návrhy vět do prázdného pole: souvětí z testovacích sad (sítě je při tréninku neviděly).
+SUGGEST_FILES = ["data/processed/test.txt", "data/domains/zpravodajstvi.txt", "data/domains/prednasky.txt",
+                 "data/ood/zpravy.txt", "data/ood/neformalni.txt"]
+SENTENCE_RE = re.compile(r"[A-ZÁ-Ž][^\"„“()\[\]:;/|–0-9]*[.?!]")
+
+
+@lru_cache(maxsize=None)
+def suggestions() -> list[list[str]]:
+    """Vhodné věty bez diakritiky po zdrojích: celé, 50–140 znaků, s čárkou a aspoň 5 znaky s diakritikou."""
+    sources = []
+    for name in SUGGEST_FILES:
+        path = ROOT / name
+        if not path.exists():  # test Wikipedie se necommituje
+            continue
+        found = []
+        for line in path.read_text(encoding="utf-8").splitlines():
+            s = line.strip()
+            if 50 <= len(s) <= 140 and "," in s and SENTENCE_RE.fullmatch(s):
+                plain = strip_diacritics(s)
+                if sum(a != b for a, b in zip(s, plain)) >= 5:
+                    found.append(plain)
+        if found:
+            sources.append(found)
+    return sources
+
+
+@app.get("/api/suggest")
+def suggest():
+    """Náhodná věta bez diakritiky (text = null, když nejsou žádná data)."""
+    sources = suggestions()
+    if not sources:
+        return {"text": None}
+    # nejdřív zdroj, pak věta, aby velké sady nepřehlušily malé; vlastní věty (pár kusů) jen občas
+    source = random.choices(sources, weights=[min(len(s), 200) for s in sources])[0]
+    return {"text": random.choice(source)}
 
 
 @app.post("/restore")
@@ -124,8 +175,9 @@ def restore(req: RestoreRequest):
 
 @app.on_event("startup")
 def warmup() -> None:
+    suggestions()
     for m in available():
-        get_model(m).restore("Dobry den")
+        get_model(m).restore("Potkal jsem ji a napis mi.")
 
 
 FRONTEND_URL = os.environ.get("FRONTEND_URL", "http://localhost:3000")

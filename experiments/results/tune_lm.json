@@ -1,0 +1,314 @@
+{
+ "bilstm_mix2|checkpoints/bigram_lm_round2.npz|0.6": {
+  "avg_word": 0.9873486922103368,
+  "avg_sentence": 0.8362142857142858,
+  "wiki": {
+   "word_acc": 0.988469806527262,
+   "words": 30702,
+   "sentence_acc": 0.8585
+  },
+  "titulky": {
+   "word_acc": 0.9926743411663971,
+   "words": 21022,
+   "sentence_acc": 0.933
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9866715660074826,
+   "words": 29936,
+   "sentence_acc": 0.831
+  },
+  "web": {
+   "word_acc": 0.9818566676746295,
+   "words": 29763,
+   "sentence_acc": 0.7865
+  },
+  "parlament": {
+   "word_acc": 0.9899618340565692,
+   "words": 38254,
+   "sentence_acc": 0.8325
+  },
+  "pravo": {
+   "word_acc": 0.9836182517642863,
+   "words": 39251,
+   "sentence_acc": 0.748
+  },
+  "prednasky": {
+   "word_acc": 0.9881883782757311,
+   "words": 26330,
+   "sentence_acc": 0.864
+  }
+ },
+ "bilstm_mix2|checkpoints/bigram_lm.npz|0.4": {
+  "avg_word": 0.9889595814545241,
+  "avg_sentence": 0.8585,
+  "wiki": {
+   "word_acc": 0.9883069506872516,
+   "words": 30702,
+   "sentence_acc": 0.857
+  },
+  "titulky": {
+   "word_acc": 0.9922937874607554,
+   "words": 21022,
+   "sentence_acc": 0.9295
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9882081774452165,
+   "words": 29936,
+   "sentence_acc": 0.8465
+  },
+  "web": {
+   "word_acc": 0.9843429761784767,
+   "words": 29763,
+   "sentence_acc": 0.8145
+  },
+  "parlament": {
+   "word_acc": 0.9919224133423956,
+   "words": 38254,
+   "sentence_acc": 0.8635
+  },
+  "pravo": {
+   "word_acc": 0.9897582227204402,
+   "words": 39251,
+   "sentence_acc": 0.8375
+  },
+  "prednasky": {
+   "word_acc": 0.9878845423471325,
+   "words": 26330,
+   "sentence_acc": 0.861
+  }
+ },
+ "bilstm_mix2|checkpoints/bigram_lm.npz|0.6": {
+  "avg_word": 0.9893650658430886,
+  "avg_sentence": 0.8629285714285714,
+  "wiki": {
+   "word_acc": 0.9885349488632662,
+   "words": 30702,
+   "sentence_acc": 0.8605
+  },
+  "titulky": {
+   "word_acc": 0.9925792027399867,
+   "words": 21022,
+   "sentence_acc": 0.932
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9886424371993586,
+   "words": 29936,
+   "sentence_acc": 0.851
+  },
+  "web": {
+   "word_acc": 0.9843429761784767,
+   "words": 29763,
+   "sentence_acc": 0.814
+  },
+  "parlament": {
+   "word_acc": 0.9922099649709835,
+   "words": 38254,
+   "sentence_acc": 0.867
+  },
+  "pravo": {
+   "word_acc": 0.9910575526738172,
+   "words": 39251,
+   "sentence_acc": 0.8515
+  },
+  "prednasky": {
+   "word_acc": 0.9881883782757311,
+   "words": 26330,
+   "sentence_acc": 0.8645
+  }
+ },
+ "bilstm_mix2|checkpoints/bigram_lm.npz|0.8": {
+  "avg_word": 0.9895832292244346,
+  "avg_sentence": 0.8657142857142858,
+  "wiki": {
+   "word_acc": 0.9889909452152954,
+   "words": 30702,
+   "sentence_acc": 0.8665
+  },
+  "titulky": {
+   "word_acc": 0.992436495100371,
+   "words": 21022,
+   "sentence_acc": 0.9315
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9886424371993586,
+   "words": 29936,
+   "sentence_acc": 0.8515
+  },
+  "web": {
+   "word_acc": 0.9845781675234352,
+   "words": 29763,
+   "sentence_acc": 0.8145
+  },
+  "parlament": {
+   "word_acc": 0.9926805039995817,
+   "words": 38254,
+   "sentence_acc": 0.874
+  },
+  "pravo": {
+   "word_acc": 0.9913378003108201,
+   "words": 39251,
+   "sentence_acc": 0.854
+  },
+  "prednasky": {
+   "word_acc": 0.98841625522218,
+   "words": 26330,
+   "sentence_acc": 0.868
+  }
+ },
+ "bilstm_mix2|checkpoints/bigram_lm.npz|1.0": {
+  "avg_word": 0.9896369059696258,
+  "avg_sentence": 0.8662142857142857,
+  "wiki": {
+   "word_acc": 0.9887629470392808,
+   "words": 30702,
+   "sentence_acc": 0.863
+  },
+  "titulky": {
+   "word_acc": 0.992436495100371,
+   "words": 21022,
+   "sentence_acc": 0.931
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9885088188134687,
+   "words": 29936,
+   "sentence_acc": 0.849
+  },
+  "web": {
+   "word_acc": 0.9846789638141317,
+   "words": 29763,
+   "sentence_acc": 0.8155
+  },
+  "parlament": {
+   "word_acc": 0.9927589271710148,
+   "words": 38254,
+   "sentence_acc": 0.875
+  },
+  "pravo": {
+   "word_acc": 0.9915161397161856,
+   "words": 39251,
+   "sentence_acc": 0.858
+  },
+  "prednasky": {
+   "word_acc": 0.9887960501329283,
+   "words": 26330,
+   "sentence_acc": 0.872
+  }
+ },
+ "bilstm_mix3|checkpoints/bigram_lm.npz|0.6": {
+  "avg_word": 0.9906231902550474,
+  "avg_sentence": 0.8801428571428571,
+  "wiki": {
+   "word_acc": 0.98843723535926,
+   "words": 30702,
+   "sentence_acc": 0.8595
+  },
+  "titulky": {
+   "word_acc": 0.992436495100371,
+   "words": 21022,
+   "sentence_acc": 0.9325
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9903460716194549,
+   "words": 29936,
+   "sentence_acc": 0.873
+  },
+  "web": {
+   "word_acc": 0.9862581057017101,
+   "words": 29763,
+   "sentence_acc": 0.833
+  },
+  "parlament": {
+   "word_acc": 0.9945888011711194,
+   "words": 38254,
+   "sentence_acc": 0.904
+  },
+  "pravo": {
+   "word_acc": 0.9928919008432906,
+   "words": 39251,
+   "sentence_acc": 0.8815
+  },
+  "prednasky": {
+   "word_acc": 0.9894037219901254,
+   "words": 26330,
+   "sentence_acc": 0.8775
+  }
+ },
+ "bilstm_mix3|checkpoints/bigram_lm.npz|0.8": {
+  "avg_word": 0.9906679550275663,
+  "avg_sentence": 0.8808571428571429,
+  "wiki": {
+   "word_acc": 0.9886652335352746,
+   "words": 30702,
+   "sentence_acc": 0.863
+  },
+  "titulky": {
+   "word_acc": 0.9926743411663971,
+   "words": 21022,
+   "sentence_acc": 0.934
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.990212453233565,
+   "words": 29936,
+   "sentence_acc": 0.8715
+  },
+  "web": {
+   "word_acc": 0.9860229143567517,
+   "words": 29763,
+   "sentence_acc": 0.831
+  },
+  "parlament": {
+   "word_acc": 0.9945888011711194,
+   "words": 38254,
+   "sentence_acc": 0.904
+  },
+  "pravo": {
+   "word_acc": 0.9930702402486561,
+   "words": 39251,
+   "sentence_acc": 0.8835
+  },
+  "prednasky": {
+   "word_acc": 0.9894417014812001,
+   "words": 26330,
+   "sentence_acc": 0.879
+  }
+ },
+ "bilstm_mix3|checkpoints/bigram_lm.npz|1.0": {
+  "avg_word": 0.9905767691436473,
+  "avg_sentence": 0.8790714285714286,
+  "wiki": {
+   "word_acc": 0.988795518207283,
+   "words": 30702,
+   "sentence_acc": 0.864
+  },
+  "titulky": {
+   "word_acc": 0.9926743411663971,
+   "words": 21022,
+   "sentence_acc": 0.9335
+  },
+  "zpravodajstvi": {
+   "word_acc": 0.9900454302512026,
+   "words": 29936,
+   "sentence_acc": 0.8695
+  },
+  "web": {
+   "word_acc": 0.9858213217753586,
+   "words": 29763,
+   "sentence_acc": 0.8285
+  },
+  "parlament": {
+   "word_acc": 0.9943796727139645,
+   "words": 38254,
+   "sentence_acc": 0.9005
+  },
+  "pravo": {
+   "word_acc": 0.9929173779011999,
+   "words": 39251,
+   "sentence_acc": 0.88
+  },
+  "prednasky": {
+   "word_acc": 0.9894037219901254,
+   "words": 26330,
+   "sentence_acc": 0.8775
+  }
+ }
+}

@@ -291,16 +291,21 @@ tréninku učí výrazně snáz; při malém výpočetním rozpočtu tak na tét
 {num(ctx['hist'][b]['args']['max_train'])} větách a 5 epoch; křivky učení ukazují, že by z více dat a delšího tréninku
 ještě těžily – to platí zejména pro Transformer. Slovník přitom viděl celou trénovací sadu. Původní trénovací data byla jen
 encyklopedický text, což se projevilo horším výsledkem na neformálních zprávách; dotrénování na filmových titulcích
-(kap. 7.5) tuto slabinu z velké části odstranilo, druhé, delší kolo a slovní jazykový model (kap. 7.6) přinesly další zlepšení, některé víceznačné dvojice (<i>napiš/nápis</i>) ale bez kontextu zůstávají těžké. Hyperparametry jsme kvůli času
+(kap. 7.5) tuto slabinu z velké části odstranilo, druhé, delší kolo a slovní jazykový model (kap. 7.6) přinesly další zlepšení
+a třetí kolo s pěti dalšími typy textu (zprávy, web, parlament, právo, přednášky; kap. 7.7) zvedlo přesnost na všech sedmi
+testovaných typech textu na 98,5–99,4&nbsp;% slov. Předtrénovaný RobeCzech jako rozhodčí u nejistých slov (kap. 7.8)
+přidal další zlepšení na 98,9–99,6&nbsp;% slov. Zbývající chyby jsou hlavně víceznačné tvary (<i>ji/jí</i>,
+<i>článku/článků</i>), o kterých rozhoduje význam věty. Hyperparametry jsme kvůli času
 neladili systematicky. Model vidí jen jednu větu, takže víceznačnosti vyžadující širší kontext neřeší. Metrika
 počítá pravopisné dublety (<i>sezona/sezóna</i>) jako chyby.</p>
 <p><b>Možná rozšíření.</b></p>
 <ul><li>trénink na celé sadě (1,08 M vět) nebo na všech čtyřech částech Wikipedie na GPU (notebook pro Colab je přiložen);</li>
-<li>více hovorových dat a delší dotrénování (ve dvou kolech jsme použili 900&nbsp;tis. ze 4,2&nbsp;mil. vzorků titulků) a další
-domény (diskuse, e-maily);</li>
+<li>více dat a delší dotrénování (ve třech kolech jsme použili 1,2&nbsp;mil. ze 4,2&nbsp;mil. vzorků titulků a z nových zdrojů jen
+část dostupného textu) a další domény (diskuse, e-maily);</li>
 <li>hlubší modely (6 vrstev Transformeru, větší skrytý stav), relativní poziční kódování a ladění hyperparametrů;</li>
 <li>silnější jazykový model při dekódování (neuronový nebo n-gramy z většího korpusu) – náš trigramový model
 (kap. 7.6) ve směru navrženém Náplavou a kol. [1] přinesl nejvíc ze všech úprav dekódování;</li>
-<li>doladění předtrénovaného modelu (ByT5-small nebo RobeCzech) – volitelný model č. 3 ze zadání;</li>
+<li>doladění předtrénovaného modelu (ByT5-small nebo RobeCzech) přímo na doplňování diakritiky – zatím RobeCzech jen
+rozhoduje mezi tvary bez dotrénování (kap. 7.8);</li>
 <li>zachování diakritiky, kterou uživatel už napsal (nyní se vstup nejprve celý „odakcentuje“).</li></ul>
 """

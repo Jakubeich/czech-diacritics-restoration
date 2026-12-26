@@ -1,0 +1,47 @@
+{
+ "zpravodajstvi": {
+  "raw_file": "data/domains/raw/zpravodajstvi/news.2024.head.txt",
+  "raw_mb": 62.1,
+  "clean_sentences": 507445,
+  "unique": 493913,
+  "in_training_data": 163,
+  "test_sentences": 10000,
+  "avg_words": 15.2
+ },
+ "web": {
+  "raw_file": "data/domains/raw/web/fineweb2-ces-sample.jsonl.gz",
+  "raw_mb": 8.8,
+  "clean_sentences": 27583,
+  "unique": 27045,
+  "in_training_data": 18,
+  "test_sentences": 10000,
+  "avg_words": 15.1
+ },
+ "parlament": {
+  "raw_file": "data/domains/raw/parlament/cs.txt.gz",
+  "raw_mb": 33.1,
+  "clean_sentences": 585521,
+  "unique": 580465,
+  "in_training_data": 203,
+  "test_sentences": 10000,
+  "avg_words": 19.1
+ },
+ "pravo": {
+  "raw_file": "data/domains/raw/pravo/cs.txt.gz",
+  "raw_mb": 92.0,
+  "clean_sentences": 963649,
+  "unique": 732512,
+  "in_training_data": 7,
+  "test_sentences": 10000,
+  "avg_words": 19.8
+ },
+ "prednasky": {
+  "raw_file": "data/domains/raw/prednasky/cs.txt.gz",
+  "raw_mb": 6.3,
+  "clean_sentences": 154180,
+  "unique": 153891,
+  "in_training_data": 248,
+  "test_sentences": 10000,
+  "avg_words": 13.2
+ }
+}

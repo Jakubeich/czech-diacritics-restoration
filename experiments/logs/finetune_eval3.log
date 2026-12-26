@@ -1,0 +1,7 @@
+bilstm_mix3 {"wiki": 0.9802, "titulky": 0.9839, "neformalni": 0.9969, "zpravy": 0.9976}
+bilstm_mix3+lex {"wiki": 0.983, "titulky": 0.9855, "neformalni": 0.9969, "zpravy": 0.9976}
+bilstm_mix3+lm {"wiki": 0.9882, "titulky": 0.9915, "neformalni": 0.9969, "zpravy": 0.9952}
+transformer_mix3 {"wiki": 0.9665, "titulky": 0.9757, "neformalni": 0.9937, "zpravy": 0.9881}
+transformer_mix3+lex {"wiki": 0.9754, "titulky": 0.9806, "neformalni": 0.9937, "zpravy": 0.9905}
+transformer_mix3+lm {"wiki": 0.9857, "titulky": 0.9907, "neformalni": 0.9969, "zpravy": 0.9976}
+→ /Users/jakubmitrega/Documents/czech-diacritics-restoration/diacritics-nn/experiments/results/finetune.json
