@@ -25,7 +25,8 @@ from src.models.transformer import TransformerTagger
 
 # oneDNN (mkldnn) na Apple Silicon u LSTM na CPU padá s „could not create a primitive“;
 # výchozí CPU implementace PyTorche funguje spolehlivě.
-torch.backends.mkldnn.enabled = False
+if sys.platform == "darwin":
+    torch.backends.mkldnn.enabled = False
 
 ROOT = Path(__file__).resolve().parents[1]
 CKPT = ROOT / "checkpoints"

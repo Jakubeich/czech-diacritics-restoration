@@ -224,6 +224,32 @@ API: `POST /restore` s JSON `{"text": "...", "model": "transformer"}`, `GET /api
 Produkční verze frontendu: `npm run build && npm run start`.
 Další komponenty shadcn/ui se přidávají příkazem `npx shadcn@latest add <název>` (ve složce `frontend/`).
 
+### Nasazení na server
+
+Na serveru s Dockerem běží backend a frontend jako dva kontejnery (`deploy/docker-compose.yml`) s omezenou pamětí a procesorem.
+
+**Z GitHubu:** Actions → *Nasadit na server* → *Run workflow*. Nasadí se poslední commit z větve `main`. Server novou verzi sestaví,
+spustí a vyzkouší na jedné větě; když nefunguje, vrátí předchozí. Během výměny je web zhruba půl minuty nedostupný.
+
+**Z počítače** (nasadí poslední commit):
+
+```bash
+SSH_OPTS="-i ~/.ssh/klic" deploy/deploy.sh root@server
+```
+
+**Příprava nového serveru** (jednou, a znovu po změně `docker-compose.yml` nebo `server-deploy.sh`): nahraje nasazovací skript a soubory,
+které nejsou v gitu, tedy `checkpoints/robeczech/` (`python -m src.judge --download`) a `data/processed/test.txt`:
+
+```bash
+SSH_OPTS="-i ~/.ssh/klic" deploy/deploy.sh --setup root@server
+```
+
+Ven nevede žádný port. Návštěvníky přivádí reverzní proxy (např. Caddy) ve společné Docker síti `proxy`
+(`docker network create proxy`), která přeposílá doménu na `diakritika-web:3000`.
+
+Action potřebuje v Secrets `DEPLOY_HOST`, `DEPLOY_URL` (veřejná adresa), `DEPLOY_KNOWN_HOSTS` a `DEPLOY_SSH_KEY`. Klíč má na serveru
+v `authorized_keys` předponu `restrict,command="/usr/local/bin/diakritika-deploy"`, takže umí jen nasazovat.
+
 ## Struktura
 
 ```
@@ -254,6 +280,7 @@ experiments/logs/         logy tréninku
 notebooks/analysis.ipynb  grafy a rozbor chyb
 app/server.py             backend webové ukázky (FastAPI)
 frontend/                 frontend webové ukázky (Next.js, React, TypeScript, Tailwind CSS, shadcn/ui)
+deploy/                   nasazení ukázky na server (Docker), spouští ho .github/workflows/deploy.yml
 docs/                     dokumentace (build_docs.py → HTML → PDF)
 ```
 

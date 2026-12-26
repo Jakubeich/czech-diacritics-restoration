@@ -1,0 +1,25 @@
+# Webová ukázka na serveru. Žádný port nevede ven: návštěvníky přivádí společná Caddy ze složky
+# /opt/proxy přes síť „proxy“. Název služby na téhle síti musí být jedinečný mezi všemi aplikacemi.
+# Limity chrání ostatní aplikace na stejném serveru.
+name: diakritika
+services:
+  diakritika-api:
+    build: { context: .., dockerfile: deploy/backend.Dockerfile }
+    restart: unless-stopped
+    networks: [internal]
+    mem_limit: 4g
+    cpus: 3
+    security_opt: ["no-new-privileges:true"]
+    logging: { options: { max-size: 10m, max-file: "3" } }
+  diakritika-web:
+    build: { context: ../frontend, dockerfile: ../deploy/frontend.Dockerfile }
+    restart: unless-stopped
+    depends_on: { diakritika-api: { condition: service_healthy } }
+    networks: [internal, proxy]
+    mem_limit: 512m
+    cpus: 1
+    security_opt: ["no-new-privileges:true"]
+    logging: { options: { max-size: 10m, max-file: "3" } }
+networks:
+  internal: {}
+  proxy: { external: true }

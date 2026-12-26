@@ -1,0 +1,39 @@
+# Nasazení webové ukázky. Spouští se jen ručně: Actions → Nasadit na server → Run workflow.
+name: Nasadit na server
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Nahrát a spustit
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy)
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          SSH_OPTS="-i ~/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ServerAliveInterval=30" \
+            deploy/deploy.sh "root@$DEPLOY_HOST"
+
+      - name: Zkontrolovat veřejný web
+        env:
+          DEPLOY_URL: ${{ secrets.DEPLOY_URL }}
+        run: |
+          curl -fsS --retry 5 --retry-all-errors --max-time 20 -H 'content-type: application/json' \
+            -d '{"text": "Prilis zlutoucky kun"}' "$DEPLOY_URL/restore" | grep "Příliš žluťoučký kůň"

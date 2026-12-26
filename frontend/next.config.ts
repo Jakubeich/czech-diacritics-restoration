@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   // Kořen projektu je tato složka (jinak Next.js hledá lockfile výš v adresářích).
   turbopack: { root: path.resolve(__dirname) },
   devIndicators: false,
+  // Samostatný balíček pro Docker (deploy/frontend.Dockerfile).
+  output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   async rewrites() {
     return [
       { source: "/restore", destination: `${BACKEND_URL}/restore` },
